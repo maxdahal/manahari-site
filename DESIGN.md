@@ -126,3 +126,25 @@ One step down from the first build: every section heading uses `--t-h2` (max 36p
 
 ## Phone menu (Nov 2026)
 Under 640px the menu button opens a full-screen sheet below the header bar: Work, About and Artwork in large display type; at the foot, a Steam panel with the availability status, Resume (primary) and LinkedIn buttons, and the email address. The page behind it can't scroll. A link, a tap outside, Escape, or growing past the phone layout closes it; in-page links close it before measuring the jump.
+
+## Hiring pass (Nov 26, 2026)
+- Hero (display-first, owner asked for Framer/Webflow-style type): the h1 is one big two-tone claim, "I design software people can trust" in ink and "when mistakes cost a lot." in `--stage-mute`, up to 84px, three lines at 1440. One short sub at up to 24px: name, role, Karl Storz, KU and Esri. The M.S. lives in Experience and the recruiter dialog. Under the actions, three proof numbers (`.hproof`), each linking to its study with its limit in small text. The hero is no longer full-height.
+- Homepage order: hero, Selected work (Luna, KU Brand, Esri), an "Also" list (Luminary: in development, no screens or outcome yet), How I work (`components/HomeSections.tsx`, three claims each tied to a study), Experience (on the page, from `ENTRIES` in `Timeline.tsx`), About, Artwork.
+- Work cards read Problem, Role, Impact (`glance.problem`). Domain stays in the data but isn't shown.
+- Case studies can use a `flow` block: numbered states in a row (pins), a vertical rail under 1100px. Luna has "My role" (TL;DR) and "Annotation flow" (Design), both built only from facts already in the study.
+- Accent: teal #006D6A (owner's pick, Nov 26 2026; tried marigold, rhododendron and terminal green #4EBA65 first). Tokens `--color-green-text` #006D6A on paper (5.4:1) and `--color-green` #3DB3AE, the same hue brighter, on the dark stage and in dark mode (7.0:1; #006D6A is only 2.9:1 there). Scale `--color-green-*` from #006D6A. Used sparingly, as marks: the second half of the hero claim, the proof numbers, the hero arrow chip and status dot, a dot ending each section heading, the study cards' small labels, the How I work rules and arrows, focus rings, the case studies' bars and bullets. The token keeps the name `green`.
+- Experience: no links (the studies sit just above). Work and Education each open on a small muted label over an ink rule, so their tops align; roles use one subgrid so org, title and dates line up in columns. How I work links are short ink labels with a flower arrow, not underlined sentences.
+
+## Buttons and links, one system (Nov 26, 2026, owner's pick)
+- Every main button is a sky pill, #00B0FF (owner's pick, Nov 26 2026, after ink and rhododendron, which read too red), with ink text in every theme (7.4:1; off-white would fail at 2.3:1). Hover: sky-500 #00A7F5 on paper, sky-400 #42C0FA in dark mode and on the stage. The hero pill uses the same via `--stage-accent`. Secondary actions are ink outlines (`.btn--line`). Scale `--color-sky-*`.
+- Text links are ink and underlined (`--color-link` = foreground). Focus rings, text selection on the stage, tints (`accent`, `secondary`) and the case studies' Lake bars and bullets are terminal green; green is the only accent colour on the site.
+- Himalayan blue is retired from the UI. It survives only in Nepal's flag dot on the About route and the blue "In progress" status badge, where the colour carries meaning. The footer line now names only the rhododendron, with one dot.
+
+## Two themes: Natural paper & forest / Rich evergreen (Nov 27, 2026, owner's brief)
+Replaces every earlier colour note above where they conflict (Himalayan blue, the ink stage, sky buttons, teal and terminal green). Layout and components unchanged.
+- Light: background #EEEDE2, card #F8F7F0, text #263326, secondary text #626958, accent and buttons #435B3D with #FFFFFF text (7.5:1), hover #344A30, borders #D5D6C8. Muted surface #E8E7DC, tint #E1E5D6, input outline #7D8473 (3.3:1).
+- Dark: background #101D16, card #192A20, text #F8F5EA, secondary text #D0D5C9, accent and buttons #B6D77A with #101D16 text (10.7:1), hover #C6E58F, borders #344A36. Tint #2B3D28, input outline #8A9A86.
+- One accent per theme: buttons, links, focus rings, the highlight marks (`--color-green` / `--color-green-text`), the case studies' bars and bullets, tints. The hero stage and footer are the evergreen #101D16 in both themes, with the dark-theme accent #B6D77A on them; stage soft text #D0D5C9, mute #A9B3A2.
+- Shadows are tinted evergreen `rgb(16 29 22 / a)`, highlights cream `rgb(248 245 234 / a)`.
+- Texture: light is a warm paper grain (coarse fractal noise, stretched slightly like fibre, tinted toward the forest ink, 7%); dark is a fine cream noise at 3.5%.
+- Kept on purpose: rhododendron for the case studies' annotation pins, the wordmark dot and the footer line; Nepal's flag dot and the In progress badge; the console and KU sandbox colours, which are real product values.

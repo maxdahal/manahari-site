@@ -5,7 +5,7 @@ type IndexCase = {
   title: string;
   years: string;
   short: string;
-  glance?: { role: string; domain: string; impact: string };
+  glance?: { role: string; problem: string; impact: string };
   pic: { src: string; w: number; h: number };
   /* a drawn cover with its own frame: shown whole, with room around it */
   contain?: boolean;
@@ -17,11 +17,15 @@ type IndexCase = {
    stretches over the whole row, so the row clicks through and screen
    readers hear just the title. Each row is a rounded panel in one shared gray
    (--wa-bg in globals.css), the cover floating inside it. Under 860px each row stacks, cover first. */
-export function WorkIndex({ items }: { items: IndexCase[] }) {
+type MoreCase = { slug: string; title: string; years: string; short: string };
+
+/* more: smaller entries under the featured three (work in progress, or work
+   with less to show) */
+export function WorkIndex({ items, more = [] }: { items: IndexCase[]; more?: MoreCase[] }) {
   return (
     <section className="wrap ws" id="work" aria-labelledby="work-h">
       <header className="wa__head">
-        <h2 className="h2" id="work-h">Case studies <span className="wa__count">{items.length}</span></h2>
+        <h2 className="h2" id="work-h">Selected work</h2>
       </header>
       <ol className="wa">
         {items.map((c, i) => (
@@ -37,8 +41,8 @@ export function WorkIndex({ items }: { items: IndexCase[] }) {
               </h3>
               {c.glance ? (
                 <dl className="wa__meta">
+                  <div><dt>Problem</dt><dd>{c.glance.problem}</dd></div>
                   <div><dt>Role</dt><dd>{c.glance.role}</dd></div>
-                  <div><dt>Domain</dt><dd>{c.glance.domain}</dd></div>
                   <div><dt>Impact</dt><dd>{c.glance.impact}</dd></div>
                 </dl>
               ) : (
@@ -51,6 +55,22 @@ export function WorkIndex({ items }: { items: IndexCase[] }) {
           </li>
         ))}
       </ol>
+      {more.length ? (
+        <div className="wa-more">
+          <h3 className="wa-more__h">Also</h3>
+          <ul>
+            {more.map((m) => (
+              <li key={m.slug}>
+                <Link prefetch={false} href={`/work/${m.slug}`}>
+                  <b>{m.title}</b>
+                  <span>{m.short}</span>
+                  <time>{m.years}</time>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }

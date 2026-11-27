@@ -13,12 +13,12 @@ const SPAN = 6.5; // Jan 2021 to Jun 2027
 const NOW = 5.87; // Nov 2026
 const pct = (y: number) => `${((y / SPAN) * 100).toFixed(2)}%`;
 
-type Kind = "work" | "research" | "education";
+export type Kind = "work" | "research" | "education";
 type Entry = { title: string; org: string; dates: string; start: number; end: number; kind: Kind; href?: string };
 
 /* Titles, organisations and dates as the published site lists them. The
    research assistant role was added by Manahari for this version. */
-const ENTRIES: Entry[] = [
+export const ENTRIES: Entry[] = [
   { title: "UX Design Intern", org: "Karl Storz (Asensus Surgical)", dates: "May to Aug 2026", start: 5.33, end: 5.58, kind: "work", href: "/work/surgical-console" },
   { title: "Graduate Research Assistant", org: "UNC Chapel Hill", dates: "Feb 2026 to Present", start: 5.08, end: NOW, kind: "research" },
   { title: "UX Designer", org: "AppTeamCarolina", dates: "Sep 2025 to May 2026", start: 4.67, end: 5.33, kind: "work", href: "/work/luminary" },

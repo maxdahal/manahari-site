@@ -32,15 +32,15 @@ Manahari both designs and builds. The portfolio itself is evidence: real, workin
 ## Brand Commitments
 - Name: Manahari Dahal. Title: Product Designer, framed as "product designer with frontend engineering depth" (owner's choice, Nov 2026). Avoid slash titles and "designer who can code".
 - Voice: crisp and executive. Impact first, short sentences, minimal story, built for skimming. Numbers always keep their honest caveats.
-- Colors: Himalayan blue `#003893` for action and rhododendron crimson `#DC143C` for annotation, on ink `#191C24` neutrals. Both come from Nepal, where Manahari is from; a footer line says so. Chosen by the owner after an impeccable colorize pass (Nov 2026); generated with the color-palette skill into `styles/tokens.css`.
+- Colors: Himalayan blue `#003893` for action and rhododendron crimson `#DC143C` for annotation, on ink `#191C24` neutrals. Both come from Nepal, where Manahari is from; a footer line says so. The homepage accent is teal #006D6A (first terminal green #4EBA65) (owner's pick, Nov 26 2026, after marigold and rhododendron), used sparingly; it never fills a button. It isn't from Nepal. Buttons went ink and Himalayan blue left the UI (Nov 26 2026), so the footer line now names only the rhododendron. Chosen by the owner after an impeccable colorize pass (Nov 2026); generated with the color-palette skill into `styles/tokens.css`.
 
 ## Evidence on Hand
 - Case-study text and images from v1: `../manahari-site/src/app/(case*)/work/*/page.tsx`, `../manahari-site/public/assets/images/`.
 - Metrics, with required caveats:
-  - Surgical Console: >50% less task-completion time (exploratory usability tests of a prototype, pre-launch), 30+ workflow screens, 100+ Figma components, 6 of 10 heuristic issues fixed.
-  - KU Brand: +30% traffic across ku.edu after launch, 100k+ daily visitors. A team result of the campus rebrand, not Manahari's alone.
+  - Surgical Console: >50% less task-completion time (exploratory usability tests of a prototype, pre-launch), 30+ workflow screens, 100+ Figma components, 6 of 10 heuristic issues fixed. The >50% is case-setup time, old screen vs. redesign: the old setup was many clicks run one step after another; the redesign lets nurse, surgeon and authentication set up at the same time. Research: official UX documentation and interviews with ~20 people incl. clinical supervisor and design mentor. The mentor owned the original design system; Manahari made the new screens, flows and prototypes (owner, Nov 26 2026).
+  - KU Brand: +30% traffic across ku.edu after launch (a team result of the campus rebrand, not Manahari's alone). ku.edu serves 50,000+ people. Manahari designed and built 100+ KU pages and sites, and co-owned the brand site's layout and design with one other developer (owner, Nov 26 2026). No daily-visitor figure.
   - Asian's: ~50 surveyed, 10+ guests tested. The restaurant closed before build, so 0 orders were measured.
-  - Esri Calcite: 50%+ improvement in content discoverability, 20+ designers and developers served.
+  - Esri Calcite: 50%+ improvement in content discoverability (A/B tests timing how long people took to find content, old docs vs. the new design), 20+ designers and developers served.
 - Resume: `public/resume.pdf`. Artwork: 10 pieces. Portrait: `index-01` in v1.
 - Profile: M.S. Information Science (HCI), UNC Chapel Hill, fall 2025 to May 2027 (expected). B.S. Computer Science, BYU-Idaho, 2022. Associate's, University of Louisiana at Monroe, 2018. Michael Hooker Fellow. ASIS&T poster accepted.
 - No testimonials or quotes from managers exist. Do not invent any.

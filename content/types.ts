@@ -32,7 +32,9 @@ export type Block =
   | { type: "kusandbox" }
   /* numbers inside a section: the value, and what it counts */
   | { type: "stats"; items: { term: string; text: string }[] }
-  | { type: "link"; text: string; href: string };
+  | { type: "link"; text: string; href: string }
+  /* a user flow: numbered steps, each a state the user moves through */
+  | { type: "flow"; label: string; steps: { title: string; text: string }[] };
 
 export type Section = {
   id: string;
@@ -50,7 +52,7 @@ export type CaseStudy = {
   /* one-line card description */
   short: string;
   /* the homepage card's metadata strip: role, domain, impact, readable in seconds */
-  glance?: { role: string; domain: string; impact: string };
+  glance?: { role: string; domain: string; problem: string; impact: string };
   problem: string;
   part?: string;
   years: string;

@@ -1,6 +1,7 @@
 /* Generated with the color-palette skill; strategy from impeccable colorize.
    Both hues come from Nepal. Action: Himalayan blue #003893 (buttons, links, focus, selection,
    highlight tints). Redline: rhododendron crimson #DC143C, annotations only (frames, pins).
+   Green (teal): #006D6A for text on paper, #3DB3AE on dark surfaces.
    Neutral: ink #191C24 (surfaces, text, borders, muted text).
    No pure white or black: the lightest surface is paper #FBFCFD, text on dark
    or colour is neutral-50 #F6F7F8, the darkest ink is neutral-950 #15171E.
@@ -27,17 +28,17 @@
   --color-primary-950: #001433;
 
   /* neutral scale */
-  --color-neutral-50: #F6F7F8;
-  --color-neutral-100: #EEEFF2;
-  --color-neutral-200: #D9DCE3;
-  --color-neutral-300: #B5BAC9;
-  --color-neutral-400: #8E96AF;
-  --color-neutral-500: #647090;
-  --color-neutral-600: #545D78;
-  --color-neutral-700: #454D63;
-  --color-neutral-800: #383F51;
-  --color-neutral-900: #2A2F3C;
-  --color-neutral-950: #15171E;
+  --color-neutral-50: #F6F8F6;
+  --color-neutral-100: #EEF2EE;
+  --color-neutral-200: #DAE2DA;
+  --color-neutral-300: #B6C8B6;
+  --color-neutral-400: #91AC91;
+  --color-neutral-500: #688D68;
+  --color-neutral-600: #577557;
+  --color-neutral-700: #486148;
+  --color-neutral-800: #3B4F3B;
+  --color-neutral-900: #2B3B2B;
+  --color-neutral-950: #161D16;
 
   /* redline scale */
   --color-redline-50: #FCF2F4;
@@ -52,89 +53,108 @@
   --color-redline-900: #5D091A;
   --color-redline-950: #2F040D;
 
+  /* green scale */
+  --color-green-50: #F7F9F6;
+  --color-green-100: #EEF2ED;
+  --color-green-200: #DAE3D8;
+  --color-green-300: #B8CBB4;
+  --color-green-400: #93B18C;
+  --color-green-500: #6C9362;
+  --color-green-600: #5A7A52;
+  --color-green-700: #4A6543;
+  --color-green-800: #3D5337;
+  --color-green-900: #2D3D29;
+  --color-green-950: #161F14;
+
   /* Light mode semantic tokens */
-  --color-background: #F3F0E8;
-  --color-foreground: var(--color-neutral-950);
-  --color-card: #FAF8F3;
-  --color-card-foreground: var(--color-neutral-950);
-  --color-popover: #FAF8F3;
-  --color-popover-foreground: var(--color-neutral-950);
-  --color-primary: #003893;
-  --color-primary-foreground: var(--color-neutral-50);
-  --color-primary-hover: var(--color-primary-900);
-  --color-secondary: var(--color-primary-100);
-  --color-secondary-foreground: var(--color-primary-900);
-  --color-muted: #E9E5DB;
-  --color-muted-foreground: var(--color-neutral-600);
-  --color-accent: var(--color-primary-100);
-  --color-accent-foreground: var(--color-primary-900);
-  --color-destructive: #D42222;
-  --color-destructive-foreground: var(--color-neutral-50);
-  --color-border: #DAD5C9;
-  --color-input: var(--color-neutral-500);
-  --color-ring: #003893;
-  --color-link: #003893;
+  --color-background: #EEEDE2;
+  --color-foreground: #263326;
+  --color-card: #F8F7F0;
+  --color-card-foreground: #263326;
+  --color-popover: #F8F7F0;
+  --color-popover-foreground: #263326;
+  --color-primary: #435B3D;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-hover: #344A30;
+  --color-secondary: #E1E5D6;
+  --color-secondary-foreground: #344A30;
+  --color-muted: #E8E7DC;
+  --color-muted-foreground: #626958;
+  --color-accent: #E1E5D6;
+  --color-accent-foreground: #344A30;
+  --color-destructive: #C42020;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #D5D6C8;
+  --color-input: #7D8473;
+  --color-ring: #435B3D;
+  --color-link: #435B3D;
   --color-error: #B91C1C;
   --color-redline: var(--color-redline-500);
-  --color-redline-foreground: var(--color-neutral-50);
+  --color-redline-foreground: #FFFFFF;
   --color-redline-text: var(--color-redline-600);
+  --color-green: #B6D77A;
+  --color-green-text: #435B3D;
   --radius: 0.5rem;
 }
 
 /* Dark mode overrides */
 .dark {
-  --color-background: var(--color-neutral-950);
-  --color-foreground: var(--color-neutral-50);
-  --color-card: var(--color-neutral-900);
-  --color-card-foreground: var(--color-neutral-50);
-  --color-popover: var(--color-neutral-900);
-  --color-popover-foreground: var(--color-neutral-50);
-  --color-primary: #1462EC;
-  --color-primary-foreground: var(--color-neutral-50);
-  --color-primary-hover: var(--color-primary-500);
-  --color-secondary: var(--color-primary-950);
-  --color-secondary-foreground: var(--color-primary-100);
-  --color-muted: var(--color-neutral-900);
-  --color-muted-foreground: var(--color-neutral-300);
-  --color-accent: var(--color-primary-950);
-  --color-accent-foreground: var(--color-primary-100);
-  --color-destructive: #D42222;
-  --color-destructive-foreground: var(--color-neutral-50);
-  --color-border: var(--color-neutral-800);
-  --color-input: var(--color-neutral-500);
-  --color-ring: var(--color-primary-400);
-  --color-link: var(--color-primary-300);
+  --color-background: #101D16;
+  --color-foreground: #F8F5EA;
+  --color-card: #192A20;
+  --color-card-foreground: #F8F5EA;
+  --color-popover: #192A20;
+  --color-popover-foreground: #F8F5EA;
+  --color-primary: #B6D77A;
+  --color-primary-foreground: #101D16;
+  --color-primary-hover: #C6E58F;
+  --color-secondary: #2B3D28;
+  --color-secondary-foreground: #C6E58F;
+  --color-muted: #192A20;
+  --color-muted-foreground: #D0D5C9;
+  --color-accent: #2B3D28;
+  --color-accent-foreground: #C6E58F;
+  --color-destructive: #C42020;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #344A36;
+  --color-input: #8A9A86;
+  --color-ring: #B6D77A;
+  --color-link: #B6D77A;
   --color-error: #F87171;
   --color-redline: var(--color-redline-400);
-  --color-redline-foreground: var(--color-neutral-950);
+  --color-redline-foreground: #101D16;
   --color-redline-text: var(--color-redline-300);
+  --color-green: #B6D77A;
+  --color-green-text: #B6D77A;
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --color-background: var(--color-neutral-950);
-    --color-foreground: var(--color-neutral-50);
-    --color-card: var(--color-neutral-900);
-    --color-card-foreground: var(--color-neutral-50);
-    --color-popover: var(--color-neutral-900);
-    --color-popover-foreground: var(--color-neutral-50);
-    --color-primary: #1462EC;
-    --color-primary-foreground: var(--color-neutral-50);
-    --color-primary-hover: var(--color-primary-500);
-    --color-secondary: var(--color-primary-950);
-    --color-secondary-foreground: var(--color-primary-100);
-    --color-muted: var(--color-neutral-900);
-    --color-muted-foreground: var(--color-neutral-300);
-    --color-accent: var(--color-primary-950);
-    --color-accent-foreground: var(--color-primary-100);
-    --color-destructive: #D42222;
-    --color-destructive-foreground: var(--color-neutral-50);
-    --color-border: var(--color-neutral-800);
-    --color-input: var(--color-neutral-500);
-    --color-ring: var(--color-primary-400);
-    --color-link: var(--color-primary-300);
+    --color-background: #101D16;
+    --color-foreground: #F8F5EA;
+    --color-card: #192A20;
+    --color-card-foreground: #F8F5EA;
+    --color-popover: #192A20;
+    --color-popover-foreground: #F8F5EA;
+    --color-primary: #B6D77A;
+    --color-primary-foreground: #101D16;
+    --color-primary-hover: #C6E58F;
+    --color-secondary: #2B3D28;
+    --color-secondary-foreground: #C6E58F;
+    --color-muted: #192A20;
+    --color-muted-foreground: #D0D5C9;
+    --color-accent: #2B3D28;
+    --color-accent-foreground: #C6E58F;
+    --color-destructive: #C42020;
+    --color-destructive-foreground: #FFFFFF;
+    --color-border: #344A36;
+    --color-input: #8A9A86;
+    --color-ring: #B6D77A;
+    --color-link: #B6D77A;
     --color-error: #F87171;
     --color-redline: var(--color-redline-400);
-    --color-redline-foreground: var(--color-neutral-950);
+    --color-redline-foreground: #101D16;
     --color-redline-text: var(--color-redline-300);
+    --color-green: #B6D77A;
+    --color-green-text: #B6D77A;
   }
 }

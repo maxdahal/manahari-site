@@ -176,6 +176,18 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "link":
             return <p key={i} className="actions block-cta"><a className="btn btn--line" href={b.href} target="_blank" rel="noopener">{b.text}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg><span className="sr-only"> (opens in a new tab)</span></a></p>;
+          case "flow":
+            return (
+              <ol key={i} className="flow" aria-label={b.label}>
+                {b.steps.map((s, n) => (
+                  <li key={s.title} className="flow__step">
+                    <span className="pin" aria-hidden="true">{n + 1}</span>
+                    <b>{s.title}</b>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            );
           case "kusandbox":
             return <KuSandbox key={i} />;
           case "armpanel":

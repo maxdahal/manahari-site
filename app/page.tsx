@@ -4,13 +4,23 @@ import { WorkIndex } from "@/components/WorkIndex";
 import { ArtGallery } from "@/components/ArtGallery";
 import { AboutSection } from "@/components/AboutSection";
 import { AvailabilityRail } from "@/components/AvailabilityRail";
+import { Approach, Experience } from "@/components/HomeSections";
 import { cases } from "@/content/cases";
 import { artwork, profile } from "@/content/profile";
 
-/* order of the case studies on the homepage */
-/* Asian's stays live at /work/asians but is off the homepage: coursework-scale
-   next to the industry work. */
-const HOME_ORDER = ["surgical-console", "ku-brand", "esri", "luminary"];
+/* the three featured studies, in order. Luminary sits under them as a smaller
+   entry: it's still in development and under NDA, so it has no screens or
+   outcome to show yet. Asian's stays live at /work/asians but is off the
+   homepage: coursework-scale next to the industry work. */
+const HOME_ORDER = ["surgical-console", "ku-brand", "esri"];
+const HOME_MORE = ["luminary"];
+
+/* the hero's three outcomes; each note is the limit that keeps the number honest */
+const PROOF = [
+  { value: ">50%", label: "less case-setup time on the Luna prototype", note: "Exploratory tests, 6 people", href: "/work/surgical-console" },
+  { value: "+30%", label: "traffic across ku.edu after the rebrand", note: "A team result", href: "/work/ku-brand" },
+  { value: "50%+", label: "better content discoverability at Esri", note: "A/B test against the old docs", href: "/work/esri" },
+];
 
 /* the hero's drifting cards: artwork, with a few work pictures mixed in */
 const T = (f: string) => `/images/thumbs/${f}.jpg`;
@@ -39,6 +49,7 @@ export default function Home() {
           status={profile.status}
           resume={profile.resume}
           pics={HERO_PICS}
+          proof={PROOF}
         />
 
         <WorkIndex
@@ -46,8 +57,11 @@ export default function Home() {
             const pic = c.card ?? c.cover;
             return { slug: c.slug, title: c.title, years: c.years, short: c.short, glance: c.glance, pic: { src: pic.src, w: pic.w, h: pic.h }, contain: pic.src.endsWith(".svg") || c.slug === "esri" };
           })}
+          more={HOME_MORE.map((slug) => cases.find((c) => c.slug === slug)!).map((c) => ({ slug: c.slug, title: c.title, years: c.years, short: c.short }))}
         />
 
+        <Approach />
+        <Experience />
         <AboutSection />
 
         <section className="section section--art" id="artwork" aria-labelledby="art-h">

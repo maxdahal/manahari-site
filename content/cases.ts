@@ -10,7 +10,7 @@ const SurgicalConsole: CaseStudy = {
   "title": "Luna Surgical Console",
   "heading": "Luna Surgical Console",
   "short": "UX design at Karl Storz. Three projects for Luna, a robotic surgery console: arm identity, a gallery with a video editor, and live annotation.",
-  "glance": {"role": "UX Design Intern, Karl Storz (Summer 2026, 3 months)", "domain": "Medical robotics, high-stakes surgical software", "impact": ">50% less task time in exploratory prototype tests"},
+  "glance": {"role": "UX Design Intern, Karl Storz (Summer 2026, 3 months)", "domain": "Medical robotics, high-stakes surgical software", "problem": "Nurses couldn’t tell which robotic arm needed help, and scrub nurses couldn’t see what the surgeon pointed at.", "impact": ">50% less case-setup time than the old screens, in exploratory prototype tests"},
   "problem": "A surgery team had one second to understand a screen. Scrub nurses could not see what the surgeon pointed at.",
   "part": "I designed three fixes for a surgical console: arm identity, a gallery with a video editor, and live annotation.",
   "metrics": [
@@ -27,7 +27,7 @@ const SurgicalConsole: CaseStudy = {
       "label": "Figma components refined"
     }
   ],
-  "caveat": "A working prototype built for Luna, a surgical robot’s operating system. The >50% comes from exploratory tests of the prototype with five engineers and an intern. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
+  "caveat": "A working prototype built for Luna, a surgical robot’s operating system. The >50% compares case setup on the old screens with my redesign, in exploratory tests of the prototype with five engineers and an intern. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
   "spec": [
     {
       "label": "Product",
@@ -74,6 +74,31 @@ const SurgicalConsole: CaseStudy = {
             "Annotation took six versions before it became a named mode with a clear way out.",
             "I mapped the voice-assisted workflows, restructured 30+ workflow screens, refined 100+ Figma components, and built the prototype."
           ]
+        }
+      ]
+    },
+    {
+      "id": "my-role",
+      "stage": "TL;DR",
+      "title": "My role",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "I was the UX design intern on Luna from May to August 2026. I worked with my design mentor, my clinical supervisor, and the software and clinical engineering teams. What I owned:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Reframing the brief, from video annotation tools to a shared picture of what the surgeon sees.",
+            "The design of all three projects: arm identity, the gallery and video editor, and live annotation.",
+            "The component rules and the alert scale, written before any full screen.",
+            "The Figma prototype, the exploratory usability tests, and a review of the prototype against Nielsen’s 10 usability heuristics.",
+            "The hand-off: the prototype, the component library and a test plan with 10 tasks."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "My design mentor owned the original design system. The new screens, flows and prototypes on this page are mine. Scope was a shared call: my mentor, my clinical supervisor and I agreed on it together."
         }
       ]
     },
@@ -212,6 +237,34 @@ const SurgicalConsole: CaseStudy = {
               "icon": "annotate",
               "term": "Live annotation",
               "text": "Marks made on a tablet appear on the main screen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research-method",
+      "stage": "Research",
+      "title": "How I learned the room",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "I couldn’t design for an operating room from my desk, so I started with the people who knew it."
+        },
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "term": "Documentation",
+              "text": "I read the console’s official UX documentation to learn the existing screens, states and rules."
+            },
+            {
+              "term": "Interviews",
+              "text": "I interviewed about 20 people, including my clinical supervisor and my design mentor, about who stands where and what each role needs."
+            },
+            {
+              "term": "What came out of it",
+              "text": "The four roles below, the one-second glance as the core constraint, and the setup problem: on the old screen each person waited for the one before."
             }
           ]
         }
@@ -985,6 +1038,43 @@ const SurgicalConsole: CaseStudy = {
       ]
     },
     {
+      "id": "annotation-flow",
+      "stage": "Design",
+      "title": "Annotation flow",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "With the mode settled, this is the path through it. Each step had to read in a one-second glance, so every change of state shows in more than one way."
+        },
+        {
+          "type": "flow",
+          "label": "Annotation flow, from entering the mode to leaving it",
+          "steps": [
+            {
+              "title": "Enter the mode",
+              "text": "A tool rail slides in, the feed gets a cyan edge, and a banner names the mode. Three cues, so nobody wonders whether marks are live."
+            },
+            {
+              "title": "Mark the live video",
+              "text": "Draw, pin or measure. Pins carry numbers so the surgeon can call one out by voice, and measurements sit on the video."
+            },
+            {
+              "title": "The room sees it",
+              "text": "The wall monitor shows only the video and the marks, so the scrub nurse 6 feet away sees what the surgeon points at."
+            },
+            {
+              "title": "Capture the moment",
+              "text": "A screenshot or clip goes to the captures panel, then to the gallery, named by procedure step. While recording, the markup tools dim."
+            },
+            {
+              "title": "Leave with the tick",
+              "text": "A round tick ends the mode and keeps the marks. A safety alert at any step takes over the screen, above every mark."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "project-3-live-annotation",
       "stage": "Design",
       "title": "Project 3 · Live annotation",
@@ -1101,7 +1191,7 @@ const SurgicalConsole: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "I tested the prototype with five engineers and an intern."
+          "text": "I tested the prototype with five engineers and an intern. The main task was case setup. On the old screen, setup took many clicks and ran one step after another, so each person waited for the one before. In my redesign the nurse, the surgeon and authentication each run their own setup at the same time, and nobody waits on anybody."
         },
         {
           "type": "p",
@@ -1350,7 +1440,7 @@ const KuBrand: CaseStudy = {
   "title": "KU Brand",
   "heading": "KU Brand",
   "short": "Research, design and frontend for the University of Kansas brand site, part of a campus-wide rebrand across websites serving 50,000+ users. Traffic across ku.edu grew 30% after launch, a team result.",
-  "glance": {"role": "UX Designer & Front-End Developer", "domain": "Design systems, university web platform (80K+ daily visitors)", "impact": "Live WCAG contrast sandbox; color, type and spacing tokens"},
+  "glance": {"role": "UX Designer & Front-End Developer", "domain": "Design systems, university web platform (50,000+ people)", "problem": "After KU’s rebrand, people struggled to find brand guidelines and assets.", "impact": "+30% traffic across ku.edu after launch, a team result of the rebrand"},
   "problem": "KU refreshed its identity, and its brand site had to catch up. People struggled to find guidelines and assets on the old site.",
   "metrics": [
     {
@@ -1358,8 +1448,8 @@ const KuBrand: CaseStudy = {
       "label": "Traffic across ku.edu after launch (a team result)"
     },
     {
-      "value": "80K+",
-      "label": "Daily visitors across KU’s websites"
+      "value": "100+",
+      "label": "Pages and sites I designed and built across KU"
     }
   ],
   "caveat": "A new brand site for KU communicators and campus partners, live at brand.ku.edu. The traffic numbers are a team result of the campus-wide rebrand, not mine alone.",
@@ -1370,7 +1460,7 @@ const KuBrand: CaseStudy = {
     },
     {
       "label": "Role",
-      "value": "UX Designer / Front-End Developer. I co-led the design of the brand website."
+      "value": "UX Designer / Front-End Developer. I co-owned the brand site’s layout and design with one other developer."
     },
     {
       "label": "Timeline",
@@ -1382,7 +1472,7 @@ const KuBrand: CaseStudy = {
     },
     {
       "label": "Team",
-      "value": "30+ content designers, marketers and developers"
+      "value": "Brand site: me and one other developer. The wider rebrand: 30+ content designers, marketers and developers"
     },
     {
       "label": "Tools",
@@ -1402,7 +1492,8 @@ const KuBrand: CaseStudy = {
         {
           "type": "list",
           "items": [
-            "Co-led the design of the brand website",
+            "Co-owned the brand site’s layout and design; one other developer and I ran the site",
+            "Designed and built 100+ pages and sites across KU over three years",
             "Interviewed Kansans, alumni, students and staff",
             "Mapped and grouped the content",
             "Designed and built the pages (HTML, CSS, JavaScript)",
@@ -1820,7 +1911,7 @@ const KuBrand: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "Traffic across ku.edu grew 30% after launch. KU’s websites serve 50,000+ users and reach 80,000+ daily visitors."
+          "text": "Traffic across ku.edu grew 30% after launch. KU’s websites serve 50,000+ people."
         },
         {
           "type": "link",
@@ -2611,7 +2702,7 @@ const Esri: CaseStudy = {
   "title": "Esri Calcite",
   "heading": "Calcite Design System Documentation",
   "short": "UI/UX design and front-end internship at Esri: an internal documentation website for the Calcite Design System, for designers and developers.",
-  "glance": {"role": "UI/UX Design & Front-End Intern", "domain": "Developer tooling, design system documentation", "impact": "50%+ better content discoverability for 20+ designers and developers"},
+  "glance": {"role": "UI/UX Design & Front-End Intern", "domain": "Developer tooling, design system documentation", "problem": "Designers and developers had no single place to check how a Calcite component behaves and what code to copy.", "impact": "50%+ better content discoverability for 20+ designers and developers"},
   "problem": "Esri’s designers and developers had no single website to check how a component behaves, how to use it, or what code to copy.",
   "metrics": [
     {
@@ -2623,7 +2714,7 @@ const Esri: CaseStudy = {
       "label": "Designers and developers"
     }
   ],
-  "caveat": "The 50%+ compares the new pages with the previous documentation, which was plain HTML with little cleanup. To follow privacy and NDA rules, I generalized internal metrics and unreleased component specs.",
+  "caveat": "The 50%+ comes from A/B tests that timed how long people took to find content in the previous documentation (plain HTML with little cleanup) and in my design. To follow privacy and NDA rules, I generalized internal metrics and unreleased component specs.",
   "spec": [
     {
       "label": "Product",
@@ -2979,7 +3070,7 @@ const Luminary: CaseStudy = {
   "title": "Luminary",
   "heading": "Luminary Campus Navigation",
   "short": "UX design for Luminary, an AppTeamCarolina iOS app that helps students find accessible routes around the UNC Chapel Hill campus.",
-  "glance": {"role": "UX Designer, AppTeamCarolina", "domain": "Accessible campus navigation, iOS", "impact": "Accessible routing tested in 50+ student sessions"},
+  "glance": {"role": "UX Designer, AppTeamCarolina", "domain": "Accessible campus navigation, iOS", "problem": "Map apps miss what students with mobility needs care about: working elevators, slopes and accessible entrances.", "impact": "Accessible routing tested in 50+ student sessions"},
   "problem": "Commercial map apps miss what students with mobility needs care about on campus: working elevators, steep slopes, accessible entrances and construction detours.",
   "metrics": [
     {

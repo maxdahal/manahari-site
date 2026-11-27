@@ -24,7 +24,10 @@ const LOOP = 30; // seconds for one card to travel the whole way
 
 /* backdrop: "cards" for the drifting artwork, "hole" for the dust black hole
    that answers the pointer (components/BlackHole.tsx) */
-export function HeroStage({ status, resume, pics, backdrop = "cards" }: { status: string; resume: string; pics: HeroPic[]; backdrop?: "cards" | "hole" }) {
+/* proof: three outcomes under the actions, each with its honest limit */
+export type HeroProof = { value: string; label: string; note: string; href: string };
+
+export function HeroStage({ status, resume, pics, proof = [], backdrop = "cards" }: { status: string; resume: string; pics: HeroPic[]; proof?: HeroProof[]; backdrop?: "cards" | "hole" }) {
   const root = useRef<HTMLElement>(null);
 
   // one entrance: the headline rises word by word, then the rest blurs in
@@ -35,7 +38,7 @@ export function HeroStage({ status, resume, pics, backdrop = "cards" }: { status
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline({ delay: 0.1, defaults: { ease: "expo.out" } })
         .fromTo(el.querySelectorAll(".hero__title .w > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045 }, 0)
-        .fromTo(el.querySelectorAll(".hstage__status, .hstage .actions"), { autoAlpha: 0, y: 16, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, stagger: 0.08 }, 0.35);
+        .fromTo(el.querySelectorAll(".hstage__status, .hstage .actions, .hproof"), { autoAlpha: 0, y: 16, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, stagger: 0.08 }, 0.35);
     });
     // pause the drift while the hero is out of view
     const io = new IntersectionObserver(([e]) => el.classList.toggle("is-off", !e.isIntersecting));
@@ -63,7 +66,7 @@ export function HeroStage({ status, resume, pics, backdrop = "cards" }: { status
       <div className="hstage__intro">
         <p className="hstage__status"><i aria-hidden="true" />{status}</p>
         <h1 className="hero__title" id="hero-title">
-          {[["Hi, I’m Manahari.", "hero__hi"], ["I’m a product designer with frontend engineering depth.", "hero__role"]].map(([line, cls]) => (
+          {[["I design software people can trust", "hero__hi"], ["when mistakes cost a lot.", "hero__tail"]].map(([line, cls]) => (
             <span className={cls} key={cls}>
               {line.split(" ").map((w, i) => (
                 <Fragment key={i}><span className="w"><span>{w}</span></span>{" "}</Fragment>
@@ -71,7 +74,7 @@ export function HeroStage({ status, resume, pics, backdrop = "cards" }: { status
             </span>
           ))}
         </h1>
-        <p className="hero__sub">I specialize in design systems, developer tooling and high-stakes software, most recently for Karl Storz, the University of Kansas and Esri. Now I’m getting my master’s in HCI at UNC.</p>
+        <p className="hero__sub">I’m Manahari, a product designer with frontend engineering depth. Most recently at Karl Storz, before that the University of Kansas and Esri.</p>
         <div className="actions">
           <a className="hbtn" href="#work">
             See case studies
@@ -85,6 +88,19 @@ export function HeroStage({ status, resume, pics, backdrop = "cards" }: { status
             <span className="sr-only"> (PDF, opens in a new tab)</span>
           </a>
         </div>
+        {proof.length ? (
+          <ul className="hproof" aria-label="Selected outcomes">
+            {proof.map((p) => (
+              <li key={p.value}>
+                <a href={p.href}>
+                  <b>{p.value}</b>
+                  <span>{p.label}</span>
+                  <small>{p.note}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   );

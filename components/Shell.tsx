@@ -54,7 +54,7 @@ export function Header({ current }: { current?: string }) {
 /* the two source colours, Himalayan blue and rhododendron crimson: shown in the footer
    colophon and at the Nepal stop in the About section. Decorative; the footer line names them. */
 function NepalDots() {
-  return <span className="nepal-dots" aria-hidden="true"><i style={{ background: "#003893" }} /><i style={{ background: "#DC143C" }} /></span>;
+  return <span className="nepal-dots" aria-hidden="true"><i style={{ background: "#DC143C" }} /></span>;
 }
 
 /* The footer is a dark stage, like the hero, so the page opens and closes on the
@@ -81,7 +81,7 @@ export function Footer({ hole = true }: { hole?: boolean }) {
         </div>
         <p className="site-foot__colors">
           <NepalDots />
-          Colors from home: Himalayan blue and rhododendron, Nepal’s national flower.
+          The red marks are rhododendron, Nepal’s national flower.
           {hole ? <BlackHole place="foot" /> : null}
         </p>
       </div>

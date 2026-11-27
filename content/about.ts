@@ -68,13 +68,13 @@ export const about = {
     {
       "when": "2022 to 2025",
       "place": "Kansas",
-      "text": "I worked on hundreds of KU web pages as a UX designer and front-end developer, and co-led the design of the brand site.",
+      "text": "I designed and built 100+ KU web pages and sites as a UX designer and front-end developer, and co-owned the design of the brand site.",
       "items": [
         {
           "when": "Jun 2022 to Apr 2025",
           "title": "UX Designer / Front-End Developer",
           "org": "University of Kansas · Lawrence, KS",
-          "text": "Over three years I worked on hundreds of pages across ku.edu and its sub-sites, and co-led the design of the brand website. Traffic across ku.edu grew 30% after launch, a team result with 30+ content designers, marketers and developers.",
+          "text": "Over three years I designed and built 100+ pages and sites across ku.edu, and co-owned the brand site’s layout and design with one other developer. Traffic across ku.edu grew 30% after launch, a team result with 30+ content designers, marketers and developers.",
           "link": {
             "text": "Read the KU Brand case study",
             "href": "/work/ku-brand"
@@ -155,8 +155,8 @@ export const about = {
         "In progress"
       ],
       [
-        "ASIS&T",
-        "Poster · 2 pages",
+        "ASIS&T virtual poster",
+        "Examining Community Information Environments About AI Data Center Development: A Content Analysis of Local News Coverage",
         "Accepted"
       ],
       [

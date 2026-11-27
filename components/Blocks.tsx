@@ -5,6 +5,14 @@ import { ArmPanel } from "./ArmPanel";
 import { KuSandbox } from "./KuSandbox";
 import { Frame } from "./Frame";
 
+/* The v1 captures were drawn as rounded cards on a near-white page, so about
+   22px of that page is baked into each corner. Clipping by the same share of
+   the image's own size scales with any display width, so the corners never
+   show white on the dark theme. */
+const V1_CORNER = 22;
+const corners = (src: string, w: number, h: number): React.CSSProperties | undefined =>
+  src.includes("/images/v1/") ? { borderRadius: `${(V1_CORNER / w) * 100}% / ${(V1_CORNER / h) * 100}%` } : undefined;
+
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
@@ -22,7 +30,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                   <p>{b.text}</p>
                 </div>
                 <figure className="split__fig">
-                  <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" />
+                  <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" style={corners(b.img.src, b.img.w, b.img.h)} />
                   {b.caption ? <figcaption>{b.caption}</figcaption> : null}
                 </figure>
               </div>
@@ -92,13 +100,13 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "figure":
             return (
-              <figure key={i} className={`figure${b.size ? ` figure--${b.size}` : ""}`}>
+              <figure key={i} className="figure">
                 {b.frame ? (
                   <Frame tag={b.frame} size={`${b.img.w} × ${b.img.h}`}>
-                    <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" />
+                    <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" style={corners(b.img.src, b.img.w, b.img.h)} />
                   </Frame>
                 ) : (
-                  <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" />
+                  <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" style={corners(b.img.src, b.img.w, b.img.h)} />
                 )}
                 {b.caption ? <figcaption style={b.frame ? { marginTop: 44 } : undefined}>{b.caption}</figcaption> : null}
               </figure>
@@ -108,7 +116,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               <div className={`gallery gallery--c${b.cols ?? 2}${b.items.every((g) => g.h > g.w * 1.3) ? " gallery--tall" : ""}`} style={{ "--cols": b.cols ?? 2 } as React.CSSProperties}>
                 {b.items.map((g) => (
                   <figure key={g.src}>
-                    <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
+                    <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" style={corners(g.src, g.w, g.h)} />
                     {g.caption ? <figcaption>{g.caption}</figcaption> : null}
                   </figure>
                 ))}
@@ -135,7 +143,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                     <div className="stage__imgs">
                       {r.items.map((g) => (
                         <figure key={g.src}>
-                          <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
+                          <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" style={corners(g.src, g.w, g.h)} />
                           {g.caption ? <figcaption>{g.caption}</figcaption> : null}
                         </figure>
                       ))}

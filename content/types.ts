@@ -13,8 +13,7 @@ export type Block =
   | { type: "decisions"; items: { title: string; text: string; instead?: string }[] }
   /* tried versions in order, e.g. V1 to V6 */
   | { type: "versions"; items: { tag: string; title: string; text: string; kept?: boolean }[] }
-  /* size: "sm" for small diagrams, so they don't blow up to full width */
-  | { type: "figure"; img: Img; caption: string; frame?: string; size?: "sm" | "md" }
+  | { type: "figure"; img: Img; caption: string; frame?: string }
   /* text beside a picture: breaks up long runs of copy */
   | { type: "split"; text: string; title?: string; img: Img; caption?: string; flip?: boolean }
   | { type: "video"; webm: string; mp4: string; poster: string; w: number; h: number; caption: string; label: string }

@@ -9,30 +9,27 @@ const SurgicalConsole: CaseStudy = {
   "slug": "surgical-console",
   "title": "Luna Surgical Console",
   "heading": "Luna Surgical Console",
-  "short": "UX design at Karl Storz. Three projects for Luna, a robotic surgery console: arm identity, a gallery with a video editor, and live annotation.",
-  "glance": {"role": "UX Design Intern, Karl Storz (Summer 2026, 3 months)", "domain": "Medical robotics, high-stakes surgical software", "problem": "Nurses couldn’t tell which robotic arm needed help, and scrub nurses couldn’t see what the surgeon pointed at.", "impact": ">50% less case-setup time than the old screens, in exploratory prototype tests"},
-  "problem": "A surgery team had one second to understand a screen. Scrub nurses could not see what the surgeon pointed at.",
-  "part": "I designed three fixes for a surgical console: arm identity, a gallery with a video editor, and live annotation.",
+  "short": "UX design at Karl Storz. How an operating-room team shares one picture of a robotic surgery: arm status, a video workspace and live annotation.",
+  "glance": {
+    "role": "UX Design Intern, Karl Storz (Summer 2026, 3 months)",
+    "domain": "Medical robotics, high-stakes surgical software",
+    "problem": "Four people around a robotic surgery each saw a different slice of it, and the surgeon could spare about a second to look away.",
+    "impact": "Case setup from about 10 minutes to about 5, in exploratory prototype tests with engineers"
+  },
+  "problem": "I helped rethink how an operating-room team shares situational awareness around a robotic surgical system, so nurses and residents can understand, communicate and act without breaking the surgeon’s focus.",
+  "part": "Arm status, a video workspace and live annotation, designed as one system for the whole room.",
   "metrics": [
     {
       "value": ">50%",
-      "label": "Less task-completion time in exploratory usability testing"
+      "label": "Less case-setup time in exploratory prototype tests, about 10 minutes to about 5"
     },
     {
-      "value": "30+",
-      "label": "Workflow screens restructured"
-    },
-    {
-      "value": "100+",
-      "label": "Figma components refined"
+      "value": "<4",
+      "label": "Taps per person to finish their part of setup, down from 5 to 10 clicks"
     }
   ],
-  "caveat": "A working prototype built for Luna, a surgical robot’s operating system. The >50% compares case setup on the old screens with my redesign, in exploratory tests of the prototype with five engineers and an intern. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
+  "caveat": "Exploratory, moderated tests of a Figma prototype: about 10 simulated sessions with five engineers and one intern, not clinical staff. This is an early usability signal, not clinical or production evidence. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
   "spec": [
-    {
-      "label": "Product",
-      "value": "Luna robotic surgical console software"
-    },
     {
       "label": "Organization",
       "value": "Karl Storz / Asensus Surgical"
@@ -43,101 +40,127 @@ const SurgicalConsole: CaseStudy = {
     },
     {
       "label": "Timeline",
-      "value": "May to August 2026"
-    },
-    {
-      "label": "Tools",
-      "value": "Figma, Interactive Prototype"
+      "value": "May to August 2026 (3 months)"
     },
     {
       "label": "Team",
-      "value": "My design mentor, my clinical supervisor, and the software and clinical engineering teams"
+      "value": "My design mentor and clinical supervisor, with software, hardware and clinical engineering, product managers and an in-house surgeon"
     },
     {
       "label": "Scope",
-      "value": "Live video editor, console dashboard, case setup and the component system"
+      "value": "Arm status, case setup, the video workspace and gallery, live annotation, and the component system behind them"
+    },
+    {
+      "label": "Platform",
+      "value": "Console primary display, secondary touch display, tablet and wall monitor"
+    },
+    {
+      "label": "Deliverables",
+      "value": "Workflows and user flows, wireframes, a component library, an interactive Figma prototype, hand-off docs and a test plan"
     }
   ],
   "sections": [
     {
-      "id": "action",
-      "stage": "TL;DR",
-      "title": "At a glance",
+      "id": "overview",
+      "stage": "Overview",
+      "title": "The short version",
       "blocks": [
         {
-          "type": "list",
-          "items": [
-            "I split the work into three projects: arm identity, a gallery with a video editor, and live annotation.",
-            "I phased them as crawl, walk, run, so engineering could ship each step as soon as it was ready.",
-            "I wrote the component rules first: one alert scale (green running, amber warning, red error, grey inactive), with every state shown by color, word and icon together.",
-            "Each arm kept its own color as a thin bar. The wall monitor showed only the video and the surgeon’s marks, and pins got numbers so they could be called out by voice.",
-            "Annotation took six versions before it became a named mode with a clear way out.",
-            "I mapped the voice-assisted workflows, restructured 30+ workflow screens, refined 100+ Figma components, and built the prototype."
-          ]
+          "type": "p",
+          "text": "Luna is the operating system for a robotic surgery console. During a case, a surgeon, two nurses and residents work around it from different places, each seeing a different slice of the same surgery. The interface gave them no way to share it."
+        },
+        {
+          "type": "p",
+          "text": "Three connected parts fix that: arm status, the video workspace and live annotation. Together they set what each person sees, how the team points at the same thing, and how anyone acts without pulling the surgeon’s eyes off the anatomy."
         }
       ]
     },
     {
       "id": "my-role",
-      "stage": "TL;DR",
+      "stage": "Overview",
       "title": "My role",
       "blocks": [
         {
           "type": "p",
-          "text": "I was the UX design intern on Luna from May to August 2026. I worked with my design mentor, my clinical supervisor, and the software and clinical engineering teams. What I owned:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Reframing the brief, from video annotation tools to a shared picture of what the surgeon sees.",
-            "The design of all three projects: arm identity, the gallery and video editor, and live annotation.",
-            "The component rules and the alert scale, written before any full screen.",
-            "The Figma prototype, the exploratory usability tests, and a review of the prototype against Nielsen’s 10 usability heuristics.",
-            "The hand-off: the prototype, the component library and a test plan with 10 tasks."
-          ]
+          "text": "UX design intern, working with a design mentor and a clinical supervisor. I owned the framing, the designs for all three parts, the prototype, the sessions and the hand-off. My mentor owned the existing design system and the phasing approach. Final calls sat with my clinical supervisor, so my job was to bring evidence and trade-offs."
         },
         {
           "type": "p",
-          "text": "My design mentor owned the original design system. The new screens, flows and prototypes on this page are mine. Scope was a shared call: my mentor, my clinical supervisor and I agreed on it together."
+          "text": "Engineering went on to build some of these designs; which ones is under NDA."
         }
       ]
     },
     {
-      "id": "situation",
-      "stage": "Define",
-      "title": "The situation",
+      "id": "the-room",
+      "stage": "The opportunity",
+      "title": "One surgery, four views of it",
       "blocks": [
         {
-          "type": "p",
-          "text": "A robotic surgery console had been in development for 8 years. In the operating room, nobody shared one picture of what was happening. Nurses could not tell which robotic arm needed help, residents had to scrub through an hour of footage to find one moment, and scrub nurses at the wall monitor could not see what the surgeon was pointing at."
-        }
-      ]
-    },
-    {
-      "id": "the-problems",
-      "stage": "Define",
-      "title": "The problems",
-      "blocks": [
+          "type": "figure",
+          "img": {
+            "src": "/images/luna-shared-awareness.svg",
+            "w": 1600,
+            "h": 780,
+            "alt": "Diagram of three flows. Arm status: arm alerts reach the arm panels, read by the circulating nurse. Video workspace: the recorded case, named by procedure step, reaches the gallery and editor, used by the resident. Live annotation: the surgeon’s video and numbered marks reach the wall monitor, watched by the scrub nurse. All three share one component system, one alert scale and one set of arm colors."
+          },
+          "caption": "Who needs what, and where it reaches them. Each row is one part of the project."
+        },
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Which arm is it?",
-              "text": "The arm was only a number. A nurse had to match it to a real arm in the room. Success: the right person knows which arm, and what to do."
+              "term": "Surgeon",
+              "text": "At the console, hands on the controls. Looks away for about a second."
             },
             {
-              "term": "Where is that moment?",
-              "text": "The old editor worked on still images only. A resident had to scrub through an hour of footage. Success: find one moment without scrubbing."
+              "term": "Scrub nurse",
+              "text": "Sterile, by the patient, watching the wall monitor from six feet."
             },
             {
-              "term": "What is the surgeon pointing at?",
-              "text": "Scrub nurses at the wall monitor could not see it. The surgeon’s hands stayed on the controls. Success: a mark reaches the main screen within a second."
+              "term": "Circulating nurse",
+              "text": "Moves around the room handling equipment alerts and records."
+            },
+            {
+              "term": "Resident",
+              "text": "Needs one moment out of hours of recording."
             }
           ]
         },
         {
           "type": "p",
-          "text": "Before this project, staff dealt with high click counts, long screen setup, machine calibration delays and frequent look-aways from the surgical field."
+          "text": "Only the biomed engineer, at the machine before or after surgery, has time to read dense text. Everyone else works in glances."
+        }
+      ]
+    },
+    {
+      "id": "the-problems",
+      "stage": "The opportunity",
+      "title": "Where the old interface broke down",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The legacy UI broke down in the gaps between screens. Each role held a piece of the picture and couldn’t hand it on."
+        },
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "term": "Which arm needs help?",
+              "text": "Alerts named arms by number, and every message looked the same."
+            },
+            {
+              "term": "Where is that moment?",
+              "text": "Review handled still images only, so finding a moment meant scrubbing an hour of footage."
+            },
+            {
+              "term": "What is the surgeon pointing at?",
+              "text": "The live feed couldn’t be marked, and the surgeon couldn’t free a hand to show anyone."
+            },
+            {
+              "term": "Who goes first?",
+              "text": "Case setup ran one person at a time: about 1.5 minutes and 5 to 10 clicks each, about 10 minutes in all."
+            }
+          ]
         },
         {
           "type": "gallery",
@@ -147,268 +170,87 @@ const SurgicalConsole: CaseStudy = {
               "w": 672,
               "h": 222,
               "alt": "Wireframe of the old alerts list: every message looks the same and names an arm by number. The arms stand beside it, and a dashed line asks which one is arm 2.",
-              "caption": "Project 1 · Every message looked the same."
+              "caption": "Arm alerts: every message looked the same."
             },
             {
               "src": "/images/v1/surgical-console-02.webp",
               "w": 672,
               "h": 378,
               "alt": "Wireframe of the old gallery: a grid of six still images with filter chips along the top.",
-              "caption": "Project 2 · Still images with filter chips on top."
+              "caption": "Gallery: still images under filter chips."
             },
             {
               "src": "/images/v1/surgical-console-03.webp",
               "w": 672,
               "h": 378,
               "alt": "Wireframe of the old image editor: a still image on the left, a tools and segments panel on the right, and action buttons along the top.",
-              "caption": "Project 2 · An editor with still images only."
+              "caption": "Editor: still images only."
             }
           ],
           "cols": 1
         },
         {
           "type": "p",
-          "text": "The old screens showed real patient video, so I redrew them as wireframes. Project 3 had no old screen: the old design had no way to mark the live video."
+          "text": "Every “before” is a redrawn wireframe, since the originals showed patient video."
         }
       ]
     },
     {
-      "id": "task",
-      "stage": "Define",
-      "title": "Reframing the goal",
+      "id": "the-rule",
+      "stage": "The opportunity",
+      "title": "The rule above all others",
       "blocks": [
         {
-          "type": "p",
-          "text": "The brief asked for video annotation tools. I reframed the goal: help everyone in the room share an understanding of what the surgeon sees, without making the surgeon look away from the 3D viewer."
-        },
-        {
-          "type": "p",
-          "text": "A surgeon looks at the console for about a second at a time, so every action had to feel instant."
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "stage": "Define",
-      "title": "Scope trade-offs",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "I focused on real operating room problems. These ideas waited:"
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Post-operative AI analytics",
-              "text": "I left video analysis after surgery for later, to focus on fast, real-time controls during live procedures."
-            },
-            {
-              "term": "3D anatomical reconstruction",
-              "text": "I left 3D rendering out to keep the main video feed at a high frame rate."
-            },
-            {
-              "term": "Scope agreement",
-              "text": "My design mentor, my clinical supervisor and I put usability during surgery, situational awareness and safety ahead of post-case features."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "three-projects",
-      "stage": "Define",
-      "title": "Three projects",
-      "blocks": [
-        {
-          "type": "projects",
-          "items": [
-            {
-              "icon": "arms",
-              "term": "Arm identity",
-              "text": "A color bar shows which arm has an error or warning."
-            },
-            {
-              "icon": "gallery",
-              "term": "Gallery and video editor",
-              "text": "A gallery named by procedure step, and a video editor."
-            },
-            {
-              "icon": "annotate",
-              "term": "Live annotation",
-              "text": "Marks made on a tablet appear on the main screen."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "research-method",
-      "stage": "Research",
-      "title": "How I learned the room",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "I couldn’t design for an operating room from my desk, so I started with the people who knew it."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Documentation",
-              "text": "I read the console’s official UX documentation to learn the existing screens, states and rules."
-            },
-            {
-              "term": "Interviews",
-              "text": "I interviewed about 20 people, including my clinical supervisor and my design mentor, about who stands where and what each role needs."
-            },
-            {
-              "term": "What came out of it",
-              "text": "The four roles below, the one-second glance as the core constraint, and the setup problem: on the old screen each person waited for the one before."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "users-and-environment",
-      "stage": "Research",
-      "title": "Roles in the operating room",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "I designed for four roles standing in four different places in the room."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Surgeon",
-              "text": "At the console. Eyes in the 3D viewer, hands on the controls. Needs to mark, measure and capture anatomy in seconds without breaking focus."
-            },
-            {
-              "term": "Scrub nurse",
-              "text": "Sterile, by the patient. Watches the wall monitor from 6 feet. Needs to see instantly what the surgeon points to, without reading small labels."
-            },
-            {
-              "term": "Circulating nurse",
-              "text": "Walks the room, unsterile. Handles equipment alerts, recording states, patient privacy and case records."
-            },
-            {
-              "term": "Biomed engineer",
-              "text": "At the machine, before or after surgery. Reviews system logs and module states."
-            }
-          ]
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Key insight",
-              "text": "Only the biomed engineer has time to read dense text. The other three rely on one-second glances."
-            }
-          ]
-        },
-        {
-          "type": "h3",
-          "text": "Environment constraints"
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Bright endoscope feed",
-              "text": "Warm interface colors looked like anatomy."
-            },
-            {
-              "term": "Brief, fragmented attention",
-              "text": "Surgeons looked for only a second at a time."
-            },
-            {
-              "term": "Safety alerts first",
-              "text": "Machine safety warnings beat every other message."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "constraints",
-      "stage": "Research",
-      "title": "Constraints",
-      "blocks": [
-        {
-          "type": "figure",
+          "type": "split",
+          "title": "Protect the surgeon’s focus",
+          "text": "Anything that pulls the surgeon’s eyes out of the 3D viewer costs more than any number of clicks. The one-second glance came from watching recordings of past surgeries. Research on surgical reaction time supports keeping it short: in one simulated microsurgery study, reactions took about a third of a second, and the authors note that surgery “require[s] a fast reaction time” (Pfister et al., 2014). So nothing permanent sits on the surgical picture, and safety alerts, like an arm’s force limit, outrank everything in every mode.",
           "img": {
             "src": "/images/v1/surgical-console-05.webp",
             "w": 968,
             "h": 396,
             "alt": "Diagram: a surgeon looks at the screen for one second"
           },
-          "caption": ""
+          "caption": "Source: Pfister et al., “Comparison of Reaction Response Time between Hand and Foot Controlled Devices in Simulated Microsurgical Testing,” BioMed Research International, 2014."
         },
         {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Tight timelines",
-              "text": "In development for 8 years, so requirements had to move quickly."
-            },
-            {
-              "term": "Many stakeholders to align",
-              "text": "Surgeons, engineers, PMs and executive leadership."
-            },
-            {
-              "term": "The operating room",
-              "text": "Screen distance, lighting, gloves and noise."
-            }
-          ]
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "The core constraint",
-              "text": "Surgeons glanced at it for one second, so every action had to feel instant. The operating room is dim, the endoscope feed is bright, and machine safety warnings, such as robotic arm force limits, outrank everything else on screen in every mode. Every UI element had to stay out of the anatomy’s way."
-            }
-          ]
+          "type": "p",
+          "text": "The room added its own limits: a bright endoscope feed where warm UI colors read as anatomy, gloved hands, noise, and a product eight years into development."
         }
       ]
     },
     {
-      "id": "the-product",
-      "stage": "Research",
-      "title": "The product",
+      "id": "reframe",
+      "stage": "The strategy",
+      "title": "From annotation tools to a shared picture",
       "blocks": [
         {
-          "type": "figure",
-          "img": {
-            "src": "/images/v1/surgical-console-06.webp",
-            "w": 2080,
-            "h": 802,
-            "alt": "Top view of the system: a patient on the table with robotic arms around them, each arm with its own screen, and one central unit with the main controls."
-          },
-          "caption": "The system around the patient, drawn as an illustration. Robotic arms surround the patient and each has its own screen. One central unit holds the main controls."
+          "type": "p",
+          "text": "The brief asked for video annotation tools. The recordings showed a bigger gap: nobody in the room shared one picture of the surgery. I proposed a plainer goal to my clinical supervisor: help everyone in the room understand what the surgeon sees, without making the surgeon look away. “Video annotation” named a feature; the new goal named an outcome anyone could test a design against."
+        },
+        {
+          "type": "p",
+          "text": "It tied the three parts together. Arm status tells the room what the machine is doing, the video workspace keeps what happened findable, and live annotation lets the surgeon point."
         },
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/surgical-console-07.webp",
-            "w": 2080,
-            "h": 774,
-            "alt": "Wireframe of the console: a primary display with the anatomy view, a secondary touch display, two handles with arm color LEDs, and a wall monitor that shows the live video and marks only."
+            "src": "/images/v1/surgical-console-18.webp",
+            "w": 968,
+            "h": 530,
+            "alt": "Diagram: arm identity before the case, the video editor and live annotation during it, the gallery after"
           },
-          "caption": "The console, redrawn as a wireframe. The wall monitor showed only the live video and the marks."
+          "caption": "Where each part works: arm status before and during the case, annotation and the editor during it, the gallery after."
         }
       ]
     },
     {
-      "id": "strategy",
-      "stage": "Plan",
+      "id": "phasing",
+      "stage": "The strategy",
       "title": "Crawl, walk, run",
       "blocks": [
         {
-          "type": "figure",
+          "type": "split",
+          "text": "My mentor’s team phases work as crawl, walk, run, so engineering can build each step on its own. Crawl: capture, pin and measure in the old editor layouts. Walk: annotation as its own mode on the new console grid. Run: one alert scale and component library across every screen.",
           "img": {
             "src": "/images/v1/surgical-console-09.webp",
             "w": 968,
@@ -418,120 +260,55 @@ const SurgicalConsole: CaseStudy = {
           "caption": ""
         },
         {
-          "type": "p",
-          "text": "Engineering had limited time, so I did not plan one huge redesign. I chose three steps:"
+          "type": "h3",
+          "text": "What waited"
         },
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Fit into the old layouts",
-              "text": "I added basic capture, pin, and measure tools to the old editor."
+              "term": "Post-operative AI analytics",
+              "text": "Deferred, to focus on fast controls during live procedures."
             },
             {
-              "term": "Rebuild with components",
-              "text": "I made annotation its own mode and used the new console grid."
-            },
-            {
-              "term": "Use the same rules everywhere",
-              "text": "I used one alert scale and one component library in the editor, gallery, and service screens."
+              "term": "3D anatomical reconstruction",
+              "text": "Deferred, to keep the main video feed at a high frame rate."
             }
           ]
+        },
+        {
+          "type": "p",
+          "text": "We put usability during surgery, awareness and safety ahead of anything after the case."
         }
       ]
     },
     {
-      "id": "vision-principles",
-      "stage": "Plan",
-      "title": "Vision & principles",
+      "id": "knowns",
+      "stage": "The strategy",
+      "title": "What we knew, what we assumed, and what we needed to validate",
       "blocks": [
-        {
-          "type": "figure",
-          "img": {
-            "src": "/images/v1/surgical-console-10.webp",
-            "w": 968,
-            "h": 556,
-            "alt": "Diagram: six principles around the goal, designing for confidence"
-          },
-          "caption": ""
-        },
-        {
-          "type": "p",
-          "text": "The team’s main goal was “designing for confidence.” Six principles came from it."
-        },
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Informed control",
-              "text": "You can tell what the system did and will do."
+              "term": "Observed",
+              "text": "Recordings of past surgeries: one-second glances, alerts competing with anatomy, setup that ran one person at a time."
             },
             {
-              "term": "Trust and reliability",
-              "text": "The same tap gives the same result."
+              "term": "Heard from stakeholders",
+              "text": "About 20 conversations with the in-house surgeon, designers, software and hardware engineers, product managers and my clinical supervisor."
             },
             {
-              "term": "Situational awareness",
-              "text": "The anatomy matters most."
+              "term": "Engineering constraints",
+              "text": "Keep the feed’s frame rate, follow the console’s official UX documentation, and fit limited build time."
             },
             {
-              "term": "Extensibility",
-              "text": "Components first, so one color scale works everywhere."
+              "term": "Design hypotheses",
+              "text": "Redundant color, word and icon make arm state readable in a glance. Marks on the wall monitor give the scrub nurse the surgeon’s view. Parallel setup is faster."
             },
             {
-              "term": "Clarity",
-              "text": "Every mode is named and has a way out."
-            },
-            {
-              "term": "Familiarity",
-              "text": "Controls people already know."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "lo-fi-sketches",
-      "stage": "Plan",
-      "title": "Early wireframes",
-      "blocks": [
-        {
-          "type": "gallery",
-          "items": [
-            {
-              "src": "/images/v1/surgical-console-11.webp",
-              "w": 672,
-              "h": 420,
-              "alt": "Sketch A: a warning label with L and force limit sits next to the instrument on the video.",
-              "caption": "A · Warning on the picture. A label with L or R sat next to the instrument. Kept."
-            },
-            {
-              "src": "/images/v1/surgical-console-12.webp",
-              "w": 672,
-              "h": 420,
-              "alt": "Sketch B: the whole arm panel is filled with the arm color, and the error dot is red.",
-              "caption": "B · Arm color as a fill. The whole panel took the arm color. Dropped, because it hid the state."
-            },
-            {
-              "src": "/images/v1/surgical-console-13.webp",
-              "w": 672,
-              "h": 420,
-              "alt": "Sketch C: the arm color is a bar along the top edge of the panel. The state shows as a dot and a word.",
-              "caption": "C · Color bar, dot and word. Color showed identity. The dot and the word showed state. Kept."
-            }
-          ],
-          "cols": 3
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Direction A · Controls around the feed",
-              "text": "I placed controls around the video. Kept: warnings attached directly to the robotic arms."
-            },
-            {
-              "term": "Direction B · Keep the feed clear",
-              "text": "I kept the video uncluttered. Kept: measurement numbers shown directly on the video."
+              "term": "Unvalidated assumptions",
+              "text": "That engineers in simulated runs stand in for clinical staff under pressure, that voice survives a noisy room, and that clinicians read our wording as meant."
             }
           ]
         }
@@ -539,12 +316,12 @@ const SurgicalConsole: CaseStudy = {
     },
     {
       "id": "component-system",
-      "stage": "Design",
-      "title": "Component system",
+      "stage": "The design",
+      "title": "Rules before screens",
       "blocks": [
         {
           "type": "p",
-          "text": "I wrote the component rules first, so every screen looks and acts the same."
+          "text": "Before any full screen, I wrote the rules all three parts share: one alert scale (green running, amber warning, red error, grey inactive, cyan only for selection), each arm’s color kept to a thin bar, and solid blocks for active tools."
         },
         {
           "type": "figure",
@@ -554,153 +331,102 @@ const SurgicalConsole: CaseStudy = {
             "h": 440,
             "alt": "Three states, Running, Warning and Error, each shown by color, by word, by icon, and by all three together"
           },
-          "caption": "Each state shown by color, by word, by icon, and by all three together."
+          "caption": "Each state shown by color, by word, by icon, and all three together."
+        }
+      ]
+    },
+    {
+      "id": "arm-status",
+      "stage": "The design",
+      "title": "Arm status: which arm, in one glance",
+      "blocks": [
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "term": "User problem",
+              "text": "A nurse needs to know which physical arm needs help, from across the room."
+            },
+            {
+              "term": "Legacy failure",
+              "text": "Arms were numbers in a list of identical messages."
+            },
+            {
+              "term": "Core insight",
+              "text": "Identity and state are two questions; one color can’t answer both."
+            },
+            {
+              "term": "Explored",
+              "text": "The three sketches below."
+            },
+            {
+              "term": "Decision and trade-off",
+              "text": "The arm’s color shrinks to a thin bar, and state is said three ways: dot, word and icon. That redundancy is deliberate, for color-blind staff and a bright room. The cost is less arm color on screen. I made the case with pros, cons and test results, and my clinical supervisor made the call."
+            },
+            {
+              "term": "Interaction",
+              "text": "Warnings attach to the arm on the video, so the surgeon sees them without leaving the feed."
+            },
+            {
+              "term": "Shared awareness",
+              "text": "Nurse and surgeon read the same arm the same way."
+            }
+          ]
         },
         {
           "type": "gallery",
           "items": [
             {
-              "src": "/images/console-02-6d4cfe0c27.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Draw tool",
-              "caption": "Draw"
+              "src": "/images/v1/surgical-console-11.webp",
+              "w": 672,
+              "h": 420,
+              "alt": "Sketch A: a warning label with L and force limit sits next to the instrument on the video.",
+              "caption": "A · Warning on the picture. Kept."
             },
             {
-              "src": "/images/console-03-4174205457.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Pin tool",
-              "caption": "Pin"
+              "src": "/images/v1/surgical-console-12.webp",
+              "w": 672,
+              "h": 420,
+              "alt": "Sketch B: the whole arm panel is filled with the arm color, and the error dot is red.",
+              "caption": "B · Color as a fill. Dropped: it hid the state."
             },
             {
-              "src": "/images/console-04-dfcdaea043.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Measure tool",
-              "caption": "Measure"
-            },
-            {
-              "src": "/images/console-06-0898b212a4.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Notes tool",
-              "caption": "Notes"
-            },
-            {
-              "src": "/images/console-07-4432b6d695.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Redo action",
-              "caption": "Redo"
-            },
-            {
-              "src": "/images/console-08-844bd38853.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Screenshot action",
-              "caption": "Screenshot"
-            },
-            {
-              "src": "/images/console-09-0240aff6ec.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Clear all action",
-              "caption": "Clear all"
-            },
-            {
-              "src": "/images/console-10-6ae6d92f1e.svg",
-              "w": 112,
-              "h": 196,
-              "alt": "Delete action",
-              "caption": "Delete"
-            },
-            {
-              "src": "/images/console-11-edf12b671a.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Duplicate action",
-              "caption": "Duplicate"
-            },
-            {
-              "src": "/images/console-12-f1b48348ab.svg",
-              "w": 112,
-              "h": 204,
-              "alt": "Fullscreen action",
-              "caption": "Fullscreen"
+              "src": "/images/v1/surgical-console-13.webp",
+              "w": 672,
+              "h": 420,
+              "alt": "Sketch C: the arm color is a bar along the top edge of the panel. The state shows as a dot and a word.",
+              "caption": "C · Color bar, dot and word. Kept."
             }
           ],
-          "cols": 5
+          "cols": 3
         },
         {
           "type": "pairs",
           "items": [
             {
-              "term": "One alert scale",
-              "text": "Green running, amber warning, red error, grey inactive. Cyan only for selection."
+              "term": "Before",
+              "text": "“Arm 2 · Force limit exceeded” in a list of identical rows."
             },
             {
-              "term": "Arms keep their own color",
-              "text": "Shown only as a thin bar on top of the panel. The colors on this page (lavender, sand, pine and pink) are stand-ins: I changed the real arm colors for privacy."
+              "term": "After",
+              "text": "A color bar for which arm; a dot, word and icon for its state."
             },
             {
-              "term": "Tools versus actions",
-              "text": "An active tool is a solid block; actions stay outlines. Only Delete is red."
-            },
-            {
-              "term": "Saying it three ways",
-              "text": "Color, word and icon together, for color-blind staff."
+              "term": "Trade-off",
+              "text": "Less arm color on screen, for a state anyone can read in a second."
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "project-1-arm-identity",
-      "stage": "Design",
-      "title": "Project 1 · Arm identity",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "I kept each arm’s own color, shown only as a bar along the top of the panel."
-        },
-        {
-          "type": "p",
-          "text": "The state shows as a dot and a word: Running, Warning, Error or Inactive."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Instead of",
-              "text": "Filling the panel with the arm color. It hid which arm it was and what it was doing."
-            }
-          ]
-        },
-        {
-          "type": "figure",
-          "img": {
-            "src": "/images/console-26-279be3c21e.webp",
-            "w": 1600,
-            "h": 900,
-            "alt": "The instruments panel with the arm color as a bar along the top"
-          },
-          "caption": "Instruments panel: the arm color showed as a plain bar along the top."
         }
       ]
     },
     {
       "id": "arm-sandbox",
-      "stage": "Design",
-      "title": "Arm sandbox",
+      "stage": "The design",
+      "title": "Try the glance test",
       "blocks": [
         {
-          "type": "h3",
-          "text": "Find the arm that needs help"
-        },
-        {
           "type": "p",
-          "text": "Each arm has its own color, and you get one second. Switch between the designs I tested, from the old number-only panels to the final design, and set each arm’s state. Then take the glance test: the screen shows for one second, and you pick the arm that needs help."
+          "text": "Switch between the designs I tested, from the old number-only panels to the final one, and set each arm’s state. Then take the glance test: the screen shows for one second, and you pick the arm that needs help."
         },
         {
           "type": "armpanel"
@@ -708,211 +434,80 @@ const SurgicalConsole: CaseStudy = {
       ]
     },
     {
-      "id": "project-2-gallery-and-video-editor",
-      "stage": "Design",
-      "title": "Project 2 · Gallery and video editor",
+      "id": "case-setup",
+      "stage": "The design",
+      "title": "Case setup: everyone at once",
       "blocks": [
+        {
+          "type": "p",
+          "text": "Setup was a row of same-size cards in one sequence, so each person waited for the one before. The redesign labels every task with its owner, Bedside or Console, so login, calibration and readiness checks run side by side."
+        },
         {
           "type": "figure",
           "img": {
-            "src": "/images/console-18-bceb1fb1ce.webp",
-            "w": 1280,
+            "src": "/images/luna-case-setup.svg",
+            "w": 1600,
             "h": 720,
-            "alt": "The new editor with numbered pins, a 3.27 cm measurement, a timeline and a tool bar"
+            "alt": "Two timelines. Before: bedside, console and authentication run one after another with waiting between them, 5 to 10 clicks each, about 10 minutes in total. After: all three run at the same time with fewer than 4 taps each, about 5 minutes in total."
           },
-          "caption": "The new editor. Pins carried numbers, the measurement sat on the video, and tools lived in one bottom bar under a timeline."
-        },
-        {
-          "type": "gallery",
-          "items": [
-            {
-              "src": "/images/v1/surgical-console-14.webp",
-              "w": 1024,
-              "h": 582,
-              "alt": "Wireframe of the new gallery: procedures on the left, one filter track with All, Images and Videos, and a grid of cards named by procedure step.",
-              "caption": "Gallery. Cards named by procedure step, with one filter track."
-            },
-            {
-              "src": "/images/v1/surgical-console-15.webp",
-              "w": 1024,
-              "h": 582,
-              "alt": "Wireframe of the new video editor: live video with a recording badge and timer, a timeline with recorded stretches in red and pins in cyan, a tool bar, and a navigation sidebar.",
-              "caption": "Video editor. A timeline under the video, and one labeled bar of tools."
-            }
-          ],
-          "cols": 2
-        },
-        {
-          "type": "decisions",
-          "items": [
-            {
-              "title": "The editor handled video",
-              "text": "A timeline marks recordings and pins.",
-              "instead": "still images only."
-            },
-            {
-              "title": "One labeled tool bar",
-              "text": "Every tool in one bottom bar, each with a word.",
-              "instead": "a side panel of icon tabs."
-            },
-            {
-              "title": "One gallery filter",
-              "text": "All, Images and Videos share one track.",
-              "instead": "separate filter chips."
-            },
-            {
-              "title": "Recording changed the screen",
-              "text": "A red Stop, and the markup tools dim.",
-              "instead": "a state that looked like any other."
-            }
-          ]
-        },
-        {
-          "type": "gallery",
-          "items": [
-            {
-              "src": "/images/console-19-cc6b761fa7.webp",
-              "w": 1280,
-              "h": 720,
-              "alt": "The recording state with a red REC badge and a Stop button",
-              "caption": "Recording. The first control became a red Stop, and the markup tools dimmed."
-            },
-            {
-              "src": "/images/console-20-5fb9ae48d8.webp",
-              "w": 1280,
-              "h": 720,
-              "alt": "The new gallery with a procedures list and All, Images and Videos tabs",
-              "caption": "The new gallery. Procedures by date on the left, one track for All, Images and Videos."
-            }
-          ],
-          "cols": 2
-        },
-        {
-          "type": "gallery",
-          "items": [
-            {
-              "src": "/images/console-23-efa1ebb08d.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Gallery, all media",
-              "caption": "All"
-            },
-            {
-              "src": "/images/console-24-662d520da5.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Gallery, images",
-              "caption": "Images"
-            },
-            {
-              "src": "/images/console-25-76b1a46dd1.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Gallery, videos",
-              "caption": "Videos"
-            }
-          ],
-          "cols": 1
-        },
-        {
-          "type": "gallery",
-          "items": [
-            {
-              "src": "/images/console-14-53d587ef8d.svg",
-              "w": 453,
-              "h": 290,
-              "alt": "Gallery tab",
-              "caption": "Gallery tab"
-            },
-            {
-              "src": "/images/console-15-f1c113985a.svg",
-              "w": 428,
-              "h": 202,
-              "alt": "Screenshots panel",
-              "caption": "Screenshots panel"
-            },
-            {
-              "src": "/images/console-16-cec2e33647.svg",
-              "w": 428,
-              "h": 244,
-              "alt": "Captures panel opened as a grid of saved images",
-              "caption": "Captures panel"
-            },
-            {
-              "src": "/images/console-17-79778c49b0.svg",
-              "w": 426,
-              "h": 604,
-              "alt": "Media popup",
-              "caption": "Media popup"
-            }
-          ],
-          "cols": 2
-        }
-      ]
-    },
-    {
-      "id": "inside-the-video-editor",
-      "stage": "Design",
-      "title": "Inside the video editor",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "I placed each region by how often people look at it and reach for it: the live video, marks and action ribbon all the time; status and timeline sometimes; menus rarely."
-        },
-        {
-          "type": "p",
-          "text": "I named six regions on the editor screen, so designers, software engineers and clinical specialists could talk about it without confusion:"
+          "caption": "Schematic. Only the totals and the click counts were measured."
         },
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Global Header",
-              "text": "Breadcrumbs and short-lived system notices. Never moves or flashes."
+              "term": "Before",
+              "text": "One person at a time: 5 to 10 clicks each, about 10 minutes."
             },
             {
-              "term": "Central Workspace",
-              "text": "The endoscope feed. Nothing permanent ever sits on top of the surgical picture."
+              "term": "After",
+              "text": "Everyone at once: fewer than 4 taps each, about 5 minutes in prototype runs."
             },
             {
-              "term": "Action Ribbon",
-              "text": "Tools along the bottom that change with the mode, sized for gloved hands."
-            },
-            {
-              "term": "Quick Access Tray",
-              "text": "Captures panel showing saved stills and clips."
-            },
-            {
-              "term": "Nav Sidebar",
-              "text": "Switches whole views (gallery, instruments) without affecting the current frame."
-            },
-            {
-              "term": "Global Footer",
-              "text": "The case timeline: elapsed time, with captures and pins marked in color."
+              "term": "Trade-off",
+              "text": "With everyone acting at once, every task must show its owner."
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "video-workspace",
+      "stage": "The design",
+      "title": "Video workspace: capture now, find it later",
+      "blocks": [
         {
-          "type": "figure",
-          "img": {
-            "src": "/images/console-21-d36600b9b3.webp",
-            "w": 1920,
-            "h": 1080,
-            "alt": "The live video editor with a back button and breadcrumb at the top, numbered pins and a measurement on the feed, a timeline below, and one tool bar at the bottom"
-          },
-          "caption": "The live video editor. The feed sits in the center with no permanent overlays. The timeline and the tool bar sit below it."
-        },
-        {
-          "type": "h3",
-          "text": "Five key decisions and what each one replaced"
+          "type": "pairs",
+          "items": [
+            {
+              "term": "User problem",
+              "text": "The whole surgery records automatically. The surgeon needs to capture a moment without looking away; a resident needs to find it later."
+            },
+            {
+              "term": "Legacy failure",
+              "text": "Still images only, filter chips, and a recording state that looked like any other."
+            },
+            {
+              "term": "Core insight",
+              "text": "Capture happens by time; review happens by procedure step. The workspace translates one into the other."
+            },
+            {
+              "term": "Interaction",
+              "text": "Six named regions, placed by how often people look and reach: the feed always clear, a tool bar sized for gloves, the timeline below. The surgeon can do by voice anything someone else does by hand (voice existed only in the prototype)."
+            },
+            {
+              "term": "Shared awareness",
+              "text": "Captures land in the gallery named by procedure step, so a resident finds a moment by what happened."
+            }
+          ]
         },
         {
           "type": "decisions",
           "items": [
             {
-              "title": "Annotation became a mode",
-              "text": "A tool rail, a cyan border and a banner.",
-              "instead": "five tool buttons always on."
+              "title": "One labeled tool bar",
+              "text": "Every tool in one bottom bar, each with a word.",
+              "instead": "a side panel of icon tabs."
             },
             {
               "title": "Captures in a corner player",
@@ -920,65 +515,72 @@ const SurgicalConsole: CaseStudy = {
               "instead": "a drawer that pushed the video off center."
             },
             {
-              "title": "The wall monitor shows part of the screen",
-              "text": "Only the video and the surgeon’s marks.",
-              "instead": "a cluttered copy of the whole screen."
-            },
-            {
-              "title": "Pins got numbers",
-              "text": "So a pin can be called out by voice.",
-              "instead": "unnumbered pins and a side list."
-            },
-            {
-              "title": "On-demand voice command logs",
-              "text": "A quiet voice indicator sits in the system status.",
-              "instead": "an audio chime alone. In a noisy room, nobody noticed when speech recognition failed, and people stopped trusting it."
+              "title": "Voice log on demand",
+              "text": "A quiet status indicator; the log opens when needed.",
+              "instead": "a chime nobody noticed failing in a noisy room, or a transcript that cluttered the feed."
             }
           ]
-        },
-        {
-          "type": "p",
-          "text": "Demo session trade-off: I ran a team demo with dummy data to test the command log. A transcript that stayed on screen cluttered the video, so I moved the voice log to the background. People open it from the control panel when they need it."
         },
         {
           "type": "gallery",
           "items": [
             {
-              "src": "/images/console-22-4900e38a87.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "The live video editor while recording, with a red REC badge and timer, a timeline with markers, Stop and Snap, and a controls rail on the right",
-              "caption": "Recording on: the markup tools dimmed, so nobody edited by accident while recording."
+              "src": "/images/console-21-d36600b9b3.webp",
+              "w": 1920,
+              "h": 1080,
+              "alt": "The live video editor with a back button and breadcrumb at the top, numbered pins and a measurement on the feed, a timeline below, and one tool bar at the bottom",
+              "caption": "The editor. Nothing permanent on the feed; the timeline and tool bar sit below it."
             },
             {
-              "src": "/images/console-27-056df30be1.svg",
-              "w": 800,
-              "h": 450,
-              "alt": "Wireframe of the editor in voice standby: a microphone in the center of the feed and the words Voice standby, Waiting for the wake phrase",
-              "caption": "Voice standby: the system was awake and waited for the wake phrase."
+              "src": "/images/console-20-5fb9ae48d8.webp",
+              "w": 1280,
+              "h": 720,
+              "alt": "The new gallery with a procedures list and All, Images and Videos tabs",
+              "caption": "The gallery. Procedures on the left, one track for All, Images and Videos."
             }
           ],
           "cols": 2
+        },
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "term": "Before",
+              "text": "Still images, icon tabs and an hour of scrubbing."
+            },
+            {
+              "term": "After",
+              "text": "A timeline with recordings and pins, one labeled tool bar, captures named by step."
+            },
+            {
+              "term": "Trade-off",
+              "text": "The voice log left the screen, so checking a failed command takes a tap."
+            }
+          ]
         }
       ]
     },
     {
-      "id": "annotation-became-a-mode",
-      "stage": "Design",
-      "title": "Annotation became a mode",
+      "id": "live-annotation",
+      "stage": "The design",
+      "title": "Live annotation: point without letting go",
       "blocks": [
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Early hypothesis",
-              "text": "If surgeons could mark, measure and save images on the live video without looking away, everyone in the room would see what the surgeon saw."
+              "term": "User problem",
+              "text": "The scrub nurse can’t see what the surgeon points at, and the surgeon’s hands stay on the controls."
+            },
+            {
+              "term": "Legacy failure",
+              "text": "There was no way to mark the live video at all."
+            },
+            {
+              "term": "Core insight",
+              "text": "The hard part was the state, not the button: in a glance, people must know whether a touch will mark the live video."
             }
           ]
-        },
-        {
-          "type": "p",
-          "text": "Annotation took 6 versions (pills, switches, toggles). I ended with a mode and a check button to exit."
         },
         {
           "type": "versions",
@@ -986,7 +588,7 @@ const SurgicalConsole: CaseStudy = {
             {
               "tag": "V1",
               "title": "Watch and Annotate segments",
-              "text": "Watching is not a mode."
+              "text": "Watching isn’t a mode."
             },
             {
               "tag": "V2",
@@ -1001,7 +603,7 @@ const SurgicalConsole: CaseStudy = {
             {
               "tag": "V4",
               "title": "Tap the pill again to leave",
-              "text": "Leaving needs its own button."
+              "text": "Leaving needs its own control."
             },
             {
               "tag": "V5",
@@ -1020,77 +622,28 @@ const SurgicalConsole: CaseStudy = {
           "type": "pairs",
           "items": [
             {
-              "term": "What I learned",
-              "text": "The real problem was the state. Once I designed the mode, the button was easy."
+              "term": "Decision and trade-off",
+              "text": "A named mode with three cues (tool rail, cyan edge, banner), left with a round tick that keeps the marks. One more step than an always-on tool, so no tap leaves a stray mark."
+            },
+            {
+              "term": "Interaction",
+              "text": "The tablet keeps the tools; the wall monitor gets only video and marks. Pins carry numbers, so “pin two” can be called out by voice."
+            },
+            {
+              "term": "Shared awareness",
+              "text": "The surgeon points once and the whole room sees it. Our bar: a mark reaches the main screen within a second."
             }
           ]
         },
         {
           "type": "figure",
           "img": {
-            "src": "/images/console-01-7142ae9c81.webp",
+            "src": "/images/luna-annotation-states.svg",
             "w": 1600,
-            "h": 900,
-            "alt": "The live video editor in annotation mode, with numbered pins and a measurement on the feed"
+            "h": 760,
+            "alt": "State diagram. Live view goes to annotation mode by tap or voice, and back with a round tick that keeps the marks. Live view goes to recording and back with Stop. Annotation mode sends video and numbered marks to the wall monitor. A safety alert takes over from any state, above every mark."
           },
-          "caption": "V6 · A mode: the rail slides in, the feed gets a cyan edge, a banner names it, a round tick ends it."
-        }
-      ]
-    },
-    {
-      "id": "annotation-flow",
-      "stage": "Design",
-      "title": "Annotation flow",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "With the mode settled, this is the path through it. Each step had to read in a one-second glance, so every change of state shows in more than one way."
-        },
-        {
-          "type": "flow",
-          "label": "Annotation flow, from entering the mode to leaving it",
-          "steps": [
-            {
-              "title": "Enter the mode",
-              "text": "A tool rail slides in, the feed gets a cyan edge, and a banner names the mode. Three cues, so nobody wonders whether marks are live."
-            },
-            {
-              "title": "Mark the live video",
-              "text": "Draw, pin or measure. Pins carry numbers so the surgeon can call one out by voice, and measurements sit on the video."
-            },
-            {
-              "title": "The room sees it",
-              "text": "The wall monitor shows only the video and the marks, so the scrub nurse 6 feet away sees what the surgeon points at."
-            },
-            {
-              "title": "Capture the moment",
-              "text": "A screenshot or clip goes to the captures panel, then to the gallery, named by procedure step. While recording, the markup tools dim."
-            },
-            {
-              "title": "Leave with the tick",
-              "text": "A round tick ends the mode and keeps the marks. A safety alert at any step takes over the screen, above every mark."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "project-3-live-annotation",
-      "stage": "Design",
-      "title": "Project 3 · Live annotation",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "The tablet keeps the tools; only the video and marks go to the main screen."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Instead of",
-              "text": "Mirroring the whole tablet. At six feet, the toolbar was clutter."
-            }
-          ]
+          "caption": "The states behind the button. A safety alert outranks all of them."
         },
         {
           "type": "figure",
@@ -1100,302 +653,165 @@ const SurgicalConsole: CaseStudy = {
             "h": 404,
             "alt": "Wireframe of two screens. A tablet shows the live video with controls and a dashed Edit button that is still to design. A dashed rectangle marks the part that shows on the main screen, which gets the video and the marks only."
           },
-          "caption": "The tablet kept the tools and menus. The main screen showed only the video and marks."
+          "caption": "Tablet and main screen. The dashed Edit button was still open at hand-off."
         },
-        {
-          "type": "p",
-          "text": "Still to do: an Edit button. I ran out of time, so a dashed placeholder marks where it goes."
-        }
-      ]
-    },
-    {
-      "id": "safety-and-setup",
-      "stage": "Design",
-      "title": "Privacy, fail-safes and case setup",
-      "blocks": [
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Patient information hidden by default",
-              "text": "Patient information always stays hidden and shows only when the team needs it."
+              "term": "Before",
+              "text": "No way to mark the live feed."
             },
             {
-              "term": "Fail-safe malfunction UI overrides",
-              "text": "When a hardware fault or a force limit alert happens, the safety warning takes over the screen right away, above any drawing on the video."
+              "term": "After",
+              "text": "A named mode; numbered marks on the wall monitor."
             },
             {
-              "term": "Dynamic case setup workflow",
-              "text": "Open setup tasks stay as full panels, and finished tasks shrink to one line. Each task shows who owns it, Bedside or Console, so staff can work at the same time. The old same-size cards made staff wait for each other and read past finished tasks. Setup time now equals the longest single task, because the tasks run side by side."
+              "term": "Trade-off",
+              "text": "One extra step to enter, for no accidental marks on live video."
             }
           ]
         }
       ]
     },
     {
-      "id": "from-wireframe-to-prototype",
-      "stage": "Prototype",
-      "title": "From wireframe to prototype",
+      "id": "testing",
+      "stage": "Validation",
+      "title": "How it was tested",
       "blocks": [
         {
           "type": "p",
-          "text": "I built a prototype in Figma to check annotation mode, tap target size and how views switch."
+          "text": "I built an interactive Figma prototype of annotation, captures, case setup and the gallery, then ran about 10 moderated, simulated sessions with five engineers and one intern. None were clinical staff."
         },
         {
-          "type": "gallery",
+          "type": "pairs",
           "items": [
             {
-              "src": "/images/console-30-127e4df147.svg",
-              "w": 1600,
-              "h": 900,
-              "alt": "Wireframe of the live video editor",
-              "caption": "Wireframe"
+              "term": "Main task",
+              "text": "Case setup (log in, calibrate, confirm every step is clear), on the old flow and the redesign."
             },
             {
-              "src": "/images/console-01-7142ae9c81.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Prototype of the live video editor in annotation mode",
-              "caption": "Prototype"
+              "term": "Measures",
+              "text": "Time, clicks and steps, errors, and signs of frustration."
+            },
+            {
+              "term": "Voice",
+              "text": "Participants read from a script to drive the prototype by voice, so sessions tested the flow, not speech recognition."
+            },
+            {
+              "term": "Expert review",
+              "text": "Nielsen’s 10 heuristics: 6 addressed, 4 open at hand-off."
             }
-          ],
-          "cols": 2
+          ]
         },
-        {
-          "type": "p",
-          "text": "I can’t show the prototype because of privacy rules. I am happy to walk through it on a call."
-        }
-      ]
-    },
-    {
-      "id": "outcome",
-      "stage": "Test",
-      "title": "Usability testing",
-      "blocks": [
         {
           "type": "stats",
           "items": [
             {
               "term": ">50%",
-              "text": "less task-completion time in exploratory usability testing"
+              "text": "less case-setup time, about 10 minutes to about 5"
             },
             {
-              "term": "6 of 10",
-              "text": "usability rules fixed in my own review of the prototype"
+              "term": "5–10 → <4",
+              "text": "clicks per person for their part of setup, not counting checklist boxes"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "iteration",
+      "stage": "Validation",
+      "title": "What changed along the way",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The firmest pushback came from the rules. An early version broke the console’s official UX documentation, and my clinical supervisor sent it back. Engineers questioned designs that cost more to build than they returned. Each time I went back to the documentation, found a simpler route to the same outcome, and brought pros and cons instead of preferences. Several iterations didn’t survive."
         },
         {
           "type": "p",
-          "text": "I ran exploratory usability tests, moderated and unmoderated, with A/B tests and timed sessions. Task-completion time fell by more than 50%, with fewer steps and fewer errors."
-        },
-        {
-          "type": "p",
-          "text": "I tested the prototype with five engineers and an intern. The main task was case setup. On the old screen, setup took many clicks and ran one step after another, so each person waited for the one before. In my redesign the nurse, the surgeon and authentication each run their own setup at the same time, and nobody waits on anybody."
-        },
-        {
-          "type": "p",
-          "text": "These were exploratory tests of a prototype, so the numbers are early signals."
-        },
-        {
-          "type": "p",
-          "text": "My main measure was visual cost: how often and how long a surgeon had to look away from the surgical field. In an operating room, clicks and time on page matter little."
-        },
-        {
-          "type": "p",
-          "text": "Every engineer who evaluated the voice-assisted interaction preferred it."
-        },
+          "text": "Sessions changed the design too. The prototype exposed a tap-through bug, where a tap on a tool could mark the live video; the mode now blocks it."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "stage": "Validation",
+      "title": "What this testing could tell us, and what it couldn’t",
+      "blocks": [
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Outcome",
-              "text": "My clinical supervisor said the component system and annotation mode could be the basis for future console software."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "heuristic-evaluation",
-      "stage": "Test",
-      "title": "Heuristic audit",
-      "blocks": [
-        {
-          "type": "figure",
-          "img": {
-            "src": "/images/v1/surgical-console-17.webp",
-            "w": 968,
-            "h": 380,
-            "alt": "Diagram: ten dots, six filled for fixed and four open"
-          },
-          "caption": ""
-        },
-        {
-          "type": "checks",
-          "items": [
-            {
-              "tag": "H1",
-              "title": "Visibility of System Status",
-              "text": "I added 3 cues (a cyan border on the video, a top banner, and a tool rail) so surgeons knew marks were live.",
-              "fixed": true
+              "term": "Could tell us",
+              "text": "Running setup tasks side by side removes waiting and clicks in a controlled run. Every engineer who tried the scripted voice flow preferred it."
             },
             {
-              "tag": "H2",
-              "title": "Match Between the System and the Real World",
-              "text": "I replaced engineering codes with clinical words. Some system errors still needed a review.",
-              "fixed": false
-            },
-            {
-              "tag": "H3",
-              "title": "User Control and Freedom",
-              "text": "I made annotation a separate mode with a check button to exit. The old toggle confused people.",
-              "fixed": true
-            },
-            {
-              "tag": "H4",
-              "title": "Consistency and Standards",
-              "text": "I used the same 4-color alert scale (green, amber, red, grey) on every console view.",
-              "fixed": true
-            },
-            {
-              "tag": "H5",
-              "title": "Error Prevention",
-              "text": "I stopped taps on a tool from leaving a mark on the live surgery video by accident.",
-              "fixed": true
-            },
-            {
-              "tag": "H6",
-              "title": "Recognition Rather than Recall",
-              "text": "I added a word and an icon to every button, so staff did not have to remember.",
-              "fixed": true
-            },
-            {
-              "tag": "H7",
-              "title": "Flexibility and Efficiency of Use",
-              "text": "Keyboard shortcuts worked for expert users. Custom tool presets stayed on the to-do list.",
-              "fixed": false
-            },
-            {
-              "tag": "H8",
-              "title": "Aesthetic and Minimalist Design",
-              "text": "I folded the screen into 3 regions that collapsed. This kept the video clean.",
-              "fixed": true
-            },
-            {
-              "tag": "H9",
-              "title": "Help Users Recognize, Diagnose, and Recover from Errors",
-              "text": "I grouped errors by robotic arm. Repeated error messages still needed to merge into one.",
-              "fixed": false
-            },
-            {
-              "tag": "H10",
-              "title": "Help and Documentation",
-              "text": "Help sat in the settings. I left out a full guided tour, because it could distract people in the operating room.",
-              "fixed": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "all-three-together",
-      "stage": "Hand-off",
-      "title": "All three together",
-      "blocks": [
-        {
-          "type": "figure",
-          "img": {
-            "src": "/images/v1/surgical-console-18.webp",
-            "w": 968,
-            "h": 530,
-            "alt": "Diagram: arm identity before, the video editor and live annotation during, the gallery after"
-          },
-          "caption": ""
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Arm identity",
-              "text": "A nurse reads the arm bars and knows which arm needs help."
-            },
-            {
-              "term": "Video editor",
-              "text": "The surgeon marks, measures and records on the live feed."
-            },
-            {
-              "term": "Live annotation",
-              "text": "Marks from another screen show on the main screen."
-            },
-            {
-              "term": "Gallery",
-              "text": "Captures wait there, named by procedure step."
+              "term": "Couldn’t tell us",
+              "text": "How clinical staff perform under real pressure, noise and gloves. Whether voice recognition holds up in an operating room. Anything about patient safety or outcomes."
             }
           ]
         },
         {
           "type": "p",
-          "text": "I built all three from the same components, the same severity scale and the same arm colors."
+          "text": "The >50% is an early signal from a prototype tested by engineers. It isn’t clinical or production evidence."
         }
       ]
     },
     {
-      "id": "what-i-handed-over",
-      "stage": "Hand-off",
-      "title": "What I handed over",
-      "blocks": [
-        {
-          "type": "projects",
-          "items": [
-            {
-              "icon": "prototype",
-              "term": "A working prototype",
-              "text": "Working flows for annotation, captures, the corner player, case setup and the gallery."
-            },
-            {
-              "icon": "library",
-              "term": "A component library",
-              "text": "One alert scale, the rules for using the existing arm colors, and the rules for how buttons act."
-            },
-            {
-              "icon": "plan",
-              "term": "A test plan",
-              "text": "A full test plan with 10 tasks and 9 ideas to test, with look-away frequency as the main measure."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "still-unfinished",
-      "stage": "Hand-off",
-      "title": "Still to do",
+      "id": "delivered",
+      "stage": "Outcomes",
+      "title": "What was delivered",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "I designed an Undo button that still needs to be built.",
-            "Repeated error alerts did not merge into one row.",
-            "A medical expert still had to review the clinical words.",
-            "Live annotation still needed an Edit button."
+            "Workflows and user flows consolidating 30+ console screens.",
+            "A library of 100+ Figma components and variants on one alert scale.",
+            "An interactive Figma prototype.",
+            "Hand-off docs and a test plan: 10 tasks, 9 hypotheses, look-away frequency as the main measure."
           ]
         },
+        {
+          "type": "p",
+          "text": "The 30+ and 100+ measure how much of the system moved onto one set of rules, not product impact."
+        }
+      ]
+    },
+    {
+      "id": "validated",
+      "stage": "Outcomes",
+      "title": "What was validated",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prototype usability only: faster setup with fewer clicks, in the sessions above. My clinical supervisor said the component system and annotation mode could be the basis for future console software."
+        }
+      ]
+    },
+    {
+      "id": "to-validate",
+      "stage": "Outcomes",
+      "title": "What still needs validating",
+      "blocks": [
         {
           "type": "pairs",
           "items": [
             {
-              "term": "Biggest usability risk",
-              "text": "Repeated error alerts that did not merge into one row."
-            }
-          ]
-        },
-        {
-          "type": "pairs",
-          "items": [
+              "term": "Clinical workflow",
+              "text": "Whether clinical staff see the gains engineers did."
+            },
             {
-              "term": "What I would test next",
-              "text": "Next, I would test every version with more stakeholders."
+              "term": "Real operating-room conditions",
+              "text": "Noise, gloves, lighting, the six-foot view."
+            },
+            {
+              "term": "Safety and regulatory review",
+              "text": "A prototype never went through it."
+            },
+            {
+              "term": "Open design work",
+              "text": "Merging repeated alerts (the biggest risk left), an Undo to build, clinical wording to review, and the annotation Edit button."
             }
           ]
         }
@@ -1404,31 +820,19 @@ const SurgicalConsole: CaseStudy = {
   ],
   "takeaways": [
     {
-      "title": "Write the reason before drawing",
-      "text": "Name the old pattern each choice replaces."
+      "title": "Awareness lives between screens",
+      "text": "Each legacy screen worked alone. The failure sat between them: who could see what, and who waited on whom. Mapping the room first exposed it."
     },
     {
-      "title": "Components before full screens",
-      "text": "Early alert rules kept four parts consistent."
+      "title": "In high-stakes UI, design the state before the control",
+      "text": "Six annotation buttons failed until the mode was defined: how you enter, know you’re in, and leave. After that, the button was the easy part."
     },
     {
-      "title": "Prototype early",
-      "text": "A running prototype caught a tap-through bug."
-    },
-    {
-      "title": "Design the states before the controls",
-      "text": "Decide how modes switch before polishing buttons."
-    },
-    {
-      "title": "Familiar beats new when mistakes cost a lot",
-      "text": "The corner player worked because people knew it."
-    },
-    {
-      "title": "Test earlier, with rougher designs",
-      "text": "Ten minutes with a surgeon beats six versions alone."
+      "title": "Redundancy is a feature when a glance is all you get",
+      "text": "Color, word and icon say one thing three times. On a calm screen that’s noise; with one-second glances, it keeps a nurse from reading the wrong arm."
     }
   ],
-  actions: [{ label: "Play with the arm panels", href: "#arm-sandbox", play: true }, { label: "View wireframes", href: "#lo-fi-sketches" }],
+  actions: [{ label: "Try the glance test", href: "#arm-sandbox", play: true }, { label: "See the early sketches", href: "#arm-status" }],
   years: "2026",
   accent: "#13B3B9",
   cover: I("console-01-7142ae9c81.webp", 1600, 900, "The live video editor in annotation mode, with numbered pins and a 3.27 cm measurement on the feed"),

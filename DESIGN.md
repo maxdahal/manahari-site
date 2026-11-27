@@ -29,10 +29,18 @@ The portfolio is a handoff document: daylight spec paper, ink type, Himalayan bl
 - Console colors live in `.armkit`. They are real product values, not theme tokens: arms #b9a4ff, #e3c48f, #1f5f4a, #f49ac9. Severity: running #2e9e5b, warning #e0a93b, error #d93a2b, inactive #8a8f98.
 - Gate: `npm run build` runs `scripts/check-contrast.mjs` first. Every token pair must pass AA in both modes.
 
-## Typography
-- Urbanist (headings, wordmark, display numbers; `--font-display`) and Work Sans (body and UI; `--font-sans`), both variable via next/font. Display tracking -0.02em (Urbanist is set tight); hero name 700; the role line is the subheading, 650 at 0.42em of the name (never under 17px), line-height 1.3, one line where it fits.
-- Scale: display `clamp(2.5rem…5.25rem)` /800/−0.04em, h2 `clamp(1.75rem…2.5rem)` /800, h3 1.25rem /700, lead `clamp(1.19…1.375rem)`, body 1.0625rem, small 0.875rem.
-- Numbers in metrics and tables use `tabular-nums`. Text wraps with `balance` on headings. Measure is 68ch.
+## Typography (typeset, Nov 27, 2026: one system, replaces every earlier type note)
+- One family: **Atkinson Hyperlegible Next** (Braille Institute) via `next/font/google`, weights 400/500/600 only. Chosen by the owner over Schibsted, Hanken and Host Grotesk: built so I/l/1 and 0/O can't be mistaken, which fits software people trust under pressure. No monospace (it was costume); tabular figures align numbers; real code keeps a system mono.
+- Five roles, tokens named by job (`--type-*` in the TYPE SYSTEM block at the end of `app/globals.css`, the only place type is set):
+  - display `clamp(2.25rem…3.25rem)` / 1.1 / −0.025em / 500: hero headline only
+  - title `clamp(1.5rem…1.875rem)` / 1.2 / −0.02em / 500: h1, h2, section and case titles, big numbers, footer email
+  - heading `clamp(1.125rem…1.25rem)` / 1.35 / −0.01em / 500: h3, project and card titles, wordmark
+  - body 1rem / 1.68 / 0 / 400: prose, lists, nav and buttons (500); run-in labels and bold at 600
+  - meta 0.8125rem / 1.4 / +0.01em / 400, muted ink: dates, labels, captions, caveats, chips and pins (500)
+- No 700+. Hierarchy comes from size, tight heading leading, relaxed body leading and ink vs muted ink. Labels are sentence case (no uppercase kickers; the case-study eyebrow became an "All projects" back link).
+- Measure 35rem (~70 characters; `ch` overstates Atkinson's width). Headings `text-wrap: balance`, prose `pretty`.
+- Case studies (owner's call, Nov 27, matched to the reference): the page spans most of the window, a sidebar of `clamp(220px, 18vw, 260px)` then one column that fills the rest, with text running its full width. Title 2rem/700, section headings 1.625rem/700, sub-sections 1.1875rem/600, lead 1.125rem. These are the only 700s on the site.
+- Sandboxes (`.kusb`, `.armkit`, `.console`, `.carm`) imitate other products and keep their own type.
 
 ## Vocabulary (components)
 - **Frame** (`components/Frame.tsx`): 1.5px redline outline, 6px offset, four square handles, a name tag top-left and an optional size tag bottom-right. It wraps framed figures and the portrait. On the work index it appears only on hover or focus.
@@ -116,9 +124,6 @@ Taken from brand.ku.edu and ku.edu: a line is a signal, not a separator.
 
 ## Home case list (Nov 2026)
 Alternating text and image, the same reading flow as the studies themselves. One row per study, in order (Luna, KU Brand, Luminary, Asian's, Esri): a 3:2 cover (7 parts) beside the text (5 parts), the sides swapping on every other row. The text: years in muted text, the title in display type (24 to 34px), the study's one-line `short` description in muted body text, and a round arrow chip. The title is the link and stretches over the whole row (`::after`), so the row clicks through and assistive tech hears only the title; hover zooms the cover a touch, underlines the title and fills the arrow, which turns 45 degrees. Drawn covers (Luminary, Esri) are shown whole on a faint card. Each row is its own panel: 24px radius, 18 to 36px padding, tinted with the study's own accent (Luna #13B3B9, KU #0051BA, Luminary #4B9CD3, Asian's #FF5200, Esri #007AC2) mixed into the page at 9% in light and 13% in dark, a step deeper on hover; the cover floats inside with a 14px radius and a soft ink shadow. Panels sit 20 to 32px apart. This is the only place a study's accent appears outside the study. Under 860px each row stacks, cover first.
-
-## Type scale (Nov 2026)
-One step down from the first build: every section heading uses `--t-h2` (max 36px), the home hero tops out at 52px and case titles at 48px; act headings max 34px, part headings 23px, mini titles 19px.
 
 ## Case study reading flow (Nov 2026)
 - Story rows: a part with text and exactly one picture puts text on one side and the picture on the other, swapping sides part by part down the page. The picture stays pinned while its text scrolls. Parts with several pictures, sandboxes, versions or check tables stay in one column. Under 860px rows stack, text first.

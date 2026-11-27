@@ -1,33 +1,16 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import type React from "react";
 import { gsap } from "gsap";
 import { BlackHole } from "./BlackHole";
 
-/* The home hero, kept simple: the availability line, a two-tone headline,
-   and two actions on the navy stage. Behind them on the right,
-   cards of artwork and work pictures drift slowly toward the viewer out of a
-   vanishing point, fade in from the distance and out as they pass. Pure CSS
-   3D; it pauses when the hero is off screen and holds still under reduced
-   motion. */
-
-export type HeroPic = { src: string; w: number; h: number };
-
-/* where each card sits around the vanishing point (px), and its width */
-const SPOTS: [number, number, number][] = [
-  [-230, -150, 150], [210, -190, 170], [300, 90, 140], [-150, 170, 160],
-  [70, 240, 130], [-320, 20, 140], [250, -40, 150], [-30, -250, 140],
-  [340, 230, 150], [-260, -60, 130], [120, 110, 150], [-200, 290, 140],
-];
-const LOOP = 30; // seconds for one card to travel the whole way
-
-/* backdrop: "cards" for the drifting artwork, "hole" for the dust black hole
-   that answers the pointer (components/BlackHole.tsx) */
+/* The home hero: the availability line, a two-tone headline, a short sub, two
+   actions and three outcomes on the dark stage, with the dust black hole
+   (components/BlackHole.tsx) behind them. */
 /* proof: three outcomes under the actions, each with its honest limit */
 export type HeroProof = { value: string; label: string; note: string; href: string };
 
-export function HeroStage({ status, resume, pics, proof = [], backdrop = "cards" }: { status: string; resume: string; pics: HeroPic[]; proof?: HeroProof[]; backdrop?: "cards" | "hole" }) {
+export function HeroStage({ status, resume, proof = [] }: { status: string; resume: string; proof?: HeroProof[] }) {
   const root = useRef<HTMLElement>(null);
 
   // one entrance: the headline rises word by word, then the rest blurs in
@@ -40,29 +23,12 @@ export function HeroStage({ status, resume, pics, proof = [], backdrop = "cards"
         .fromTo(el.querySelectorAll(".hero__title .w > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045 }, 0)
         .fromTo(el.querySelectorAll(".hstage__status, .hstage .actions, .hproof"), { autoAlpha: 0, y: 16, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, stagger: 0.08 }, 0.35);
     });
-    // pause the drift while the hero is out of view
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("is-off", !e.isIntersecting));
-    io.observe(el);
-    return () => { mm.revert(); io.disconnect(); };
+    return () => mm.revert();
   }, []);
 
   return (
-    <section className="hstage" aria-labelledby="hero-title" ref={root} data-hole={backdrop === "hole" ? "" : undefined}>
-      {backdrop === "hole" ? <BlackHole place="hero" /> : (
-      <div className="hstage__field" aria-hidden="true">
-        {pics.slice(0, SPOTS.length).map((p, i) => {
-          const [x, y, w] = SPOTS[i];
-          return (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={p.src} src={p.src} alt="" width={p.w} height={p.h} loading={i < 6 ? "eager" : "lazy"} decoding="async"
-              className="hstage__card"
-              style={{ "--x": `${x}px`, "--y": `${y}px`, width: w, aspectRatio: p.w > p.h * 1.25 ? "4 / 3" : p.h > p.w * 1.1 ? "4 / 5" : "1", animationDelay: `${-(i * LOOP) / SPOTS.length}s`, animationDuration: `${LOOP}s` } as React.CSSProperties}
-            />
-          );
-        })}
-      </div>
-      )}
+    <section className="hstage" aria-labelledby="hero-title" ref={root} data-hole="">
+      <BlackHole place="hero" />
       <div className="hstage__intro">
         <p className="hstage__status"><i aria-hidden="true" />{status}</p>
         <h1 className="hero__title" id="hero-title">

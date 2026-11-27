@@ -5,14 +5,14 @@ import { DollyStage } from "./DollyStage";
 
 type Art = { src: string; alt: string; w: number; h: number; thumb?: string };
 
-/* Masonry (or a strip) of artwork; any piece opens larger in a dialog.
+/* Masonry of artwork; any piece opens larger in a dialog.
    "dolly" flies the camera through the pieces as the page scrolls (see
    DollyStage), with its own heading; it falls back to the masonry grid with
    reduced motion and on the server render. */
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const subscribeMotion = (cb: () => void) => { const m = matchMedia(REDUCE); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 
-export function ArtGallery({ items, layout = "grid", title, sub }: { items: Art[]; layout?: "grid" | "strip" | "dolly"; title?: string; sub?: string }) {
+export function ArtGallery({ items, layout = "grid", title, sub }: { items: Art[]; layout?: "grid" | "dolly"; title?: string; sub?: string }) {
   const motionOk = useSyncExternalStore(subscribeMotion, () => !matchMedia(REDUCE).matches, () => false);
   const dolly = layout === "dolly" && motionOk;
   const dialog = useRef<HTMLDialogElement>(null);
@@ -29,7 +29,7 @@ export function ArtGallery({ items, layout = "grid", title, sub }: { items: Art[
       {layout === "dolly" ? (
         <div className="section__head"><h2 className="h2" id="art-h">{title}</h2><p>{sub}</p></div>
       ) : null}
-      <ul className={layout === "strip" ? "art-strip" : "art-grid"}>
+      <ul className="art-grid">
         {items.map((a, i) => (
           <li key={a.src}>
             <button type="button" className="art-item" onClick={() => { show(i); dialog.current?.showModal(); }}>

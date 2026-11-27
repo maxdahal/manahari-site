@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 
 type IndexCase = {
   slug: string;
   title: string;
+  org: string;
   years: string;
   short: string;
   glance?: { role: string; problem: string; impact: string };
@@ -11,66 +15,62 @@ type IndexCase = {
   contain?: boolean;
 };
 
-/* Case studies: alternating text and image, the same reading flow as the
-   studies themselves. One row per study, in order, Luna first; the cover
-   and the text swap sides on every other row. The title is the link and
-   stretches over the whole row, so the row clicks through and screen
-   readers hear just the title. Each row is a rounded panel in one shared gray
-   (--wa-bg in globals.css), the cover floating inside it. Under 860px each row stacks, cover first. */
-type MoreCase = { slug: string; title: string; years: string; short: string };
-
-/* more: smaller entries under the featured three (work in progress, or work
-   with less to show) */
-export function WorkIndex({ items, more = [] }: { items: IndexCase[]; more?: MoreCase[] }) {
+/* Case studies as an index (Nov 27, 2026, owner's reference): one clean row
+   per study (number, title, company and year, a plus). Clicking a row opens
+   it to the cover and the three facts that matter (problem, role, impact) with
+   a link into the study. One row open at a time; the first is open on load,
+   so the page never starts as a bare list. Closed panels are inert, so the
+   keyboard only reaches what is visible. */
+export function WorkIndex({ items }: { items: IndexCase[] }) {
+  const [open, setOpen] = useState<string | null>(items[0]?.slug ?? null);
   return (
     <section className="wrap ws" id="work" aria-labelledby="work-h">
       <header className="wa__head">
         <h2 className="h2" id="work-h">Selected work</h2>
       </header>
-      <ol className="wa">
-        {items.map((c, i) => (
-          <li key={c.slug} className={`wa__row${i % 2 ? " wa__row--flip" : ""}`}>
-            <span className={`wa__pic${c.contain ? " is-contain" : ""}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.pic.src} alt="" width={c.pic.w} height={c.pic.h} loading={i < 2 ? "eager" : "lazy"} />
-            </span>
-            <div className="wa__text">
-              <p className="wa__years"><span className="wa__num">{i + 1}.</span>{c.years}</p>
-              <h3 className="wa__title">
-                <Link prefetch={false} href={`/work/${c.slug}`} className="wa__link">{c.title}</Link>
+      <ol className="wx">
+        {items.map((c, i) => {
+          const on = open === c.slug;
+          const id = `wx-${c.slug}`;
+          return (
+            <li key={c.slug} className={`wx__row${on ? " is-open" : ""}`}>
+              <h3 className="wx__h">
+                <button type="button" className="wx__btn" aria-expanded={on} aria-controls={id} onClick={() => setOpen(on ? null : c.slug)}>
+                  <span className="wx__num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="wx__title">{c.title}</span>
+                  <span className="wx__meta">{c.org} · {c.years}</span>
+                  <span className="wx__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                  </span>
+                </button>
               </h3>
-              {c.glance ? (
-                <dl className="wa__meta">
-                  <div><dt>Problem</dt><dd>{c.glance.problem}</dd></div>
-                  <div><dt>Role</dt><dd>{c.glance.role}</dd></div>
-                  <div><dt>Impact</dt><dd>{c.glance.impact}</dd></div>
-                </dl>
-              ) : (
-                <p className="wa__short">{c.short}</p>
-              )}
-              <span className="wa__go" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
-              </span>
-            </div>
-          </li>
-        ))}
+              <div className="wx__panel" id={id} role="region" aria-label={c.title} inert={!on}>
+                <div className="wx__inner">
+                  <Link prefetch={false} href={`/work/${c.slug}`} className={`wx__pic${c.contain ? " is-contain" : ""}`} tabIndex={-1} aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.pic.src} alt="" width={c.pic.w} height={c.pic.h} loading={i === 0 ? "eager" : "lazy"} />
+                  </Link>
+                  <div className="wx__body">
+                    {c.glance ? (
+                      <dl className="wx__facts">
+                        <div><dt>Problem</dt><dd>{c.glance.problem}</dd></div>
+                        <div><dt>Role</dt><dd>{c.glance.role}</dd></div>
+                        <div><dt>Impact</dt><dd>{c.glance.impact}</dd></div>
+                      </dl>
+                    ) : (
+                      <p className="wx__short">{c.short}</p>
+                    )}
+                    <Link prefetch={false} href={`/work/${c.slug}`} className="wx__go">
+                      Read the case study
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ol>
-      {more.length ? (
-        <div className="wa-more">
-          <h3 className="wa-more__h">Also</h3>
-          <ul>
-            {more.map((m) => (
-              <li key={m.slug}>
-                <Link prefetch={false} href={`/work/${m.slug}`}>
-                  <b>{m.title}</b>
-                  <span>{m.short}</span>
-                  <time>{m.years}</time>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
     </section>
   );
 }

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Inclusive_Sans } from "next/font/google";
 import "./globals.css";
 import { HashScroll } from "@/components/HashScroll";
 import { ScrollFx } from "@/components/ScrollFx";
 
-/* One family for everything (Nov 28, 2026, owner's pick after the audit flagged
-   Geist as overused): Atkinson Hyperlegible Next, built so I/l/1 and 0/O can't
-   be mistaken, which suits software people trust under pressure. */
-const sans = Atkinson_Hyperlegible_Next({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+/* One family for everything (Nov 28, 2026, owner's pick): Inclusive Sans, built
+   for legibility with distinct I/l/1, in every weight the site uses. It replaced
+   Atkinson Hyperlegible Next, which Next.js has no fallback metrics for. */
+const sans = Inclusive_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 
 /* set NEXT_PUBLIC_SITE_URL to the real domain before launch */
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

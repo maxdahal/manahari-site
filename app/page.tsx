@@ -26,12 +26,21 @@ export default function Home() {
         {/* the intro under the hero: who I am, then the three outcomes as a sentence;
             each company links to its case study, and the green underline marks the links */}
         <section className="wrap intro" aria-label="Introduction">
-          <p className="intro__lead">I’m Manahari. I work on design systems, developer tools and interfaces where mistakes cost a lot.</p>
+          <div className="intro__text">
+          <p className="intro__lead">Hi, I’m Manahari, originally from <span className="nepal">Nepal<NepalFlag /></span>. I work on design systems, developer tools and interfaces where mistakes cost a lot.</p>
           <p className="intro__more">
             Most recently I was a UX design intern at <Link prefetch={false} href="/work/surgical-console">Karl Storz</Link>, where my design for the Luna surgical console cut setup from 5-10 clicks per person to under 4 in simulation runs.
             At the <Link prefetch={false} href="/work/ku-brand">University of Kansas</Link> I designed and built more than 100 pages and sites.
             At <Link prefetch={false} href="/work/esri">Esri</Link> I built a docs site for the Calcite Design System that puts a component’s variants on one page, so comparing them takes no back-and-forth clicks.
           </p>
+          </div>
+          {/* cropped from a ULM gala photo, spring 2018; the guests in front are blurred further */}
+          <figure className="intro__photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/intro-gala-690.webp" width={690} height={690} loading="lazy" decoding="async"
+              alt="Manahari in a dark suit, smiling at a gala, with flowers on a table and guests blurred in the foreground" />
+            <figcaption>Recognized as an emerging scholar at the University of Louisiana at Monroe gala, spring 2018.</figcaption>
+          </figure>
         </section>
 
         <WorkIndex
@@ -48,3 +57,35 @@ export default function Home() {
     </>
   );
 }
+
+/* Nepal's flag, small and inline after the word: the crimson double pennant
+   with its blue border, the moon above and the sun below. Decorative; the word
+   says Nepal. Geometry follows the flag's construction, simplified to read at
+   text size. */
+function NepalFlag() {
+  return (
+    <svg className="nepal__flag" viewBox="-18 -5 66 89" aria-hidden="true" focusable="false">
+      <path d="M-15 37.57h60L-15 0v80h60l-60-60z" fill="#DC143C" stroke="#003893" strokeWidth="5.16" strokeLinejoin="miter" paintOrder="stroke" />
+      {/* the border is painted under the red, so only its outer half shows and
+          the edges where the two pennants overlap stay hidden */}
+      <g fill="#fff">
+        {/* the moon: a crescent, horns up, with its rayed face in the cup */}
+        <path d="M-11.95 25a11.95 11.95 0 0 0 23.9 0a16 16 0 0 1-23.9 0z" />
+        <path d={star(0, 24.6, 6, 4, 8)} />
+        {/* the sun: twelve rays */}
+        <path d={star(0, 58.7, 10.6, 6.8, 12)} />
+      </g>
+    </svg>
+  );
+}
+
+/* a disc with n triangular rays, for the flag's moon and sun */
+function star(cx: number, cy: number, outer: number, inner: number, n: number) {
+  const pts: string[] = [];
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 ? inner : outer, a = (Math.PI * i) / n - Math.PI / 2;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts.join("L")}Z`;
+}
+

@@ -1591,8 +1591,9 @@ body::after {
    (impeccable typeset, Nov 27, 2026; replaces the Urbanist/Work Sans,
    Satoshi, JetBrains Mono and Poppins layers that stacked up before it)
 
-   One family: Atkinson Hyperlegible Next (back on Nov 28, 2026, after the
-   audit flagged Geist as overused). It holds at 13px and on the dark stage.
+   One family: Inclusive Sans (Nov 28, 2026, after the audit flagged Geist
+   as overused and Atkinson Hyperlegible Next had no fallback metrics).
+   It holds at 13px and on the dark stage.
    Three weights: 400 text, 500 headings and UI, 600 run-in labels and bold.
    Five roles, named by job:
      display  hero headline only         36-52px  1.1   -0.025em  500
@@ -1727,7 +1728,7 @@ main .cs .case-act__h.h2::after { content: none; }
 
 
 /* ---- One face, one edge, green with a job (Nov 28, 2026, owner's ask) ----
-   Every heading is Atkinson Hyperlegible Next, like the body. Type on the homepage comes in four
+   Every heading is Inclusive Sans, like the body. Type on the homepage comes in four
    steps: display (hero), title (section heads), lead (the intro) and body, with
    meta for labels; two inks, foreground and muted. Green means "you can act on
    this" or "this is live": buttons, links, the current nav item, the open case,
@@ -2187,3 +2188,20 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 .dust__cursor.is-down::before { transform: scale(1.5); }
 .dust__cursor.is-down > i { transform: scale(0.45); border-color: color-mix(in srgb, var(--stage-ink) 40%, transparent); }
 @media (prefers-reduced-motion: reduce) { .dust__cursor { display: none; } }
+
+/* Intro photo (Nov 28, owner's ask): Manahari at the ULM gala, spring 2018,
+   square and centred on him, with only the tops of the guests' heads and a
+   caption under it. Left of the intro text on wide screens, under it on phones. */
+.intro__photo { width: min(100%, 22rem); margin: clamp(32px, 6vw, 48px) 0 0; }
+.intro__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.intro__photo figcaption { margin-top: 10px; color: var(--color-muted-foreground); text-wrap: pretty; }
+@media (min-width: 900px) {
+  .intro:not(#_) { display: grid; grid-template-columns: clamp(280px, 28vw, 400px) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .intro__photo { order: -1; width: 100%; margin-top: 0; }
+}
+
+/* "originally from Nepal" in the intro (Nov 28, owner's ask): the word a
+   step bolder, in the sentence's ink, with the flag after it. */
+.intro .nepal { white-space: nowrap; }
+:root body .intro p .nepal:not(#_) { font-size: inherit !important; letter-spacing: inherit !important; font-weight: 600 !important; }
+.nepal__flag { display: inline-block; height: 1.1em; width: auto; margin-left: 0.28em; vertical-align: -0.18em; }

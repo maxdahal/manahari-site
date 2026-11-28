@@ -30,7 +30,7 @@ The portfolio is a handoff document: daylight spec paper, ink type, Himalayan bl
 - Gate: `npm run build` runs `scripts/check-contrast.mjs` first. Every token pair must pass AA in both modes.
 
 ## Typography (typeset, Nov 27, 2026: one system, replaces every earlier type note)
-- One family: **Atkinson Hyperlegible Next** (Braille Institute) via `next/font/google`, weights 400/500/600 only. Chosen by the owner over Schibsted, Hanken and Host Grotesk: built so I/l/1 and 0/O can't be mistaken, which fits software people trust under pressure. No monospace (it was costume); tabular figures align numbers; real code keeps a system mono.
+- One family: **Inclusive Sans** via `next/font/google`, weights 400/500/600/700. Chosen by the owner on Nov 28, 2026: Geist was flagged as overused, and Atkinson Hyperlegible Next (the earlier pick) has no fallback metrics in Next.js, so it shifted text on load. Inclusive Sans keeps the brief's legibility goal (distinct I/l/1, 0/O) in every weight the site uses. No monospace (it was costume); tabular figures align numbers; real code keeps a system mono.
 - Five roles, tokens named by job (`--type-*` in the TYPE SYSTEM block at the end of `app/globals.css`, the only place type is set):
   - display `clamp(2.25rem…3.25rem)` / 1.1 / −0.025em / 500: hero headline only
   - title `clamp(1.5rem…1.875rem)` / 1.2 / −0.02em / 500: h1, h2, section and case titles, big numbers, footer email

@@ -2211,3 +2211,10 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 .wx__title { color: var(--color-foreground); }
 .wx:has(.wx__row.is-open) .wx__row:not(.is-open) .wx__title { color: var(--color-muted-foreground); }
 .wx:has(.wx__row.is-open) .wx__row:not(.is-open) .wx__btn:hover .wx__title { color: var(--color-foreground); }
+
+/* Section headings end in a green period (Nov 28, owner's ask): mid green
+   (green-500) on light, where the deep text green reads as ink, and the lime
+   on dark. Decorative: the heading text carries the meaning. */
+:root body :is(.h2, .rdlg__name) .h-dot:not(#_) { color: var(--color-green-500); font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; }
+:root.dark body :is(.h2, .rdlg__name) .h-dot:not(#_) { color: var(--color-green); }
+@media (prefers-color-scheme: dark) { :root:not(.light) body :is(.h2, .rdlg__name) .h-dot:not(#_) { color: var(--color-green); } }

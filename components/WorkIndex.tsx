@@ -26,7 +26,7 @@ export function WorkIndex({ items }: { items: IndexCase[] }) {
   return (
     <section className="wrap ws" id="work" aria-labelledby="work-h">
       <header className="wa__head">
-        <h2 className="h2" id="work-h">Case studies.</h2>
+        <h2 className="h2" id="work-h">Case studies<span className="h-dot">.</span></h2>
       </header>
       <ol className="wx">
         {items.map((c, i) => {

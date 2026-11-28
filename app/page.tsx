@@ -50,7 +50,7 @@ export default function Home() {
           })}
         />
 
-        <ArtDialog items={artwork} title="Art I make for fun." note="Art is my hobby. Outside of design, I paint digital and traditional pieces." />
+        <ArtDialog items={artwork} title="Art I make for fun" note="Art is my hobby. Outside of design, I paint digital and traditional pieces." />
       </main>
       <AvailabilityRail status={profile.status} />
       <Footer hole={false} />

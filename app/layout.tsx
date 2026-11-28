@@ -1,12 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Antonio, Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
 import { HashScroll } from "@/components/HashScroll";
 import { ScrollFx } from "@/components/ScrollFx";
 
-/* One family: Atkinson Hyperlegible Next (Braille Institute), built so similar
+/* Body: Atkinson Hyperlegible Next (Braille Institute), built so similar
    letters can't be confused. Weights 400, 500, 600 only. */
 const sans = Atkinson_Hyperlegible_Next({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+/* Headers (Nov 27, 2026, owner's pick): Antonio, a tall condensed sans, for
+   the hero, page titles and section titles. Body text stays Atkinson. */
+const display = Antonio({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-antonio", display: "swap" });
 
 /* set NEXT_PUBLIC_SITE_URL to the real domain before launch */
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -41,7 +44,7 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />

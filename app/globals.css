@@ -1755,3 +1755,36 @@ main .cs .case-act__h.h2::after { content: none; }
   .hproof a { grid-template-columns: 1fr; row-gap: 4px; }
   .hproof b { grid-row: auto; }
 }
+
+/* Section indent (Nov 27, 2026, owner's ask): on every page, what sits under
+   a section title steps in from it, so each title reads as the label for
+   the content below. Homepage, About, the 404 page, the "More projects" row
+   and each act of a case study ("Overview", "The design"...) all use it. */
+:root { --sec-indent: clamp(20px, 5vw, 72px); }
+main .section > :is(h1, h2, .section__head, .wa__head) ~ *,
+main .case-act > .case-act__h ~ * { margin-left: var(--sec-indent); }
+#artwork > .about-mini { max-width: none; }
+#artwork > .about-mini > :not(h2) { margin-left: var(--sec-indent); }
+@media (min-width: 961px) { main .case-act > .case-act__h ~ * { margin-left: clamp(20px, 3vw, 48px); } }
+
+/* Headers in Antonio (Nov 27, 2026, owner's pick), a size step up. Antonio is
+   tall and condensed, so it runs at zero tracking and a tight line height;
+   bigger sizes keep its narrow letters easy to read. Covers the hero, page
+   and dialog titles, section titles and case-study act titles. Small
+   headings (h3 and below), numbers in body copy and the footer email stay in
+   Atkinson for legibility. */
+:root {
+  --font-display: var(--font-antonio);
+  --type-display: clamp(3rem, 2.1rem + 3.2vw, 4.5rem);
+  --type-title: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+}
+:root body :is(.hero__title, .hero__title *, h1, h2, .h2, .cs__title, .case-act__h, .rdlg__name):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) {
+  font-family: var(--font-antonio), "Arial Narrow", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+:root body .hero__title:not(#_), :root body .hero__title *:not(#_) { font-weight: 600 !important; line-height: 1.04 !important; }
+:root body :is(h1, h2, .h2, .rdlg__name):not(.hero__title):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) { font-weight: 600 !important; line-height: 1.1 !important; }
+:root body .cs h1.cs__title:not(#_) { font-size: clamp(2.5rem, 2rem + 1.4vw, 3rem) !important; line-height: 1.05 !important; font-weight: 700 !important; }
+:root body .cs .case-act__h:not(#_) { font-size: clamp(2rem, 1.7rem + 0.9vw, 2.375rem) !important; line-height: 1.1 !important; font-weight: 600 !important; }
+/* numbers and the footer email share the title tier but keep its old size */
+:root body :is(.hproof b, .cs__nums b, .readout b, .site-foot__mail):not(#_) { font-size: clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem) !important; }

@@ -45,8 +45,9 @@ export default function Home() {
 
         <WorkIndex
           items={HOME_ORDER.map((slug) => cases.find((c) => c.slug === slug)!).map((c) => {
-            const pic = c.card ?? c.cover;
-            return { slug: c.slug, title: c.title, org: ORG[c.slug] ?? "", years: c.years, short: c.short, glance: c.glance, pic: { src: pic.src, w: pic.w, h: pic.h }, contain: pic.src.endsWith(".svg") || c.slug === "esri" };
+            // Luna shows the same picture as its case study's hero (owner's ask, Nov 28)
+            const pic = c.slug === "surgical-console" ? c.cover : c.card ?? c.cover;
+            return { slug: c.slug, title: c.title, org: ORG[c.slug] ?? "", years: c.years, short: c.short, glance: c.glance, pic: { src: pic.src, w: pic.w, h: pic.h }, contain: pic.src.endsWith(".svg") || c.slug === "esri", whole: c.slug === "surgical-console" };
           })}
         />
 

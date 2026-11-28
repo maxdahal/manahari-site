@@ -13,6 +13,8 @@ type IndexCase = {
   pic: { src: string; w: number; h: number };
   /* a drawn cover with its own frame: shown whole, with room around it */
   contain?: boolean;
+  /* a screen shown whole, in its own proportions, not cropped to the frame */
+  whole?: boolean;
 };
 
 /* Case studies as an index (Nov 27, 2026, owner's reference): one clean row
@@ -46,7 +48,7 @@ export function WorkIndex({ items }: { items: IndexCase[] }) {
               </h3>
               <div className="wx__panel" id={id} role="region" aria-label={c.title} inert={!on}>
                 <div className="wx__inner">
-                  <Link prefetch={false} href={`/work/${c.slug}`} className={`wx__pic${c.contain ? " is-contain" : ""}`} tabIndex={-1} aria-hidden="true">
+                  <Link prefetch={false} href={`/work/${c.slug}`} className={`wx__pic${c.contain ? " is-contain" : ""}${c.whole ? " is-whole" : ""}`} tabIndex={-1} aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={c.pic.src} alt="" width={c.pic.w} height={c.pic.h} loading={i === 0 ? "eager" : "lazy"} />
                   </Link>

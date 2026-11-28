@@ -2218,3 +2218,8 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 :root body :is(.h2, .rdlg__name) .h-dot:not(#_) { color: var(--color-green-500); font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; }
 :root.dark body :is(.h2, .rdlg__name) .h-dot:not(#_) { color: var(--color-green); }
 @media (prefers-color-scheme: dark) { :root:not(.light) body :is(.h2, .rdlg__name) .h-dot:not(#_) { color: var(--color-green); } }
+
+/* Luna's row shows its case-study hero whole (Nov 28, owner's ask): the frame
+   takes the screen's own 16:9 instead of cropping its edges. */
+.wx__pic.is-whole:not(#_) { aspect-ratio: auto; }
+.wx__pic.is-whole img:not(#_) { height: auto; }

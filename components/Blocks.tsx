@@ -30,7 +30,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                   <p>{b.text}</p>
                 </div>
                 <figure className="split__fig">
-                  <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" style={corners(b.img.src, b.img.w, b.img.h)} />
+                  <img src={b.img.src} alt={b.img.alt} width={b.img.w} height={b.img.h} loading="lazy" style={corners(b.img.src, b.img.w, b.img.h)} data-tall={b.img.h > b.img.w * 0.8 || undefined} />
                   {b.caption ? <figcaption>{b.caption}</figcaption> : null}
                 </figure>
               </div>
@@ -116,7 +116,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               <div className={`gallery gallery--c${b.cols ?? 2}${b.items.every((g) => g.h > g.w * 1.3) ? " gallery--tall" : ""}`} style={{ "--cols": b.cols ?? 2 } as React.CSSProperties}>
                 {b.items.map((g) => (
                   <figure key={g.src}>
-                    <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" style={corners(g.src, g.w, g.h)} />
+                    <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" style={corners(g.src, g.w, g.h)} data-tall={g.h > g.w * 0.8 || undefined} />
                     {g.caption ? <figcaption>{g.caption}</figcaption> : null}
                   </figure>
                 ))}

@@ -1788,3 +1788,22 @@ main .case-act > .case-act__h ~ * { margin-left: var(--sec-indent); }
 :root body .cs .case-act__h:not(#_) { font-size: clamp(2rem, 1.7rem + 0.9vw, 2.375rem) !important; line-height: 1.1 !important; font-weight: 600 !important; }
 /* numbers and the footer email share the title tier but keep its old size */
 :root body :is(.hproof b, .cs__nums b, .readout b, .site-foot__mail):not(#_) { font-size: clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem) !important; }
+
+/* Case-study figures (Nov 27, 2026, owner's ask): the picture sits centred in
+   the column with no panel behind it, capped in
+   height so it no longer towers over the text. The Luna SVG diagrams keep
+   full width, since their labels would get too small. */
+.cs .figure:has(> img:not([src$=".svg"])) { display: grid; justify-items: center; }
+.cs .figure > img:not([src$=".svg"]) { width: auto; max-width: 100%; max-height: clamp(180px, 15vw, 220px); object-fit: contain; }
+.cs .figure:has(> img:not([src$=".svg"])) figcaption { justify-self: center; text-align: center; }
+/* no rounded corners on single case-study pictures; the v1 cards are cropped
+   inside their baked border, so the picture ends square */
+:root body .cs .figure > img:not(#_) { border-radius: 0 !important; }
+/* The same for the drawn pictures beside text and in picture groups (the
+   cropped "-flat" copies): centred, square corners, no panel, smaller. Square
+   or tall drawings (the KU wireframes) get a taller cap so their labels stay
+   readable. */
+.cs :is(.split__fig, .gallery figure):has(> img[src*="-flat."]) { display: grid; justify-items: center; align-content: start; background: none; border: 0; padding: 0; box-shadow: none; }
+:root body .cs :is(.split__fig, .gallery figure) > img[src*="-flat."]:not(#_) { width: auto; max-width: 100%; max-height: clamp(180px, 15vw, 220px); object-fit: contain; border-radius: 0 !important; background: transparent; }
+:root body .cs :is(.split__fig, .gallery figure) > img[src*="-flat."][data-tall]:not(#_) { max-height: clamp(300px, 30vw, 440px); }
+.cs :is(.split__fig, .gallery figure):has(> img[src*="-flat."]) figcaption { justify-self: center; text-align: center; }

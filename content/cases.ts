@@ -176,9 +176,9 @@ const SurgicalConsole: CaseStudy = {
           "title": "Protect the surgeon’s focus",
           "text": "I watched recordings of past surgeries and saw how short every look away from the feed was. Research on surgical reaction time supports keeping it short: in one simulated microsurgery study, reactions took about a third of a second, and the authors note that surgery “require[s] a fast reaction time” (Pfister et al., 2014). So I set one rule: every check has to work in about a second.",
           "img": {
-            "src": "/images/v1/surgical-console-05.webp",
-            "w": 968,
-            "h": 396,
+            "src": "/images/surgical-console-05-flat.webp",
+            "w": 952,
+            "h": 380,
             "alt": "Diagram: a surgeon looks at the screen for one second"
           },
           "caption": "Source: Pfister et al., “Comparison of Reaction Response Time between Hand and Foot Controlled Devices in Simulated Microsurgical Testing,” BioMed Research International, 2014."
@@ -224,23 +224,23 @@ const SurgicalConsole: CaseStudy = {
           "type": "gallery",
           "items": [
             {
-              "src": "/images/v1/surgical-console-01.webp",
-              "w": 672,
-              "h": 222,
+              "src": "/images/surgical-console-01-flat.webp",
+              "w": 656,
+              "h": 206,
               "alt": "Wireframe of the old alerts list: every message looks the same and names an arm by number. The arms stand beside it, and a dashed line asks which one is arm 2.",
               "caption": "Arm alerts: every message looked the same."
             },
             {
-              "src": "/images/v1/surgical-console-02.webp",
-              "w": 672,
-              "h": 378,
+              "src": "/images/surgical-console-02-flat.webp",
+              "w": 656,
+              "h": 362,
               "alt": "Wireframe of the old gallery: a grid of six still images with filter chips along the top.",
               "caption": "Gallery: still images under filter chips."
             },
             {
-              "src": "/images/v1/surgical-console-03.webp",
-              "w": 672,
-              "h": 378,
+              "src": "/images/surgical-console-03-flat.webp",
+              "w": 656,
+              "h": 362,
               "alt": "Wireframe of the old image editor: a still image on the left, a tools and segments panel on the right, and action buttons along the top.",
               "caption": "Editor: still images only."
             }
@@ -262,9 +262,9 @@ const SurgicalConsole: CaseStudy = {
           "type": "split",
           "text": "Engineering had limited capacity, so I planned the work in my mentor’s crawl, walk, run steps. Each step could be built on its own.",
           "img": {
-            "src": "/images/v1/surgical-console-09.webp",
-            "w": 968,
-            "h": 380,
+            "src": "/images/surgical-console-09-flat.webp",
+            "w": 952,
+            "h": 364,
             "alt": "Diagram: three steps rising from Crawl to Walk to Run"
           },
           "caption": ""
@@ -405,23 +405,23 @@ const SurgicalConsole: CaseStudy = {
           "type": "gallery",
           "items": [
             {
-              "src": "/images/v1/surgical-console-11.webp",
-              "w": 672,
-              "h": 420,
+              "src": "/images/surgical-console-11-flat.webp",
+              "w": 656,
+              "h": 404,
               "alt": "Sketch A: a warning label with L and force limit sits next to the instrument on the video.",
               "caption": "A · Warning on the picture. Kept."
             },
             {
-              "src": "/images/v1/surgical-console-12.webp",
-              "w": 672,
-              "h": 420,
+              "src": "/images/surgical-console-12-flat.webp",
+              "w": 656,
+              "h": 404,
               "alt": "Sketch B: the whole arm panel is filled with the arm color, and the error dot is red.",
               "caption": "B · Color as a fill. Dropped: it hid the state."
             },
             {
-              "src": "/images/v1/surgical-console-13.webp",
-              "w": 672,
-              "h": 420,
+              "src": "/images/surgical-console-13-flat.webp",
+              "w": 656,
+              "h": 404,
               "alt": "Sketch C: the arm color is a bar along the top edge of the panel. The state shows as a dot and a word.",
               "caption": "C · Color bar, dot and word. Kept."
             }
@@ -1098,9 +1098,9 @@ const KuBrand: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/ku-brand-01.webp",
-            "w": 968,
-            "h": 312,
+            "src": "/images/ku-brand-01-flat.webp",
+            "w": 952,
+            "h": 296,
             "alt": "Abstract graphic in KU blue, crimson and yellow, with a tower, a grid and simple shapes"
           },
           "caption": "This graphic shows the core elements in the brand colors."
@@ -1166,9 +1166,9 @@ const KuBrand: CaseStudy = {
           "text": "The order and size of each block, with no styling.",
           "title": "1 · Boxes",
           "img": {
-            "src": "/images/v1/ku-brand-02.webp",
-            "w": 1008,
-            "h": 1008,
+            "src": "/images/ku-brand-02-flat.webp",
+            "w": 992,
+            "h": 992,
             "alt": "Boxes-only sketch of the Brand Center home page"
           },
           "caption": "Step 1. Structure only."
@@ -1178,9 +1178,9 @@ const KuBrand: CaseStudy = {
           "text": "Real navigation, headings and copy in grey: the type scale, the scan path and where buttons go.",
           "title": "2 · Grayscale",
           "img": {
-            "src": "/images/v1/ku-brand-03.webp",
-            "w": 1008,
-            "h": 1102,
+            "src": "/images/ku-brand-03-flat.webp",
+            "w": 992,
+            "h": 1086,
             "alt": "Wireframe of the Brand Center home page"
           },
           "caption": "Step 2. Real content, still grey.",
@@ -1191,9 +1191,9 @@ const KuBrand: CaseStudy = {
           "text": "The holding box and pinpoints from the brand frame, plus photo tone and spacing rhythm.",
           "title": "3 · Brand frames",
           "img": {
-            "src": "/images/v1/ku-brand-04.webp",
-            "w": 1008,
-            "h": 1102,
+            "src": "/images/ku-brand-04-flat.webp",
+            "w": 992,
+            "h": 1086,
             "alt": "Wireframe of the Brand Center home page with the red holding box and blue pinpoints"
           },
           "caption": "Step 3. The red box and blue dots mark the holding box and pinpoints."
@@ -1203,9 +1203,9 @@ const KuBrand: CaseStudy = {
           "text": "Production components, asset blocks people can copy from, and interactive pieces, checked against the grey versions.",
           "title": "4 · High fidelity",
           "img": {
-            "src": "/images/v1/ku-brand-05.webp",
-            "w": 1008,
-            "h": 1102,
+            "src": "/images/ku-brand-05-flat.webp",
+            "w": 992,
+            "h": 1086,
             "alt": "High-fidelity version of the Brand Center home page"
           },
           "caption": "Step 4. Photos and color.",
@@ -1232,16 +1232,16 @@ const KuBrand: CaseStudy = {
           "type": "gallery",
           "items": [
             {
-              "src": "/images/v1/ku-brand-06.webp",
-              "w": 1024,
-              "h": 1056,
+              "src": "/images/ku-brand-06-flat.webp",
+              "w": 1008,
+              "h": 1040,
               "alt": "Wireframe of a guideline page for color palettes",
               "caption": "Guideline page. A side menu keeps people oriented. Swatches come first, then pairings to use and avoid."
             },
             {
-              "src": "/images/v1/ku-brand-07.webp",
-              "w": 1024,
-              "h": 1056,
+              "src": "/images/ku-brand-07-flat.webp",
+              "w": 1008,
+              "h": 1040,
               "alt": "Wireframe of the downloads page",
               "caption": "Downloads page. Filters on top, one card per file, and a path to request an official mark."
             }
@@ -2267,9 +2267,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-02.webp",
-            "w": 968,
-            "h": 466,
+            "src": "/images/esri-02-flat.webp",
+            "w": 952,
+            "h": 450,
             "alt": "Diagram: separate sources on GitHub and Figma become one documentation site"
           },
           "caption": ""
@@ -2288,9 +2288,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-03.webp",
-            "w": 968,
-            "h": 424,
+            "src": "/images/esri-03-flat.webp",
+            "w": 952,
+            "h": 408,
             "alt": "Diagram: two readers, UI/UX designers who want visuals and front-end engineers who want code"
           },
           "caption": ""
@@ -2331,9 +2331,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-04.webp",
-            "w": 968,
-            "h": 416,
+            "src": "/images/esri-04-flat.webp",
+            "w": 952,
+            "h": 400,
             "alt": "Diagram: designers and developers both read one documentation page"
           },
           "caption": ""
@@ -2425,9 +2425,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-06.webp",
-            "w": 1008,
-            "h": 380,
+            "src": "/images/esri-06-flat.webp",
+            "w": 992,
+            "h": 364,
             "alt": "Diagram: one component page with a Design view and a Code view to switch between"
           },
           "caption": ""
@@ -2455,9 +2455,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-07.webp",
-            "w": 1008,
-            "h": 380,
+            "src": "/images/esri-07-flat.webp",
+            "w": 992,
+            "h": 364,
             "alt": "Diagram: a Do card with a green check and a Don’t card with a red cross"
           },
           "caption": ""
@@ -2505,9 +2505,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-08.webp",
-            "w": 1008,
-            "h": 380,
+            "src": "/images/esri-08-flat.webp",
+            "w": 992,
+            "h": 364,
             "alt": "Diagram: a code snippet with a Copy button"
           },
           "caption": ""
@@ -2526,9 +2526,9 @@ const Esri: CaseStudy = {
         {
           "type": "figure",
           "img": {
-            "src": "/images/v1/esri-09.webp",
-            "w": 968,
-            "h": 380,
+            "src": "/images/esri-09-flat.webp",
+            "w": 952,
+            "h": 364,
             "alt": "Diagram: two page layouts, A and B, compared"
           },
           "caption": ""

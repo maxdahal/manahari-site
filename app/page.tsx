@@ -16,9 +16,9 @@ const ORG: Record<string, string> = { "surgical-console": "Karl Storz", "ku-bran
 
 /* the hero's three outcomes; each note is the limit that keeps the number honest */
 const PROOF = [
-  { value: ">50%", label: "less task time on the Luna prototype", note: "Internal simulation runs", href: "/work/surgical-console" },
-  { value: "20+", label: "KU departments on one brand hub", note: "Live at brand.ku.edu", href: "/work/ku-brand" },
-  { value: "50%+", label: "less time to find content at Esri", note: "A/B test against the old docs", href: "/work/esri" },
+  { value: "5-10 → <4", label: "clicks per person to set up a surgical case on Luna", note: "Internal simulation runs", href: "/work/surgical-console" },
+  { value: "100+", label: "KU pages and sites I designed and built", note: "Brand site live at brand.ku.edu", href: "/work/ku-brand" },
+  { value: "2 → 0", label: "back-and-forth clicks to compare a component’s variants at Esri", note: "A/B test against the old docs", href: "/work/esri" },
 ];
 
 export default function Home() {

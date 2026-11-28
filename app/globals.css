@@ -1747,3 +1747,11 @@ main .cs .case-act__h.h2::after { content: none; }
 
 /* the featured award sits on the dark green card: its date stays light */
 :root body .award--featured time:not(#_) { color: var(--color-primary-foreground) !important; opacity: 0.8; }
+
+/* hero outcomes on phones: the figure on its own line above its label, so a
+   before-and-after like "5-10 → <4" never wraps */
+.hproof b { white-space: nowrap; }
+@media (max-width: 760px) {
+  .hproof a { grid-template-columns: 1fr; row-gap: 4px; }
+  .hproof b { grid-row: auto; }
+}

@@ -461,7 +461,8 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .pmap { margin-top: clamp(96px, 12vw, 160px); }
 .case-body { margin-top: clamp(96px, 11vw, 160px); column-gap: clamp(48px, 6vw, 96px); }
 .case-section > .takeaways { margin-top: 48px; }
-.next-case { margin-top: clamp(128px, 14vw, 200px); }
+.next-case { margin-top: 0; }
+.section__head:has(+ .next-case) { margin-bottom: clamp(28px, 3vw, 40px); }
 .site-foot { margin-top: clamp(128px, 16vw, 224px); }
 
 /* touch targets: footer links and the stacked timeline links reach 44px */
@@ -1659,6 +1660,18 @@ main .cs .case-act__h.h2::after { content: "."; color: var(--color-green-text); 
 .milestones span { color: var(--color-muted-foreground); line-height: 1.6; }
 @media (max-width: 860px) { .milestones { grid-template-columns: 1fr; } }
 .art-note { max-width: 46ch; margin: 0 0 clamp(28px, 4vw, 40px); color: var(--color-muted-foreground); line-height: 1.6; }
+
+/* Work index, open row (Nov 27, 2026, owner's ask): two columns on wide
+   screens. A smaller cover on the left; the three facts stacked on the right
+   with the link under them. Phones keep the stacked layout. */
+@media (min-width: 900px) {
+  .wx__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+  .wx__inner > * { min-height: 0; }
+  .wx__pic { aspect-ratio: 16 / 10; margin-block: clamp(20px, 2.4vw, 32px) clamp(28px, 3.2vw, 44px); }
+  .wx__body { grid-template-columns: 1fr; align-items: start; padding: clamp(20px, 2.4vw, 32px) 0 clamp(28px, 3.2vw, 44px); }
+  .wx__facts { grid-template-columns: 1fr; gap: 18px; }
+  .wx__go { justify-self: start; }
+}
 
 /* ============================ TYPE SYSTEM ============================
    (impeccable typeset, Nov 27, 2026; replaces the Urbanist/Work Sans,

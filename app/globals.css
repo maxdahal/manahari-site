@@ -2155,3 +2155,16 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 :root body .cs :is(.cs__main :is(.case-section > p, .case-section > .prose, .case-section > .bullets, .pairs dd, .split__text p, .takeaways span, .caveat), .cs__lead):not(#_):not(#_) { max-width: 34rem; }
 /* Home headline: a full sentence, so it stops at 4rem instead of 5.25rem */
 :root { --type-display: clamp(2.5rem, 1.5rem + 3.2vw, 4rem); }
+
+/* Hero black hole caption (Nov 28, owner's ask): says what the visual is,
+   beside the pause button, dimmer and smaller than any hero text so it
+   stays in the background (#7F8A79 on --stage is 4.8:1, still AA). */
+.dust__cap { position: absolute; z-index: 2; right: calc(clamp(16px, 2vw, 28px) + 56px); bottom: calc(clamp(16px, 2vw, 28px) + 22px); transform: translateY(50%); max-width: 24rem; margin: 0; text-align: right; color: #7F8A79; font-size: 0.75rem; line-height: 1.5; pointer-events: none; }
+.dust__cap--still { right: clamp(16px, 2vw, 28px); }
+.dust__hint { display: block; }
+@media (hover: none) { .dust__hint { display: none; } }
+@media (max-width: 900px) {
+  .dust__cap { top: calc(clamp(16px, 4vw, 24px) + 22px); bottom: auto; transform: translateY(-50%); max-width: 13rem; }
+}
+/* the hero's paragraph rules carry !important; the caption stays small and dim */
+:root body .hstage :is(.dust__cap, .dust__cap *):not(#_):not(#_) { font-size: 0.75rem !important; line-height: 1.5 !important; letter-spacing: 0.01em !important; color: #7F8A79 !important; }

@@ -269,6 +269,12 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
   return (
     <>
       <canvas ref={canvas} className={`dust dust--${place}`} aria-hidden="true" />
+      {place === "hero" && (
+        <p className={`dust__cap${still ? " dust__cap--still" : ""}`}>
+          A black hole drawn in dust, built with Canvas.
+          {!still && <span className="dust__hint"> Move your pointer through it.</span>}
+        </p>
+      )}
       {!still && (
         <button type="button" className={`dust__btn dust__btn--${place}`} aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
           <span className="sr-only">Pause the black hole animation</span>

@@ -342,12 +342,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* ---------- About and recruiter ---------- */
 .portrait img { width: 100%; border-radius: 4px; aspect-ratio: 1; object-fit: cover; }
 
-.journey > li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 32px; padding-block: 24px; border-bottom: 1px solid var(--color-border); }
 
-.journey time { display: block; color: var(--color-muted-foreground); }
-.journey p { max-width: 60ch; }
-.journey ul { margin-top: 10px; color: var(--color-muted-foreground); display: grid; gap: 4px; }
-@media (max-width: 760px) { .journey > li { grid-template-columns: 1fr; } }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; }
 .skills h3 { padding-top: 14px; }
 .skills ul { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -930,54 +925,22 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 .nepal-dots { display: inline-flex; gap: 4px; }
 .nepal-dots i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-foreground) 18%, transparent); }
 /* at the About page's Nepal stop the dots sit after the name, on its x-height */
-.journey h3 .nepal-dots { margin-left: 12px; vertical-align: 0.12em; }
 
 /* =================================================================
    About on the homepage: portrait and numbers beside four tabs
    ================================================================= */
-.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
-
-.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--color-muted); width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tabs [role="tab"] { flex: none; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--color-muted-foreground); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
-.tabs [role="tab"]:hover { color: var(--color-foreground); }
-.tabs [role="tab"] { display: inline-flex; align-items: center; gap: 8px; padding-inline: 14px 16px; }
-.tabs [role="tab"] svg { flex: none; width: 17px; height: 17px; }
-.tabs [role="tab"][aria-selected="true"] { background: var(--color-primary); color: var(--color-primary-foreground); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--color-primary) 70%, transparent); }
-.tabs [role="tab"]:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
 
 /* one panel at a time; it fades in when chosen */
-.about__panels { margin-top: 32px; }
-.about__panel:not(.is-on) { display: none; }
-@media (prefers-reduced-motion: no-preference) { .about__panel.is-on { animation: panel-in 260ms ease; } }
-@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
-.about__panel:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 8px; border-radius: 4px; }
-.about__panel .about-lede { margin-top: 0; }
-.about__panel .about-lede + .about-lede { margin-top: 16px; }
-.about__panel .about-facts { margin-top: 32px; }
-.about__sub { margin-bottom: 16px; color: var(--color-muted-foreground); }
 
-@media (max-width: 860px) {
-  .about { grid-template-columns: minmax(0, 1fr); }
-  
-}
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* About: the short homepage section, and the full story in a dialog */
 .about-mini { display: grid; justify-items: start; gap: 20px; max-width: 46rem; }
 .about-mini .about-lede { margin: 0; }
-.adlg { width: min(1080px, calc(100vw - 32px)); }
+
 /* one column, so the four tabs get the dialog's full width */
-.adlg__head { display: flex; align-items: center; gap: 16px; padding-right: 56px; margin-bottom: 32px; }
-.adlg__avatar { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
-.adlg .rdlg__name { margin: 0; }
-.adlg .about { display: block; }
+
 /* below the width four tabs need, a 2 × 2 grid instead of a row that hides its end */
-@media (max-width: 900px) {
-  .adlg .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 16px; overflow: visible; }
-  .adlg .tabs [role="tab"] { min-height: 48px; padding: 6px 10px; border-radius: 12px; white-space: normal; line-height: 1.2; font-size: 0.875rem; justify-content: flex-start; text-align: left; }
-}
-.adlg__exp { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--color-border); }
-.adlg__exp .h2 { margin-bottom: 24px; }
 
 /* =================================================================
    For recruiters: a modal dialog over the current page
@@ -1004,10 +967,6 @@ button.nav__cta:focus-visible { outline: 2px solid var(--color-ring); outline-of
 @keyframes rdlg-fade { from { opacity: 0; } }
 @media (max-width: 560px) { .rdlg { width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; border-bottom: 0; } }
 /* phones: all four tabs in view as a 2 × 2 grid instead of a row that scrolls */
-@media (max-width: 560px) {
-  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 16px; overflow: visible; }
-  .tabs [role="tab"] { min-height: 48px; padding: 6px 10px; border-radius: 12px; white-space: normal; line-height: 1.2; font-size: 0.875rem; justify-content: flex-start; text-align: left; }
-}
 
 /* =================================================================
    Availability rail: the status line, vertical, in the right gutter
@@ -1057,44 +1016,15 @@ button.nav__cta:focus-visible { outline: 2px solid var(--color-ring); outline-of
 @keyframes dolly-wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
 @media (max-width: 560px) { .dolly__hint { top: calc(var(--head-h, 60px) + 72px); padding: 8px 14px 8px 10px; gap: 8px; } .dolly__mouse { width: 15px; height: 22px; } }
 
-/* =================================================================
-   About: journey as a route map
-   ================================================================= */
-.route { --fill: 100%; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 8px; }
-/* the road: grey, then blue up to the chosen stop (dot centres sit at 10% and 90%) */
-.route::before, .route::after { content: ""; position: absolute; top: 15px; left: 10%; height: 3px; border-radius: 2px; }
-.route::before { right: 10%; background: var(--color-border); }
-.route::after { width: calc(80% * var(--fill) / 100%); background: var(--color-primary); transition: width 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.route li { position: relative; z-index: 1; display: flex; justify-content: center; }
-.route button { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 4px 4px 8px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; cursor: pointer; text-align: center; }
-.route button:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
-.route__dot { width: 26px; height: 26px; border-radius: 50%; background: var(--color-background); border: 3px solid var(--color-border); transition: border-color 300ms ease, transform 300ms ease, background-color 300ms ease; }
-.route li.is-past .route__dot { border-color: var(--color-primary); background: var(--color-primary); box-shadow: inset 0 0 0 4px var(--color-background); }
-.route button[aria-pressed="true"] .route__dot { transform: scale(1.18); box-shadow: inset 0 0 0 4px var(--color-background), 0 0 0 6px color-mix(in srgb, var(--color-primary) 18%, transparent); }
+
 /* Nepal: the flag's blue and crimson */
-.route .route__dot--np, .route li.is-past .route__dot--np { border-color: #003893; background: linear-gradient(90deg, #003893 0 50%, #DC143C 50% 100%); box-shadow: inset 0 0 0 3px var(--color-background); }
-.route button[aria-pressed="true"] .route__dot--np { box-shadow: inset 0 0 0 3px var(--color-background), 0 0 0 6px color-mix(in srgb, #DC143C 18%, transparent); }
-.route__place { line-height: 1.15; color: var(--color-muted-foreground); transition: color 200ms ease; }
-.route button:hover .route__place, .route button[aria-pressed="true"] .route__place { color: var(--color-foreground); }
-.route time { color: var(--color-muted-foreground); font-variant-numeric: tabular-nums; }
-.route__card { margin-top: 24px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-card); }
-@media (prefers-reduced-motion: no-preference) { .route__card { animation: panel-in 300ms ease; } }
-.route__card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.route__card h3 time { color: var(--color-muted-foreground); }
-.route__card > p { margin-top: 8px; max-width: 60ch; }
-.route__items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 20px; }
-.route__items li { display: grid; align-content: start; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--color-muted); }
-.route__items li:has(p) { grid-column: 1 / -1; }
-.route__items time { justify-self: start; padding: 2px 8px; border-radius: 999px; background: var(--color-accent); color: var(--color-accent-foreground); font-variant-numeric: tabular-nums; }
-.route__items b { margin-top: 4px; }
-.route__items span { color: var(--color-muted-foreground); }
-.route__items p { margin-top: 6px; color: var(--color-muted-foreground); }
+
 @media (max-width: 560px) {
-  .route::before, .route::after { top: 12px; }
-  .route__dot { width: 20px; height: 20px; border-width: 2px; }
   
-  .route time { display: none; } /* the chosen stop's dates head the card below */
-  .route button { padding-inline: 0; }
+  
+  
+   /* the chosen stop's dates head the card below */
+  
 }
 
 /* =================================================================
@@ -1654,11 +1584,7 @@ main .cs .case-act__h.h2::after { content: "."; color: var(--color-green-text); 
 .about-intro { display: grid; gap: 16px; max-width: 44rem; }
 .about-intro p { margin: 0; line-height: 1.65; }
 .about-intro p + p { color: var(--color-muted-foreground); }
-.milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
-.milestones li { display: grid; align-content: start; gap: 8px; padding-top: 16px; border-top: 2px solid var(--color-green-text); }
-.milestones b { font-weight: 600; }
-.milestones span { color: var(--color-muted-foreground); line-height: 1.6; }
-@media (max-width: 860px) { .milestones { grid-template-columns: 1fr; } }
+
 .art-note { max-width: 46ch; margin: 0 0 clamp(28px, 4vw, 40px); color: var(--color-muted-foreground); line-height: 1.6; }
 
 /* Work index, open row (Nov 27, 2026, owner's ask): two columns on wide
@@ -1672,6 +1598,39 @@ main .cs .case-act__h.h2::after { content: "."; color: var(--color-green-text); 
   .wx__facts { grid-template-columns: 1fr; gap: 18px; }
   .wx__go { justify-self: start; }
 }
+
+/* About page photos (Nov 27, 2026): a wide graded photo under the title, then
+   the intro beside a laptop detail. Artwork dialog: wider than the others. */
+
+.section.about-top { padding-top: clamp(40px, 5vw, 72px); }
+.about-hero { margin: clamp(24px, 3vw, 40px) 0 0; }
+.about-hero img, .about-detail img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.about-split { display: grid; gap: clamp(28px, 4vw, 56px); margin-top: clamp(32px, 4vw, 56px); }
+.about-detail { margin: 0; }
+@media (min-width: 900px) { .about-split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; } }
+.rdlg.artdlg { width: min(1120px, calc(100vw - 32px)); }
+
+/* About page journey: five stops on one line, each with its story under
+   it, nothing to click. Phones turn it into a vertical rail. Nepal's dot
+   wears the flag's blue and crimson. */
+.journey { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 28px); margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.journey::before { content: ""; position: absolute; top: 12px; left: 13px; right: 0; height: 3px; border-radius: 2px; background: var(--color-primary); }
+.journey li { position: relative; display: grid; align-content: start; gap: 6px; }
+.journey__dot { width: 26px; height: 26px; margin-bottom: 10px; border-radius: 50%; border: 3px solid var(--color-primary); background: var(--color-primary); box-shadow: inset 0 0 0 4px var(--color-background); }
+.journey__dot--np { border-color: #003893; background: linear-gradient(90deg, #003893 0 50%, #DC143C 50% 100%); box-shadow: inset 0 0 0 3px var(--color-background); }
+.journey h3 { margin: 0; font-weight: 600; }
+.journey time { color: var(--color-muted-foreground); }
+.journey p { margin: 6px 0 0; line-height: 1.6; color: var(--color-muted-foreground); }
+@media (max-width: 900px) {
+  .journey { grid-template-columns: 1fr; gap: 28px; padding-left: 44px; }
+  .journey::before { top: 6px; bottom: 6px; left: 12px; right: auto; width: 3px; height: auto; }
+  .journey__dot { position: absolute; left: -44px; top: 0; margin: 0; }
+}
+.award:has(.award__note) svg { grid-row: span 3; }
+.award__note { grid-column: 2; margin: 4px 0 6px; line-height: 1.5; color: inherit; opacity: 0.85; }
+.recog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); margin-top: clamp(28px, 3vw, 40px); }
+@media (max-width: 900px) { .recog { grid-template-columns: 1fr; } }
+.about-intro .about-facts { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--color-border); }
 
 /* ============================ TYPE SYSTEM ============================
    (impeccable typeset, Nov 27, 2026; replaces the Urbanist/Work Sans,
@@ -1713,7 +1672,7 @@ body, body :not(:is(.kusb, .armkit, .console, .carm) *, .kusb, .armkit, .console
   font-size: var(--type-title) !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; font-weight: 500 !important; text-wrap: balance;
 }
 /* heading */
-:root body :is(h3, .h3, .wx__title, .case-part__h, .logo, .award--featured b, .route__card h3):not(:is(.kusb, .armkit, .console, .carm) *) {
+:root body :is(h3, .h3, .wx__title, .case-part__h, .logo, .award--featured b):not(:is(.kusb, .armkit, .console, .carm) *) {
   font-size: var(--type-heading) !important; line-height: 1.35 !important; letter-spacing: -0.01em !important; font-weight: 500 !important; text-wrap: balance;
 }
 /* words inside a title or heading take its size, weight and tracking */
@@ -1721,20 +1680,20 @@ body, body :not(:is(.kusb, .armkit, .console, .carm) *, .kusb, .armkit, .console
   font-size: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; font-weight: inherit !important;
 }
 /* run-in labels: body size, set apart by weight 600 and the full ink */
-:root body :is(b, strong, .xp h3, .xp__list h3, .gt__org, .route__place, .xp__edu b, .project h3, .decision h3, .version h3, .recog__h, .split__h, .block-h3, .pairs dt, .takeaways b, .flow__step b, .check b):not(:is(.kusb, .armkit, .console, .carm) *) {
+:root body :is(b, strong, .xp h3, .xp__list h3, .gt__org, .xp__edu b, .project h3, .decision h3, .version h3, .recog__h, .split__h, .block-h3, .pairs dt, .takeaways b, .flow__step b, .check b):not(:is(.kusb, .armkit, .console, .carm) *) {
   font-size: var(--type-body) !important; line-height: 1.45 !important; font-weight: 600 !important; letter-spacing: 0 !important;
 }
 /* UI: nav, buttons, links styled as actions, the section rail */
 :root body :is(.nav a, .nav__cta, .btn, .hbtn, .hlink, .wx__go, .approach__go, button, .toc__acts a, summary):not(:is(.kusb, .armkit, .console, .carm) *) { font-weight: 500 !important; }
 /* meta */
-:root body :is(time, figcaption, figcaption *, small, .tenure, .tenure *, .badge, .status, .num, .num *, .dolly__count, .dolly__count *, .gt__key li, .gt__now, .version__tag, .check__tag, .check b small, .decision__instead > span, .frame__tag, .frame__size, .pin, .hproof small, .wx__meta, .wx__num, .hstage__status, .toc__head, .toc__try, .toc__try *, .cs__back, .cs__spec dt, .cs__details dt, .wx__facts dt, .rdlg dt, .about dt, .avail__text, .site-foot p, .site-foot p *, .gpa-none__why, .caveat, .caveat *, .muted, .xp .xp__label, .xp h3.xp__label):not(:is(.kusb, .armkit, .console, .carm) *) {
+:root body :is(time, figcaption, figcaption *, small, .tenure, .tenure *, .badge, .status, .num, .num *, .dolly__count, .dolly__count *, .gt__key li, .gt__now, .version__tag, .check__tag, .check b small, .decision__instead > span, .frame__tag, .frame__size, .pin, .hproof small, .wx__meta, .wx__num, .hstage__status, .toc__head, .toc__try, .toc__try *, .cs__back, .cs__spec dt, .cs__details dt, .wx__facts dt, .rdlg dt, .avail__text, .site-foot p, .site-foot p *, .gpa-none__why, .caveat, .caveat *, .muted, .xp .xp__label, .xp h3.xp__label):not(:is(.kusb, .armkit, .console, .carm) *) {
   font-size: var(--type-meta) !important; line-height: 1.4 !important; letter-spacing: 0.01em !important; text-transform: none !important;
 }
 :root body :is(.frame__tag, .frame__size) { font-size: var(--type-meta) !important; letter-spacing: 0.01em !important; }
 /* chips and pins keep a little weight so they hold inside their shapes */
 :root body :is(.tenure, .badge, .version__tag, .check__tag, .check b small, .decision__instead > span, .frame__tag, .toc__try, .pin, .gt__key li):not(:is(.kusb, .armkit, .console, .carm) *) { font-weight: 500 !important; }
 /* labels read in the muted ink; standalone ones only, chips keep their colors */
-:root body :is(.cs__spec dt, .cs__details dt, .wx__facts dt, .wx__meta, .wx__num, .xp .xp__label, .toc__head, .rdlg dt, .about dt, time):not(.hstage *):not(:is(.kusb, .armkit, .console, .carm) *) { color: var(--color-muted-foreground); }
+:root body :is(.cs__spec dt, .cs__details dt, .wx__facts dt, .wx__meta, .wx__num, .xp .xp__label, .toc__head, .rdlg dt, time):not(.hstage *):not(:is(.kusb, .armkit, .console, .carm) *) { color: var(--color-muted-foreground); }
 /* figures that line up */
 :root body :is(time, .hproof b, .cs__nums b, .readout b, .wx__meta, .wx__num, .num, .dolly__count, .tenure, .pin) { font-variant-numeric: tabular-nums; }
 /* real code keeps a mono */
@@ -1785,3 +1744,6 @@ main .cs .case-act__h.h2::after { content: none; }
 .cs .decision > .decision__instead { grid-column: 2; grid-row: 3; margin-top: 4px; }
 /* six versions sit as two rows of three, so the kept one never stands alone */
 @media (min-width: 961px) { .cs .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* the featured award sits on the dark green card: its date stays light */
+:root body .award--featured time:not(#_) { color: var(--color-primary-foreground) !important; opacity: 0.8; }

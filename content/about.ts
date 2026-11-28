@@ -1,13 +1,6 @@
-/* The About page, word for word from the published v1 site. */
+/* The About page content. Started word for word from the published v1 site;
+   the journey lines were updated in Nov 2026 so each stop stands on its own. */
 export const about = {
-  /* the homepage section's one line; the full intro is in the dialog */
-  "teaser": "I’m a product designer with frontend engineering depth, from Nepal and finishing my master’s in HCI at UNC Chapel Hill. I like hard problems where mistakes cost a lot.",
-  "intro": [
-    "I am a product designer with frontend engineering depth and a background in computer science and human-computer interaction, and I am finishing my Master’s degree. I design interfaces that people can trust when they have to decide fast.",
-    "I like hard problems where mistakes cost a lot: real-time controls for a robotic surgical console, a university-wide brand system, and accessible campus navigation.",
-    "I design and I write frontend code, so I know how a layout choice affects performance, frame rates, accessibility and engineering timelines. Good software gets out of the way so people can focus on their work.",
-    "Art is my hobby. Some of my pieces are at the end of the homepage."
-  ],
   "facts": [
     {
       "label": "From",
@@ -22,19 +15,17 @@ export const about = {
       "value": "Product designer roles"
     }
   ],
-  "journeyTitle": "My journey so far",
-  "journeySub": "From Nepal to UNC",
   "places": [
     {
       "when": "Originally from",
       "place": "Nepal",
-      "text": "I am originally from Nepal.",
+      "text": "I’m originally from Nepal.",
       "items": []
     },
     {
       "when": "Until 2018",
       "place": "Louisiana",
-      "text": "Where I started in computer science.",
+      "text": "I started computer science here and earned an associate’s degree at the University of Louisiana at Monroe in 2018.",
       "items": [
         {
           "when": "2018",
@@ -46,7 +37,7 @@ export const about = {
     {
       "when": "2018 to 2022",
       "place": "Idaho",
-      "text": "I finished my computer science degree and found UX through research work on campus and a summer internship at Esri.",
+      "text": "I finished a B.S. in Computer Science at BYU-Idaho. I found UX through campus work as a UX researcher and IT content developer, then a summer internship at Esri.",
       "items": [
         {
           "when": "2022",
@@ -68,7 +59,7 @@ export const about = {
     {
       "when": "2022 to 2025",
       "place": "Kansas",
-      "text": "I designed and built 100+ KU web pages and sites as a UX designer and front-end developer, and co-owned the design of the brand site.",
+      "text": "As a UX designer and front-end developer, I designed and built 100+ KU pages and sites, and co-owned the design of the brand site.",
       "items": [
         {
           "when": "Jun 2022 to Apr 2025",
@@ -85,7 +76,7 @@ export const about = {
     {
       "when": "2025 to now",
       "place": "North Carolina",
-      "text": "I’m studying human-computer interaction at UNC Chapel Hill while designing for a surgical console and student apps.",
+      "text": "I’m studying human-computer interaction at UNC Chapel Hill and working as a graduate research assistant. I designed Luminary for AppTeamCarolina and a surgical console at Karl Storz.",
       "items": [
         {
           "when": "Expected 2027",
@@ -116,7 +107,6 @@ export const about = {
       ]
     }
   ],
-  "skillsTitle": "Skills & expertise",
   "skills": {
     "Product & UX Design": [
       "Interaction design",
@@ -146,7 +136,11 @@ export const about = {
       "Git"
     ]
   },
-  "recTitle": "Research & recognition",
+  /* a line under an award's title, by title (owner-supplied; no applicant
+     numbers, since those can't be confirmed) */
+  "awardNotes": {
+    "Michael Hooker Fellow, UNC Chapel Hill": "A competitive merit fellowship that only a small number of students receive."
+  } as Record<string, string>,
   "rec": {
     "Research": [
       [
@@ -167,7 +161,7 @@ export const about = {
     ],
     "Awards & honors": [
       [
-        "Michael Hooker Fellow",
+        "Michael Hooker Fellow, UNC Chapel Hill",
         "",
         "Fall 2025 and Spring 2026"
       ],

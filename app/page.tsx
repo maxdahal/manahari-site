@@ -1,13 +1,13 @@
 import { Header, Footer } from "@/components/Shell";
 import { HeroStage } from "@/components/HeroStage";
 import { WorkIndex } from "@/components/WorkIndex";
-import { ArtGallery } from "@/components/ArtGallery";
+import { ArtDialog } from "@/components/ArtDialog";
 import { AvailabilityRail } from "@/components/AvailabilityRail";
 import { cases } from "@/content/cases";
 import { artwork, profile } from "@/content/profile";
 
 /* The homepage is the work: the hero, the four case studies, then a short run
-   of artwork above the footer. How I work, Experience and the longer story
+   the artwork, behind a button that opens it in a dialog,. How I work, Experience and the longer story
    live on /about. Luminary is last: it's still in development and under NDA,
    so its cover is illustrative wireframes. Asian's stays live at /work/asians
    but is off the homepage: coursework-scale next to the industry work. */
@@ -20,9 +20,6 @@ const PROOF = [
   { value: "20+", label: "KU departments on one brand hub", note: "Live at brand.ku.edu", href: "/work/ku-brand" },
   { value: "50%+", label: "less time to find content at Esri", note: "A/B test against the old docs", href: "/work/esri" },
 ];
-
-/* eight pieces on the homepage; the About page shows all of them */
-const HOME_ART = artwork.slice(0, 8);
 
 export default function Home() {
   return (
@@ -38,11 +35,7 @@ export default function Home() {
           })}
         />
 
-        <section className="wrap section" id="artwork" aria-labelledby="art-h">
-          <h2 className="h2" id="art-h">Art I make for fun</h2>
-          <p className="art-note">Art is my hobby. Outside of design, I paint digital and traditional pieces.</p>
-          <ArtGallery items={HOME_ART} />
-        </section>
+        <ArtDialog items={artwork} title="Art I make for fun" note="Art is my hobby. Outside of design, I paint digital and traditional pieces." />
       </main>
       <AvailabilityRail status={profile.status} />
       <Footer hole={false} />

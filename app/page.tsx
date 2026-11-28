@@ -16,8 +16,8 @@ const ORG: Record<string, string> = { "surgical-console": "Karl Storz", "ku-bran
 
 /* the hero's three outcomes; each note is the limit that keeps the number honest */
 const PROOF = [
-  { value: ">50%", label: "less case-setup time on the Luna prototype", note: "Exploratory tests, 6 people", href: "/work/surgical-console" },
-  { value: "+30%", label: "traffic across ku.edu after the rebrand", note: "A team result", href: "/work/ku-brand" },
+  { value: ">50%", label: "less task time on the Luna prototype", note: "Internal simulation runs", href: "/work/surgical-console" },
+  { value: "20+", label: "KU departments on one brand hub", note: "Live at brand.ku.edu", href: "/work/ku-brand" },
   { value: "50%+", label: "better content discoverability at Esri", note: "A/B test against the old docs", href: "/work/esri" },
 ];
 

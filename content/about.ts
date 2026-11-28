@@ -74,7 +74,7 @@ export const about = {
           "when": "Jun 2022 to Apr 2025",
           "title": "UX Designer / Front-End Developer",
           "org": "University of Kansas · Lawrence, KS",
-          "text": "Over three years I designed and built 100+ pages and sites across ku.edu, and co-owned the brand site’s layout and design with one other developer. Traffic across ku.edu grew 30% after launch, a team result with 30+ content designers, marketers and developers.",
+          "text": "Over three years I designed and built 100+ pages and sites across ku.edu, and co-owned the brand site’s layout and design with one other developer. The brand site gave communicators across 20+ departments one place for guidelines and assets.",
           "link": {
             "text": "Read the KU Brand case study",
             "href": "/work/ku-brand"

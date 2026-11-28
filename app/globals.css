@@ -2168,3 +2168,22 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 }
 /* the hero's paragraph rules carry !important; the caption stays small and dim */
 :root body .hstage :is(.dust__cap, .dust__cap *):not(#_):not(#_) { font-size: 0.75rem !important; line-height: 1.5 !important; letter-spacing: 0.01em !important; color: #7F8A79 !important; }
+
+/* Gravity cursor on the black hole stages (Nov 28, owner's ask): the arrow
+   gives way to a lit point with a faint ring the size of its reach, so moving
+   the mouse reads as moving the dust. The ring stretches with speed (--spd,
+   set by BlackHole.tsx) and tightens while held, when the dust is pulled in.
+   Links and buttons keep the system cursor; touch, pause and reduced motion
+   never hide it. */
+[data-hole].is-gravity, [data-hole].is-gravity * { cursor: none; }
+[data-hole].is-gravity :is(a, button), [data-hole].is-gravity :is(a, button) * { cursor: pointer; }
+[data-hole].is-pulling { user-select: none; -webkit-user-select: none; }
+.dust__cursor { --spd: 0; position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 200ms ease; will-change: transform; }
+.dust__cursor.is-on { opacity: 1; }
+/* the point: a small star with a soft glow */
+.dust__cursor::before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--stage-ink); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--stage-ink) 45%, transparent), 0 0 28px 6px color-mix(in srgb, var(--stage-ink) 12%, transparent); transition: transform 180ms ease; }
+/* the reach: a faint ring that swells with speed */
+.dust__cursor > i { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--stage-ink) calc(14% + var(--spd) * 16%), transparent); transform: scale(calc(1 + var(--spd) * 0.7)); transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), border-color 260ms ease; }
+.dust__cursor.is-down::before { transform: scale(1.5); }
+.dust__cursor.is-down > i { transform: scale(0.45); border-color: color-mix(in srgb, var(--stage-ink) 40%, transparent); }
+@media (prefers-reduced-motion: reduce) { .dust__cursor { display: none; } }

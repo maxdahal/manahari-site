@@ -26,6 +26,7 @@ const REACH = 140; // pointer radius, px
 const PUSH = 2600; // pointer push, px/s²
 const SPRING = 9; // pull back to the orbit
 const DAMP = 4.5; // velocity damping per second
+const PULL = 3200; // held pointer pull, px/s², drawing dust in instead of pushing it
 
 function rand(seed: number) {
   // deterministic PRNG so the first frame is the same on every load
@@ -38,6 +39,7 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
   const [still, setStill] = useState(false);
   const pausedRef = useRef(false);
   const runRef = useRef<() => void>(() => {});
+  const cursor = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -63,7 +65,16 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
     let motes: Mote[] = [];
     let raf = 0, last = 0, visible = false;
     // pointer, in canvas px, with a smoothed velocity
-    const ptr = { x: 0, y: 0, vx: 0, vy: 0, on: false, t: 0 };
+    const ptr = { x: 0, y: 0, vx: 0, vy: 0, on: false, t: 0, down: false };
+    // the gravity cursor: a lit point with a reach ring, only for a mouse or pen,
+    // only while the dust can answer (not paused, not reduced motion)
+    const cur = cursor.current;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const gravityOn = () => fine.matches && !reduce.matches && !pausedRef.current;
+    const showCursor = (on: boolean) => {
+      stage.classList.toggle("is-gravity", gravityOn());
+      cur?.classList.toggle("is-on", on && gravityOn());
+    };
     const rnd = rand(11);
 
     const spawn = (m: Mote, fresh: boolean) => {
@@ -144,8 +155,15 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
               const d = Math.sqrt(d2) || 1;
               const f = (1 - d / REACH) ** 2;
               const nx = px / d, ny = py / d;
-              m.vx += (nx - ny * 0.45) * PUSH * f * dt + ptr.vx * f * 0.08;
-              m.vy += (ny + nx * 0.45) * PUSH * f * dt + ptr.vy * f * 0.08;
+              if (ptr.down) {
+                // held: the dust falls toward the point and circles it, never onto it
+                const g = d > 10 ? PULL * f : 0;
+                m.vx += (-nx - ny * 0.6) * g * dt + ptr.vx * f * 0.12;
+                m.vy += (-ny + nx * 0.6) * g * dt + ptr.vy * f * 0.12;
+              } else {
+                m.vx += (nx - ny * 0.45) * PUSH * f * dt + ptr.vx * f * 0.08;
+                m.vy += (ny + nx * 0.45) * PUSH * f * dt + ptr.vy * f * 0.08;
+              }
             }
           }
           m.vx = (m.vx - m.dx * SPRING * dt) * damp;
@@ -206,6 +224,7 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
       last = now;
       ptr.vx *= 0.85; ptr.vy *= 0.85; // the drag fades when the pointer rests
       draw(dt);
+      if (cur) cur.style.setProperty("--spd", Math.min(1, Math.hypot(ptr.vx, ptr.vy) / 2400).toFixed(3));
       raf = requestAnimationFrame(frame);
     };
     const run = () => {
@@ -214,7 +233,7 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
       if (visible && !document.hidden && !reduce.matches && !pausedRef.current) raf = requestAnimationFrame(frame);
       else draw(0);
     };
-    runRef.current = run;
+    runRef.current = () => { run(); showCursor(ptr.on); };
 
     // the pointer is tracked on the whole stage, since the canvas lets clicks through
     const onMove = (e: PointerEvent) => {
@@ -227,11 +246,22 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
         ptr.vy = ptr.vy * 0.6 + ((y - ptr.y) / dts) * 0.4;
       }
       ptr.x = x; ptr.y = y; ptr.t = now; ptr.on = true;
+      if (cur) cur.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      // links and buttons keep the system cursor
+      showCursor(!(e.target as Element).closest?.("a, button"));
     };
-    const onLeave = () => { ptr.on = false; ptr.vx = 0; ptr.vy = 0; ptr.t = 0; };
+    const onLeave = () => { ptr.on = false; ptr.down = false; ptr.vx = 0; ptr.vy = 0; ptr.t = 0; showCursor(false); cur?.classList.remove("is-down"); };
+    const onDown = (e: PointerEvent) => {
+      if (!gravityOn() || e.button !== 0 || (e.target as Element).closest?.("a, button")) return;
+      ptr.down = true; cur?.classList.add("is-down"); stage.classList.add("is-pulling");
+    };
+    const onUp = () => { ptr.down = false; cur?.classList.remove("is-down"); stage.classList.remove("is-pulling"); };
     stage.addEventListener("pointermove", onMove, { passive: true });
     stage.addEventListener("pointerleave", onLeave);
     stage.addEventListener("pointercancel", onLeave);
+    stage.addEventListener("pointerdown", onDown);
+    addEventListener("pointerup", onUp);
+    addEventListener("blur", onUp);
 
     size();
     draw(0);
@@ -239,7 +269,7 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
     ro.observe(stage);
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); });
     io.observe(stage);
-    const onMotion = () => { setStill(reduce.matches); run(); };
+    const onMotion = () => { setStill(reduce.matches); run(); showCursor(ptr.on); };
     reduce.addEventListener("change", onMotion);
     document.addEventListener("visibilitychange", run);
     const onTheme = () => { readColors(); run(); };
@@ -253,6 +283,10 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerleave", onLeave);
       stage.removeEventListener("pointercancel", onLeave);
+      stage.removeEventListener("pointerdown", onDown);
+      removeEventListener("pointerup", onUp);
+      removeEventListener("blur", onUp);
+      stage.classList.remove("is-gravity", "is-pulling");
       reduce.removeEventListener("change", onMotion);
       document.removeEventListener("visibilitychange", run);
       themeMo.disconnect();
@@ -269,10 +303,11 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
   return (
     <>
       <canvas ref={canvas} className={`dust dust--${place}`} aria-hidden="true" />
+      <span ref={cursor} className="dust__cursor" aria-hidden="true"><i /></span>
       {place === "hero" && (
         <p className={`dust__cap${still ? " dust__cap--still" : ""}`}>
           A black hole drawn in dust, built with Canvas.
-          {!still && <span className="dust__hint"> Move your pointer through it.</span>}
+          {!still && <span className="dust__hint"> Move through it. Hold to pull the dust in.</span>}
         </p>
       )}
       {!still && (

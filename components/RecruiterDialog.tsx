@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { profile } from "@/content/profile";
+import { CopyEmail } from "./ContactDialog";
 
 /* For recruiters: the one-screen summary, as a dialog over whatever page is
    open, instead of a page of its own. A native modal <dialog>, so focus is
@@ -51,6 +52,15 @@ const say = (n: number, long: boolean) => {
 };
 const fmt = (n: number) => say(n, false);
 const spoken = (n: number) => say(n, true);
+/* the quick facts a recruiter screens for, in the order they ask */
+const FACTS: [string, string][] = [
+  ["Target roles", "Senior Product Designer, Design Systems Engineer"],
+  ["Now", "M.S. Information Science (HCI), UNC Chapel Hill, graduating May 2027"],
+  ["Strengths", "Design systems, complex workflows, accessibility (WCAG 2.1), production frontend prototypes"],
+  ["Stack", "Figma, React, TypeScript, HTML and CSS, StencilJS and web components, Drupal"],
+  ["Highlights", "Karl Storz (robotic surgery console), Esri (Calcite docs), University of Kansas (brand system), AppTeamCarolina (Luminary campus navigation)"],
+];
+const INTERVIEW = `mailto:${profile.email}?subject=${encodeURIComponent("Interview with Manahari Dahal")}`;
 const SKILLS = ["Figma", "AI-assisted design and development", "Prototyping", "Wireframing", "User research", "Usability testing", "Interaction design", "Design systems", "Accessibility (WCAG)", "HTML and CSS", "React", "User flows", "Visual design", "Typography", "Layout", "Heuristic analysis", "Component libraries", "Adobe Creative Suite", "JavaScript (TypeScript)", "Tailwind CSS", "Next.js", "Drupal", "Git", "Design documentation", "Design critiques", "Agile", "Miro", "Jira", "Trello"];
 
 export function RecruiterDialog() {
@@ -75,7 +85,7 @@ export function RecruiterDialog() {
 
   return (
     <>
-      <button type="button" className="nav__cta" aria-haspopup="dialog" onClick={open}>For recruiters</button>
+      <button type="button" className="nav__cta" aria-haspopup="dialog" onClick={open}><i className="nav__live" aria-hidden="true" />For recruiters</button>
       <dialog
         ref={dlg}
         className="rdlg"
@@ -93,11 +103,17 @@ export function RecruiterDialog() {
             <p className="status"><i aria-hidden="true" />Available for new roles</p>
             <h2 className="rdlg__name" id="r-h">{profile.name}</h2>
             <p className="about-lede">Product designer with frontend engineering depth</p>
+            <dl className="rfacts">
+              {FACTS.map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+              ))}
+            </dl>
             <div className="actions" style={{ marginTop: 24 }}>
-              <Link prefetch={false} className="btn btn--primary" href="/#work" onClick={close}>See case studies</Link>
-              <a className="btn btn--line" href={profile.resume} target="_blank" rel="noopener">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
+              <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Download resume (PDF)<span className="sr-only"> opens in a new tab</span></a>
+              <a className="btn btn--line" href={INTERVIEW}>Schedule an interview</a>
+              <CopyEmail />
             </div>
-            <p className="rec-links"><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+            <p className="rec-links"><Link prefetch={false} href="/#work" onClick={close}>See case studies</Link><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
           </section>
 
           <div className="sheet">

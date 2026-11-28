@@ -32,7 +32,7 @@ export function HeroStage({ status, resume, proof = [] }: { status: string; resu
       <div className="hstage__intro">
         <p className="hstage__status"><i aria-hidden="true" />{status}</p>
         <h1 className="hero__title" id="hero-title">
-          {[["I design software people can trust", "hero__hi"], ["when mistakes cost a lot.", "hero__tail"]].map(([line, cls]) => (
+          {[["Product designer with", "hero__hi"], ["frontend engineering depth.", "hero__tail"]].map(([line, cls]) => (
             <span className={cls} key={cls}>
               {line.split(" ").map((w, i) => (
                 <Fragment key={i}><span className="w"><span>{w}</span></span>{" "}</Fragment>
@@ -40,7 +40,7 @@ export function HeroStage({ status, resume, proof = [] }: { status: string; resu
             </span>
           ))}
         </h1>
-        <p className="hero__sub">I’m Manahari, a product designer with frontend engineering depth. Most recently at Karl Storz, before that the University of Kansas and Esri.</p>
+        <p className="hero__sub">I’m Manahari. I design software people can trust when mistakes cost a lot, with a focus on design systems, developer tools and high-stakes interfaces.</p>
         <div className="actions">
           <a className="hbtn" href="#work">
             See case studies

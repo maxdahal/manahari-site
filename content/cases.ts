@@ -13,7 +13,7 @@ const SurgicalConsole: CaseStudy = {
   "glance": {
     "role": "UX Design Intern, Karl Storz (Summer 2026, 3 months)",
     "domain": "Medical robotics, high-stakes surgical software",
-    "problem": "Staff around a robotic surgery each saw a different slice of it, and couldn’t tell which arm was throwing an error.",
+    "problem": "Surgeons and nurses lacked a shared picture of the case during live robotic surgery, and couldn’t tell which arm was throwing an error.",
     "impact": ">50% less task time in internal simulation runs of the prototype"
   },
   "problem": "I helped rethink how an operating-room team shares situational awareness around a robotic surgical system, so nurses and residents can understand, communicate and act without breaking the surgeon’s focus.",
@@ -2195,21 +2195,26 @@ const Asians: CaseStudy = {
 const Esri: CaseStudy = {
   "slug": "esri",
   "title": "Esri Calcite",
-  "heading": "Calcite Design System Documentation",
+  "heading": "Esri Calcite Design System Documentation",
   "short": "UI/UX design and front-end internship at Esri: an internal documentation website for the Calcite Design System, for designers and developers.",
-  "glance": {"role": "UI/UX Design & Front-End Intern", "domain": "Developer tooling, design system documentation", "problem": "Designers and developers had no single place to check how a Calcite component behaves and what code to copy.", "impact": "50%+ better content discoverability for 20+ designers and developers"},
+  "glance": {
+    "role": "UI/UX Design & Front-End Intern",
+    "domain": "Developer tooling, design system documentation",
+    "problem": "Each Calcite component variant lived in its own HTML file, so developers clicked in and out of pages to compare them.",
+    "impact": "50%+ less time to find content and 50%+ fewer clicks per variant check, in A/B tests against the old docs"
+  },
   "problem": "Esri’s designers and developers had no single website to check how a component behaves, how to use it, or what code to copy.",
   "metrics": [
     {
       "value": "50%+",
-      "label": "Improvement in content discoverability"
+      "label": "Less time to find content, and fewer clicks per variant check, in A/B tests"
     },
     {
       "value": "20+",
       "label": "Designers and developers"
     }
   ],
-  "caveat": "The 50%+ comes from A/B tests that timed how long people took to find content in the previous documentation (plain HTML with little cleanup) and in my design. To follow privacy and NDA rules, I generalized internal metrics and unreleased component specs.",
+  "caveat": "Both 50%+ figures come from moderated A/B tests with internal designers and developers, comparing the old docs (single-variant HTML files) with my design: one timed how long people took to find content, the other counted clicks per variant check. To follow privacy and NDA rules, I generalized internal metrics and unreleased component specs.",
   "spec": [
     {
       "label": "Product",
@@ -2245,6 +2250,15 @@ const Esri: CaseStudy = {
         {
           "type": "p",
           "text": "But designers and developers had no single website to check component behavior, usage rules and code snippets."
+        },
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "term": "Back and forth",
+              "text": "Each Calcite component lived in separate single-variant HTML files in Esri’s GitHub repo. To compare sizes, states or variants, a developer opened one page, went back, and opened the next."
+            }
+          ]
         },
         {
           "type": "p",
@@ -2365,7 +2379,7 @@ const Esri: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "To make each component page easy to scan, I split it into four regions:"
+          "text": "I brought every variant of a component onto one page, with tabs and side-by-side previews, and split the page into four regions:"
         },
         {
           "type": "pairs",
@@ -2380,7 +2394,7 @@ const Esri: CaseStudy = {
             },
             {
               "term": "Component API & properties",
-              "text": "Tables of props, slots, events and default values for developers."
+              "text": "Tables of the StencilJS properties, attributes, events and slots, next to the live preview states they control."
             },
             {
               "term": "Code snippets & examples",
@@ -2530,8 +2544,12 @@ const Esri: CaseStudy = {
           "type": "pairs",
           "items": [
             {
-              "term": "50%+ improvement in content discoverability",
-              "text": "Reorganized pages and a clearer hierarchy helped people find specs and code snippets much faster."
+              "term": "50%+ less time to find content",
+              "text": "Reorganized pages and a clearer hierarchy helped people find specs and code snippets faster, timed in A/B tests against the old docs."
+            },
+            {
+              "term": "50%+ fewer clicks per variant check",
+              "text": "With every variant on one page, comparing them no longer took a two-click round trip to another file."
             }
           ]
         }
@@ -2552,7 +2570,7 @@ const Esri: CaseStudy = {
       "text": "A flexible page template made it easy to add new components as the system grew."
     }
   ],
-  "part": "I maintained the team’s internal documentation: 40+ front-end pages that bring the already-built Calcite components together in one place.",
+  "part": "Bringing Calcite’s web component docs and StencilJS API reference onto one page per component, so developers stop clicking back and forth.",
   years: "2021",
   accent: "#007AC2",
   cover: I("card-esri.png", 1080, 694, "The four regions of a Calcite component documentation page"),
@@ -2563,9 +2581,14 @@ const Esri: CaseStudy = {
 const Luminary: CaseStudy = {
   "slug": "luminary",
   "title": "Luminary",
-  "heading": "Luminary Campus Navigation",
+  "heading": "Luminary Campus Wayfinding",
   "short": "UX design for Luminary, an AppTeamCarolina iOS app that helps students find accessible routes around the UNC Chapel Hill campus.",
-  "glance": {"role": "UX Designer, AppTeamCarolina", "domain": "Accessible campus navigation, iOS", "problem": "Map apps miss what students with mobility needs care about: working elevators, slopes and accessible entrances.", "impact": "Accessible routing tested in 50+ student sessions"},
+  "glance": {
+    "role": "UX Designer, AppTeamCarolina",
+    "domain": "Accessible campus navigation, iOS",
+    "problem": "Map apps miss what students with mobility needs care about: working elevators, slopes and accessible entrances.",
+    "impact": "Accessible routing tested in 50+ student sessions, including students with mobility impairments"
+  },
   "problem": "Commercial map apps miss what students with mobility needs care about on campus: working elevators, steep slopes, accessible entrances and construction detours.",
   "metrics": [
     {
@@ -2636,7 +2659,7 @@ const Luminary: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I ran semi-structured interviews and more than 50 student usability testing sessions at locations across campus."
+          "text": "I ran contextual inquiries, semi-structured interviews and 50+ student usability sessions at locations across campus. Participants included students with mobility impairments, and I also talked with campus accessibility liaisons."
         },
         {
           "type": "pairs",
@@ -2648,6 +2671,15 @@ const Luminary: CaseStudy = {
             {
               "term": "Hidden entrances",
               "text": "First-year students struggled to find accessible building entrances in the short time between classes."
+            }
+          ]
+        },
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "term": "Three requirements",
+              "text": "From the research I set three requirements: a backup source for elevator status, warnings before steep slopes, and clear directions at the point where a route goes from outdoors to indoors."
             }
           ]
         }
@@ -2695,7 +2727,11 @@ const Luminary: CaseStudy = {
             },
             {
               "title": "High-contrast direction cards",
-              "text": "Large, high-contrast cards that stay readable in bright sunlight and work with one hand."
+              "text": "Large cards that meet WCAG 2.1 AA contrast, stay readable in bright sunlight and work with one hand."
+            },
+            {
+              "title": "Photo waypoints",
+              "text": "Landmark photos at confusing junctions, for students who find a map hard to orient by."
             }
           ]
         }
@@ -2772,7 +2808,7 @@ const Luminary: CaseStudy = {
       "text": "A navigation app is only as reliable as its live data. Clear warnings for construction barriers built long-term trust."
     }
   ],
-  "part": "I designed accessible routing for a campus navigation app and tested it in 50+ student sessions.",
+  "part": "Designing accessible, real-time campus navigation for students with mobility needs at UNC Chapel Hill.",
   actions: [{ label: "View wireframes", href: "#wireframes" }],
   years: "2025 to 2026",
   accent: "#4B9CD3",

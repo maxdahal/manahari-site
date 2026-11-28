@@ -1631,6 +1631,35 @@ main .cs .case-act__h.h2::after { content: "."; color: var(--color-green-text); 
 .cs .split--flip .split__text { order: 0; }
 .cs .split__fig { max-width: none; }
 
+/* Recruiter quick facts, the contact dialog and copy-email (Nov 2026).
+   Facts are a two-column definition list: label left, answer right, a
+   hairline between rows; one column on phones. */
+.nav__cta { gap: 8px; }
+.nav__live { width: 8px; height: 8px; border-radius: 50%; background: #3fbf72; box-shadow: 0 0 0 3px color-mix(in srgb, #3fbf72 30%, transparent); }
+.rfacts, .cdlg__list { display: grid; margin: 24px 0 0; border-top: 1px solid var(--color-border); }
+.rfacts > div, .cdlg__list > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+.rfacts dt, .cdlg__list dt { font-weight: 600; }
+.rfacts dd, .cdlg__list dd { margin: 0; color: var(--color-muted-foreground); line-height: 1.55; }
+.cdlg__list dd a { color: var(--color-foreground); overflow-wrap: anywhere; }
+.rdlg.cdlg { width: min(600px, calc(100% - 32px)); max-width: none; }
+.copy-mail { display: inline-flex; align-items: center; gap: 8px; }
+.copy-mail svg { width: 18px; height: 18px; flex: none; }
+.copy-mail.is-done svg { color: var(--color-green-text, #2e9e5b); }
+@media (max-width: 560px) {
+  .rfacts > div, .cdlg__list > div { grid-template-columns: 1fr; }
+}
+
+/* About page: a stack of homepage-width sections under one intro */
+.about-intro { display: grid; gap: 16px; max-width: 44rem; }
+.about-intro p { margin: 0; line-height: 1.65; }
+.about-intro p + p { color: var(--color-muted-foreground); }
+.milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.milestones li { display: grid; align-content: start; gap: 8px; padding-top: 16px; border-top: 2px solid var(--color-green-text); }
+.milestones b { font-weight: 600; }
+.milestones span { color: var(--color-muted-foreground); line-height: 1.6; }
+@media (max-width: 860px) { .milestones { grid-template-columns: 1fr; } }
+.art-note { max-width: 46ch; margin: 0 0 clamp(28px, 4vw, 40px); color: var(--color-muted-foreground); line-height: 1.6; }
+
 /* ============================ TYPE SYSTEM ============================
    (impeccable typeset, Nov 27, 2026; replaces the Urbanist/Work Sans,
    Satoshi, JetBrains Mono and Poppins layers that stacked up before it)

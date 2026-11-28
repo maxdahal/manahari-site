@@ -5,13 +5,15 @@ import { MenuButton } from "./MenuButton";
 import { NavSpy } from "./NavSpy";
 import { RecruiterDialog } from "./RecruiterDialog";
 import { BlackHole } from "./BlackHole";
+import { ContactDialog } from "./ContactDialog";
 
-/* in-page sections; Artwork sits at the end of the homepage, reachable from the footer */
+/* Work is a homepage section; About is its own page. Resume and Contact
+   follow in both the header and the footer. Artwork stays off the header so
+   it keeps to the work; it closes the homepage and the About page. */
 const NAV = [
   { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
 ];
-const FOOT_NAV = [...NAV, { href: "/#artwork", label: "Artwork" }];
 
 /* Full-width bar: wordmark left; links, the recruiter pill and the theme
    toggle right. Clear at the top of the page, frosted with a hairline once
@@ -30,7 +32,8 @@ export function Header({ current }: { current?: string }) {
               {n.label}
             </Link>
           ))}
-          <a href={`mailto:${profile.email}`}>Contact</a>
+          <a href={profile.resume} target="_blank" rel="noopener">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
+          <a href="#contact" aria-haspopup="dialog">Contact</a>
           <NavSpy />
           {/* phones: the full-screen menu ends with status and the ways to reach me */}
           <span className="nav__more">
@@ -43,6 +46,7 @@ export function Header({ current }: { current?: string }) {
           </span>
         </nav>
         <RecruiterDialog />
+        <ContactDialog />
         <ThemeToggle />
         <MenuButton />
         </span>
@@ -68,20 +72,21 @@ export function Footer({ hole = true }: { hole?: boolean }) {
         <a className="site-foot__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
         <div className="site-foot__row">
           <nav aria-label="Elsewhere">
-            <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
+            <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)<span className="sr-only"> opens in a new tab</span></a>
             <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
             <a href={profile.dribbble} target="_blank" rel="noopener">Dribbble</a>
           </nav>
           <nav className="site-foot__site" aria-label="Site">
-            {FOOT_NAV.map((n) => (
+            {NAV.map((n) => (
               <Link prefetch={false} key={n.href} href={n.href}>{n.label}</Link>
             ))}
+            <a href="#contact" aria-haspopup="dialog">Contact</a>
           </nav>
           <p>© 2026 Manahari Dahal <a href="#main">Back to top</a></p>
         </div>
         <p className="site-foot__colors">
           <NepalDots />
-          The red marks are rhododendron, Nepal’s national flower.
+          Designed and built by me, with no template. The red marks are rhododendron, Nepal’s national flower.
           {hole ? <BlackHole place="foot" /> : null}
         </p>
       </div>

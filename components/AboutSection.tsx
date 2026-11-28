@@ -33,7 +33,7 @@ const MEDAL = I(<><circle cx="12" cy="9" r="6" /><path d="m8.5 14 -1.5 7 5-3 5 3
 const TABS = ["About me", about.journeyTitle, about.skillsTitle, about.recTitle] as const;
 const STATUS: Record<string, string> = { "In progress": "blue", Accepted: "green", Presented: "red" };
 
-export function AboutSection() {
+export function AboutSection({ title = "About me", lede = about.teaser }: { title?: string; lede?: string } = {}) {
   const [tab, setTab] = useState(0);
   const [stop, setStop] = useState(about.places.length - 1);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -73,10 +73,10 @@ export function AboutSection() {
   });
 
   return (
-    <section className="wrap section" id="about" aria-labelledby="about-h">
+    <section className="wrap section" id="story" aria-labelledby="about-h">
       <div className="about-mini">
-        <h2 className="h2" id="about-h">About me</h2>
-        <p className="about-lede">{about.teaser}</p>
+        <h2 className="h2" id="about-h">{title}</h2>
+        <p className="about-lede">{lede}</p>
         <button type="button" className="btn btn--line" aria-haspopup="dialog" onClick={open}>More about me and my experience</button>
       </div>
 

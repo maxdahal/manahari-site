@@ -18,15 +18,15 @@ type IndexCase = {
 /* Case studies as an index (Nov 27, 2026, owner's reference): one clean row
    per study (number, title, company and year, a plus). Clicking a row opens
    it to the cover and the three facts that matter (problem, role, impact) with
-   a link into the study. One row open at a time; the first is open on load,
-   so the page never starts as a bare list. Closed panels are inert, so the
+   a link into the study. One row open at a time, all closed on load (owner's
+   ask, Nov 28) so the four titles read as one list. Closed panels are inert, so the
    keyboard only reaches what is visible. */
 export function WorkIndex({ items }: { items: IndexCase[] }) {
-  const [open, setOpen] = useState<string | null>(items[0]?.slug ?? null);
+  const [open, setOpen] = useState<string | null>(null);
   return (
     <section className="wrap ws" id="work" aria-labelledby="work-h">
       <header className="wa__head">
-        <h2 className="h2" id="work-h">Selected work</h2>
+        <h2 className="h2" id="work-h">Case studies.</h2>
       </header>
       <ol className="wx">
         {items.map((c, i) => {
@@ -36,7 +36,7 @@ export function WorkIndex({ items }: { items: IndexCase[] }) {
             <li key={c.slug} className={`wx__row${on ? " is-open" : ""}`}>
               <h3 className="wx__h">
                 <button type="button" className="wx__btn" aria-expanded={on} aria-controls={id} onClick={() => setOpen(on ? null : c.slug)}>
-                  <span className="wx__num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="wx__num">{i + 1}.</span>
                   <span className="wx__title">{c.title}</span>
                   <span className="wx__meta">{c.org} · {c.years}</span>
                   <span className="wx__icon" aria-hidden="true">

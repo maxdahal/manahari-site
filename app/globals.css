@@ -1225,7 +1225,7 @@ body::after {
 
 /* ---- Hiring pass (Nov 26, 2026) ----
    Hero: a claim, a byline and three outcomes, short enough that the first
-   case study starts on a 1440 x 900 screen. Then Selected work (three studies
+   case study starts on a 1440 x 900 screen. Then Case studies (three studies
    plus a smaller "Also" list), How I work, Experience, About, Artwork. */
 .hstage { min-height: 0; padding-block: clamp(40px, 5.5vw, 88px); }
 .hstage .hero__title { max-width: 20ch; }
@@ -1346,7 +1346,7 @@ body::after {
   
 }
 
-/* Selected work as an index (Nov 27, 2026, owner's reference): hairline rows
+/* Case studies as an index (Nov 27, 2026, owner's reference): hairline rows
    with a number, a large title, company and year, and a plus that turns into a
    cross. Open rows show the cover full width, then problem, role and impact in
    three columns and one link. Closed titles sit in the muted ink so the open
@@ -1501,7 +1501,7 @@ body::after {
 .cs .cs__main .case-section > :is(.case-part__h, .block-h3) + * { margin-top: var(--gap-xs); }
 .cs .cs__main .case-section > .pairs { margin-top: var(--gap-s); }
 /* case headings use the site's own H2 and H3 (owner's call): sections read
-   like "Selected work." on the homepage, green dot included; parts use the H3 */
+   like "Case studies" on the homepage, green dot included; parts use the H3 */
 .cs .case-act__h.h2 { line-height: 1.08; }
 
 .cs .case-part__h.h3 { line-height: 1.25; }
@@ -2205,3 +2205,9 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 .intro .nepal { white-space: nowrap; }
 :root body .intro p .nepal:not(#_) { font-size: inherit !important; letter-spacing: inherit !important; font-weight: 600 !important; }
 .nepal__flag { display: inline-block; height: 1.1em; width: auto; margin-left: 0.28em; vertical-align: -0.18em; }
+
+/* Work index, all rows closed on load (Nov 28, owner's ask): titles read in
+   full ink; only once a row opens do the others step back to muted. */
+.wx__title { color: var(--color-foreground); }
+.wx:has(.wx__row.is-open) .wx__row:not(.is-open) .wx__title { color: var(--color-muted-foreground); }
+.wx:has(.wx__row.is-open) .wx__row:not(.is-open) .wx__btn:hover .wx__title { color: var(--color-foreground); }

@@ -54,7 +54,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           <div className="wrap case-body cs">
             <aside className="cs__side">
               <div className="cs__id">
-                <Link prefetch={false} href="/#work" className="cs__back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>All projects</Link>
+                <Link prefetch={false} href="/#work" className="cs__back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>All case studies</Link>
                 <h1 className="cs__title">{c.heading ?? c.title}</h1>
                 {c.part ? <p className="cs__part">{c.part}</p> : null}
                 <dl className="cs__spec">

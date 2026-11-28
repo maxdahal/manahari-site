@@ -14,7 +14,9 @@ export function headerOffset() {
   if (toc && getComputedStyle(toc).position === "sticky" && getComputedStyle(toc).display !== "none" && window.innerWidth <= 960) {
     h += toc.getBoundingClientRect().height;
   }
-  return h + 24;
+  // one gap under the sticky header everywhere (--head-gap in globals.css)
+  const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--head-gap")) || 32;
+  return h + gap;
 }
 
 function jumpTo(id: string, smooth: boolean) {

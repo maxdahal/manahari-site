@@ -27,6 +27,37 @@ export type Block =
   | { type: "quote"; text: string; by: string }
   | { type: "checks"; items: { tag: string; title: string; text: string; fixed: boolean }[] }
   | { type: "armpanel" }
+  /* Text-heavy sections drawn as pictures (Nov 2026). Each holds the section's own words. */
+  /* items ranked along one axis, e.g. from what we saw to what we only assumed */
+  | { type: "ladder"; label: string; from: string; to: string; items: { term: string; text: string }[] }
+  /* two columns side by side: before and after, or could and couldn't */
+  | { type: "compare"; tone: "beforeafter" | "limits"; cols: { title: string; items: { term?: string; text: string }[] }[] }
+  /* phases that build on each other, e.g. crawl, walk, run */
+  | { type: "phases"; items: { tag: string; title: string; text: string }[] }
+  /* survey shares as bars, each with the choice it led to */
+  | { type: "bars"; label: string; items: { value: number; term: string; text: string }[] }
+  /* a measure cut by at least half: old next to new */
+  | { type: "cuts"; before: string; after: string; items: { term: string; text: string }[] }
+  /* a site map or card sort: one root, groups and what sits in them */
+  | { type: "tree"; root: string; groups: { term: string; items: string[] }[] }
+  /* rows of steps in order, e.g. Menu → Cart → Pay */
+  | { type: "chain"; rows: { label: string; steps: string[] }[] }
+  /* a page split into numbered regions; pick one to light it */
+  | { type: "anatomy"; label: string; items: { term: string; text: string }[] }
+  /* Asian's: five sketch concepts as small wireframes */
+  | { type: "concepts"; kept: string; items: { term: string; text: string }[] }
+  /* who owned which part of the work */
+  | { type: "owners"; items: { who: string; owned: string[] }[] }
+  /* open questions, each still waiting on a test */
+  | { type: "todo"; label: string; items: { term: string; text: string }[] }
+  /* KU: the palette by role name and token */
+  | { type: "kutokens" }
+  /* Luminary: route toggles on a schematic campus */
+  | { type: "route" }
+  /* Luna: the operating room from above, a tab per role */
+  | { type: "roleroom" }
+  /* Luna: find the arm the old alert names, by number only */
+  | { type: "armfinder" }
   /* KU color sandbox: contrast-check any two Brand Center colors */
   | { type: "kusandbox" }
   /* numbers inside a section: the value, and what it counts */

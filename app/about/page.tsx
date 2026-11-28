@@ -30,8 +30,8 @@ export default function About() {
           <h1 className="h2" id="about-top">About me</h1>
           <figure className="about-hero">
             <img
-              src="/images/about-window-2400.webp"
-              srcSet="/images/about-window-1200.webp 1200w, /images/about-window-2400.webp 2400w"
+              src="/images/about-window-graded-2400.webp"
+              srcSet="/images/about-window-graded-1200.webp 1200w, /images/about-window-graded-2400.webp 2400w"
               sizes="(min-width: 1440px) 1184px, 100vw"
               alt="Manahari sitting in a chair by a tall window with a laptop, and a reflection in the glass beside them"
               width={2400}

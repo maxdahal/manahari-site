@@ -47,11 +47,16 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     setStill(reduce.matches);
-    const css = getComputedStyle(stage);
-    const ink = css.getPropertyValue("--stage-ink").trim() || "#F6F7F8";
-    const ground = css.getPropertyValue("--stage").trim() || "#15171E";
-    const hex = /^#?([0-9a-f]{6})$/i.exec(ground)?.[1] ?? "15171E";
-    const groundRgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(" ");
+    // the dust and the horizon take the stage colours, re-read when the theme flips
+    let ink = "", groundRgb = "";
+    const readColors = () => {
+      const css = getComputedStyle(stage);
+      ink = css.getPropertyValue("--stage-ink").trim() || "#F6F7F8";
+      const ground = css.getPropertyValue("--stage").trim() || "#15171E";
+      const hex = /^#?([0-9a-f]{6})$/i.exec(ground)?.[1] ?? "15171E";
+      groundRgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(" ");
+    };
+    readColors();
     let w = 0, h = 0, Rh = 0, cx = 0, cy = 0, outer = 0;
     // the hero is a bigger, emptier stage than the footer, so its dust burns brighter
     const gain = place === "hero" ? 1.3 : 1;
@@ -237,6 +242,11 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
     const onMotion = () => { setStill(reduce.matches); run(); };
     reduce.addEventListener("change", onMotion);
     document.addEventListener("visibilitychange", run);
+    const onTheme = () => { readColors(); run(); };
+    const themeMo = new MutationObserver(onTheme);
+    themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const scheme = matchMedia("(prefers-color-scheme: dark)");
+    scheme.addEventListener("change", onTheme);
 
     return () => {
       cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
@@ -245,6 +255,8 @@ export function BlackHole({ place = "foot" }: { place?: Place }) {
       stage.removeEventListener("pointercancel", onLeave);
       reduce.removeEventListener("change", onMotion);
       document.removeEventListener("visibilitychange", run);
+      themeMo.disconnect();
+      scheme.removeEventListener("change", onTheme);
     };
   }, [place]);
 

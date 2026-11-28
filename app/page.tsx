@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Header, Footer } from "@/components/Shell";
 import { HeroStage } from "@/components/HeroStage";
 import { WorkIndex } from "@/components/WorkIndex";
@@ -14,19 +15,24 @@ import { artwork, profile } from "@/content/profile";
 const HOME_ORDER = ["surgical-console", "ku-brand", "esri", "luminary"];
 const ORG: Record<string, string> = { "surgical-console": "Karl Storz", "ku-brand": "University of Kansas", esri: "Esri", luminary: "AppTeamCarolina" };
 
-/* the hero's three outcomes; each note is the limit that keeps the number honest */
-const PROOF = [
-  { value: "5-10 → <4", label: "clicks per person to set up a surgical case on Luna", note: "Internal simulation runs", href: "/work/surgical-console" },
-  { value: "100+", label: "KU pages and sites I designed and built", note: "Brand site live at brand.ku.edu", href: "/work/ku-brand" },
-  { value: "2 → 0", label: "back-and-forth clicks to compare a component’s variants at Esri", note: "A/B test against the old docs", href: "/work/esri" },
-];
 
 export default function Home() {
   return (
     <>
       <Header />
       <main id="main">
-        <HeroStage status={profile.status} resume={profile.resume} proof={PROOF} />
+        <HeroStage status={profile.status} resume={profile.resume} />
+
+        {/* the intro under the hero: who I am, then the three outcomes as a sentence;
+            each company links to its case study, and the green underline marks the links */}
+        <section className="wrap intro" aria-label="Introduction">
+          <p className="intro__lead">I’m Manahari. I work on design systems, developer tools and interfaces where mistakes cost a lot.</p>
+          <p className="intro__more">
+            Most recently I was a UX design intern at <Link prefetch={false} href="/work/surgical-console">Karl Storz</Link>, where my design for the Luna surgical console cut setup from 5-10 clicks per person to under 4 in simulation runs.
+            At the <Link prefetch={false} href="/work/ku-brand">University of Kansas</Link> I designed and built more than 100 pages and sites.
+            At <Link prefetch={false} href="/work/esri">Esri</Link> I built a docs site for the Calcite Design System that puts a component’s variants on one page, so comparing them takes no back-and-forth clicks.
+          </p>
+        </section>
 
         <WorkIndex
           items={HOME_ORDER.map((slug) => cases.find((c) => c.slug === slug)!).map((c) => {

@@ -4,13 +4,10 @@ import { Fragment, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { BlackHole } from "./BlackHole";
 
-/* The home hero: the availability line, a two-tone headline, a short sub, two
-   actions and three outcomes on the dark stage, with the dust black hole
-   (components/BlackHole.tsx) behind them. */
-/* proof: three outcomes under the actions, each with its honest limit */
-export type HeroProof = { value: string; label: string; note: string; href: string };
-
-export function HeroStage({ status, resume, proof = [] }: { status: string; resume: string; proof?: HeroProof[] }) {
+/* The home hero, kept calm: the availability line, a two-tone headline and two
+   actions on the stage, with the dust black hole (components/BlackHole.tsx)
+   behind them. The intro and outcomes sit under it, on the page (app/page.tsx). */
+export function HeroStage({ status, resume }: { status: string; resume: string }) {
   const root = useRef<HTMLElement>(null);
 
   // one entrance: the headline rises word by word, then the rest blurs in
@@ -21,7 +18,7 @@ export function HeroStage({ status, resume, proof = [] }: { status: string; resu
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.timeline({ delay: 0.1, defaults: { ease: "expo.out" } })
         .fromTo(el.querySelectorAll(".hero__title .w > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045 }, 0)
-        .fromTo(el.querySelectorAll(".hstage__status, .hstage .actions, .hproof"), { autoAlpha: 0, y: 16, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, stagger: 0.08 }, 0.35);
+        .fromTo(el.querySelectorAll(".hstage__status, .hstage .actions"), { autoAlpha: 0, y: 16, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, stagger: 0.08 }, 0.35);
     });
     return () => mm.revert();
   }, []);
@@ -40,7 +37,6 @@ export function HeroStage({ status, resume, proof = [] }: { status: string; resu
             </span>
           ))}
         </h1>
-        <p className="hero__sub">I’m Manahari. I design software people can trust when mistakes cost a lot, with a focus on design systems, developer tools and high-stakes interfaces.</p>
         <div className="actions">
           <a className="hbtn" href="#work">
             See case studies
@@ -54,19 +50,6 @@ export function HeroStage({ status, resume, proof = [] }: { status: string; resu
             <span className="sr-only"> (PDF, opens in a new tab)</span>
           </a>
         </div>
-        {proof.length ? (
-          <ul className="hproof" aria-label="Selected outcomes">
-            {proof.map((p) => (
-              <li key={p.value}>
-                <a href={p.href}>
-                  <b>{p.value}</b>
-                  <span>{p.label}</span>
-                  <small>{p.note}</small>
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </div>
     </section>
   );

@@ -66,8 +66,15 @@ const SurgicalConsole: CaseStudy = {
       "title": "The short version",
       "blocks": [
         {
-          "type": "p",
-          "text": "Luna is the operating system for a robotic surgery console. During a case, the surgeon, two nurses and a biomed engineer work around it from different places, and each sees a different slice of the same surgery."
+          "type": "split",
+          "text": "Luna is the operating system for a robotic surgery console. During a case, the surgeon, two nurses and a biomed engineer work around it from different places, and each sees a different slice of the same surgery.",
+          "img": {
+            "src": "/images/card-console.webp",
+            "w": 1100,
+            "h": 619,
+            "alt": "The Luna live camera feed editor: numbered pins and a measurement on the video, a timeline, and one labeled tool bar"
+          },
+          "caption": "The live camera feed editor."
         },
         {
           "type": "p",
@@ -82,11 +89,39 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I was a UX design intern for three months, working with one design mentor, one clinical supervisor, systems engineers and fellow interns. I owned the problem framing, the designs, the interactive Figma prototype, the simulation runs and the hand-off."
+          "text": "I was a UX design intern for three months, working with one design mentor, one clinical supervisor, systems engineers and fellow interns."
+        },
+        {
+          "type": "owners",
+          "items": [
+            {
+              "who": "Me",
+              "owned": [
+                "Problem framing",
+                "The designs",
+                "Interactive Figma prototype",
+                "Simulation runs",
+                "Hand-off"
+              ]
+            },
+            {
+              "who": "My mentor",
+              "owned": [
+                "The existing design system",
+                "The crawl, walk, run approach"
+              ]
+            },
+            {
+              "who": "My clinical supervisor",
+              "owned": [
+                "Final calls"
+              ]
+            }
+          ]
         },
         {
           "type": "p",
-          "text": "My mentor owned the existing design system and the crawl, walk, run approach. Final calls sat with my clinical supervisor, so I brought evidence and trade-offs to every review. Engineering built some of these designs; which ones is under NDA."
+          "text": "I brought evidence and trade-offs to every review. Engineering built some of these designs; which ones is under NDA."
         }
       ]
     },
@@ -101,7 +136,10 @@ const SurgicalConsole: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "When an arm had a technical fault, staff struggled to tell which arm, and which panel, was throwing the error. I made it a core goal to carry each physical arm’s identity and error state straight into the console’s interface."
+          "text": "When an arm had a technical fault, staff struggled to tell which arm, and which panel, was throwing the error. So I set out to show each arm’s identity and error state right on the console."
+        },
+        {
+          "type": "armfinder"
         }
       ]
     },
@@ -140,25 +178,7 @@ const SurgicalConsole: CaseStudy = {
           "text": "The team’s usability process referenced IEC 62366-1, the usability standard for medical devices. I mapped each role by where they stand and what they need to see."
         },
         {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Surgeon",
-              "text": "Seated at the console, hands on the controllers, eyes on the endoscope video feed on the primary display. Needs to mark, measure and capture anatomy without losing orientation."
-            },
-            {
-              "term": "Scrub nurse",
-              "text": "Sterile at the patient table, 4 to 6 feet from the wall display. Needs to glance up and see right away what the surgeon is pointing at."
-            },
-            {
-              "term": "Circulating nurse",
-              "text": "Moves around the room, handling equipment logs and patient privacy."
-            },
-            {
-              "term": "Biomed engineer",
-              "text": "Inspects hardware modules, arm firmware and system error codes."
-            }
-          ]
+          "type": "roleroom"
         },
         {
           "type": "p",
@@ -303,7 +323,10 @@ const SurgicalConsole: CaseStudy = {
       "title": "What we knew, what we assumed, and what we needed to validate",
       "blocks": [
         {
-          "type": "pairs",
+          "type": "ladder",
+          "label": "From what we saw to what we only assumed",
+          "from": "Seen",
+          "to": "Assumed",
           "items": [
             {
               "term": "Observed",
@@ -364,6 +387,120 @@ const SurgicalConsole: CaseStudy = {
               "text": "Every alert uses color, a text label and an icon together, so color-blind staff can read it in a dim room."
             }
           ]
+        },
+        {
+          "type": "p",
+          "text": "From those rules I built the parts every screen uses. Each tool has a resting state and an active state. An active tool is a solid block, actions stay outlines, and only Delete is red."
+        },
+        {
+          "type": "gallery",
+          "cols": 5,
+          "items": [
+            {
+              "src": "/images/console-02-6d4cfe0c27.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Draw tool, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-03-4174205457.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Pin tool, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-04-dfcdaea043.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Measure tool, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-06-0898b212a4.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Notes tool, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-07-4432b6d695.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Redo action, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-08-844bd38853.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Snap action, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-09-0240aff6ec.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Clear All Markups action, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-10-6ae6d92f1e.svg",
+              "w": 112,
+              "h": 196,
+              "alt": "Delete action, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-11-edf12b671a.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Duplicate action, resting and active",
+              "caption": ""
+            },
+            {
+              "src": "/images/console-12-f1b48348ab.svg",
+              "w": 112,
+              "h": 204,
+              "alt": "Fullscreen action, resting and active",
+              "caption": ""
+            }
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {
+              "src": "/images/console-14-53d587ef8d.svg",
+              "w": 453,
+              "h": 290,
+              "alt": "Gallery tab: All, Images and Videos on one track, shown with each one selected",
+              "caption": "Gallery tab. All, Images and Videos on one track."
+            },
+            {
+              "src": "/images/console-15-f1c113985a.svg",
+              "w": 428,
+              "h": 202,
+              "alt": "Screenshots panel, closed and open",
+              "caption": "Screenshots panel, closed and open."
+            },
+            {
+              "src": "/images/console-16-cec2e33647.svg",
+              "w": 428,
+              "h": 244,
+              "alt": "Captures panel opened as a grid of saved images and clips",
+              "caption": "Captures panel, opened as a grid of saved images and clips."
+            },
+            {
+              "src": "/images/console-17-79778c49b0.svg",
+              "w": 426,
+              "h": 604,
+              "alt": "Media popup with two saved clips, each with its procedure step and time",
+              "caption": "Media popup."
+            }
+          ]
         }
       ]
     },
@@ -390,10 +527,6 @@ const SurgicalConsole: CaseStudy = {
             {
               "term": "Explored",
               "text": "The three sketches below: a warning label on the video, the whole panel filled with the arm’s color, and a color bar with a dot and a word."
-            },
-            {
-              "term": "Decision and trade-off",
-              "text": "I kept the arm’s color to a thin top-edge bar and showed state with a dot, a word and an icon. The cost is less arm color on screen. I made the case with pros, cons and test results, and my clinical supervisor made the call."
             },
             {
               "term": "Shared awareness",
@@ -427,6 +560,19 @@ const SurgicalConsole: CaseStudy = {
             }
           ],
           "cols": 3
+        },
+        {
+          "type": "split",
+          "flip": true,
+          "title": "Decision and trade-off",
+          "text": "I kept the arm’s color to a thin top-edge bar and showed state with a dot, a word and an icon. The cost is less arm color on screen. I made the case with pros, cons and test results, and my clinical supervisor made the call.",
+          "img": {
+            "src": "/images/console-26-279be3c21e.webp",
+            "w": 1600,
+            "h": 900,
+            "alt": "The instruments panel with the arm color as a bar along the top"
+          },
+          "caption": "Instruments panel: the arm color shows as a plain bar along the top."
         },
         {
           "type": "pairs",
@@ -518,16 +664,33 @@ const SurgicalConsole: CaseStudy = {
             {
               "term": "Legacy failure",
               "text": "Still images only, filter chips, and a recording state that looked like any other."
-            },
-            {
-              "term": "Core insight",
-              "text": "Capture happens by time, and review happens by procedure step. The editor connects the two."
-            },
-            {
-              "term": "Interaction",
-              "text": "Six named regions, placed by how often people look and reach. The feed stays clear, and the tool bar is sized for gloves. The surgeon can do by voice anything someone else does by hand (voice existed only in the prototype)."
             }
           ]
+        },
+        {
+          "type": "split",
+          "title": "Core insight",
+          "text": "Capture happens by time, and review happens by procedure step. The editor connects the two.",
+          "img": {
+            "src": "/images/console-20-5fb9ae48d8.webp",
+            "w": 1280,
+            "h": 720,
+            "alt": "The new gallery with a procedures list and All, Images and Videos tabs"
+          },
+          "caption": "The gallery. Procedures on the left, one track for All, Images and Videos."
+        },
+        {
+          "type": "split",
+          "flip": true,
+          "title": "Interaction",
+          "text": "Six named regions, placed by how often people look and reach. The feed stays clear, and the tool bar is sized for gloves. The surgeon can do by voice anything someone else does by hand (voice existed only in the prototype).",
+          "img": {
+            "src": "/images/console-21-d36600b9b3.webp",
+            "w": 1920,
+            "h": 1080,
+            "alt": "The live video editor with a back button and breadcrumb at the top, numbered pins and a measurement on the feed, a timeline below, and one tool bar at the bottom"
+          },
+          "caption": "The editor. Nothing permanent sits on the feed; the timeline and tool bar sit below it."
         },
         {
           "type": "decisions",
@@ -546,28 +709,71 @@ const SurgicalConsole: CaseStudy = {
               "title": "On-demand command log",
               "text": "Speech transcriptions and system replies stay in an expandable drawer.",
               "instead": "text that cluttered the live video."
+            },
+            {
+              "title": "One labeled tool bar",
+              "text": "Every tool in one bottom bar, each with a word.",
+              "instead": "a side panel of icon tabs."
+            },
+            {
+              "title": "One gallery filter",
+              "text": "All, Images and Videos share one track.",
+              "instead": "separate filter chips."
+            },
+            {
+              "title": "Recording changed the screen",
+              "text": "A red Stop, and the markup tools dim.",
+              "instead": "a state that looked like any other."
             }
           ]
         },
         {
           "type": "gallery",
+          "cols": 2,
           "items": [
             {
-              "src": "/images/console-21-d36600b9b3.webp",
-              "w": 1920,
-              "h": 1080,
-              "alt": "The live video editor with a back button and breadcrumb at the top, numbered pins and a measurement on the feed, a timeline below, and one tool bar at the bottom",
-              "caption": "The editor. Nothing permanent sits on the feed; the timeline and tool bar sit below it."
+              "src": "/images/console-22-4900e38a87.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "The live video editor while recording, with a red REC badge and timer, a timeline with markers, Stop and Snap, and a controls rail on the right",
+              "caption": "Recording on: the markup tools dim, so nobody edits by accident while recording."
             },
             {
-              "src": "/images/console-20-5fb9ae48d8.webp",
-              "w": 1280,
-              "h": 720,
-              "alt": "The new gallery with a procedures list and All, Images and Videos tabs",
-              "caption": "The gallery. Procedures on the left, one track for All, Images and Videos."
+              "src": "/images/console-27-056df30be1.svg",
+              "w": 800,
+              "h": 450,
+              "alt": "Wireframe of the editor in voice standby: a microphone in the center of the feed and the words Voice standby, Waiting for the wake phrase",
+              "caption": "Voice standby: the system is awake and waits for the wake phrase."
             }
-          ],
-          "cols": 2
+          ]
+        },
+        {
+          "type": "gallery",
+          "cols": 3,
+          "more": "See the gallery with each filter",
+          "items": [
+            {
+              "src": "/images/console-23-efa1ebb08d.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Gallery showing all media",
+              "caption": "Gallery, all media."
+            },
+            {
+              "src": "/images/console-24-662d520da5.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Gallery showing images only",
+              "caption": "Gallery, images."
+            },
+            {
+              "src": "/images/console-25-76b1a46dd1.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Gallery showing videos only",
+              "caption": "Gallery, videos."
+            }
+          ]
         },
         {
           "type": "pairs",
@@ -660,12 +866,20 @@ const SurgicalConsole: CaseStudy = {
             {
               "term": "Fail-safe priority",
               "text": "A critical hardware warning takes visual priority at once, temporarily overriding the markup tools to alert the team."
-            },
-            {
-              "term": "Shared awareness",
-              "text": "The surgeon points once and the whole room sees it. Numbered pins mean “pin two” can be called out by voice."
             }
           ]
+        },
+        {
+          "type": "split",
+          "title": "Shared awareness",
+          "text": "The surgeon points once and the whole room sees it. Numbered pins mean “pin two” can be called out by voice.",
+          "img": {
+            "src": "/images/console-18-bceb1fb1ce.webp",
+            "w": 1280,
+            "h": 720,
+            "alt": "The editor with numbered pins 1 and 2 on the video and a 3.27 cm measurement between them"
+          },
+          "caption": "Pins carry numbers, and the measurement sits on the video."
         },
         {
           "type": "figure",
@@ -697,13 +911,52 @@ const SurgicalConsole: CaseStudy = {
       ]
     },
     {
+      "id": "wireframe-to-prototype",
+      "stage": "The design",
+      "title": "From wireframe to prototype",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "I built a prototype in Figma to check annotation mode, tap target size and how views switch."
+        },
+        {
+          "type": "gallery",
+          "cols": 2,
+          "items": [
+            {
+              "src": "/images/console-30-127e4df147.svg",
+              "w": 1600,
+              "h": 900,
+              "alt": "Wireframe of the live video editor",
+              "caption": "Wireframe."
+            },
+            {
+              "src": "/images/console-01-7142ae9c81.webp",
+              "w": 1600,
+              "h": 900,
+              "alt": "Prototype of the live video editor in annotation mode",
+              "caption": "Prototype."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "testing",
       "stage": "Validation",
       "title": "How I tested it",
       "blocks": [
         {
-          "type": "p",
-          "text": "I ran about 10 internal, exploratory simulation runs on my interactive Figma prototype, with systems engineers and fellow interns. None of them were clinical staff."
+          "type": "split",
+          "flip": true,
+          "text": "I ran about 10 internal, exploratory simulation runs on my interactive Figma prototype, with systems engineers and fellow interns. None of them were clinical staff.",
+          "img": {
+            "src": "/images/console-19-cc6b761fa7.webp",
+            "w": 1280,
+            "h": 720,
+            "alt": "A prototype screen while recording: a red Stop button, the markup tools dimmed, and a timeline along the bottom"
+          },
+          "caption": "A screen from the prototype: recording on, so the markup tools dim."
         },
         {
           "type": "pairs",
@@ -747,19 +1000,32 @@ const SurgicalConsole: CaseStudy = {
       "title": "Why it got faster",
       "blocks": [
         {
-          "type": "pairs",
-          "items": [
+          "type": "compare",
+          "tone": "beforeafter",
+          "cols": [
             {
-              "term": "Too many buttons",
-              "text": "In early drafts I put too many tool buttons on screen, and it caused real visual overload."
+              "title": "Too many buttons",
+              "items": [
+                {
+                  "text": "In early drafts I put too many tool buttons on screen, and it caused real visual overload."
+                }
+              ]
             },
             {
-              "term": "Feedback",
-              "text": "My mentor and the systems engineers pushed me to strip away every passive control."
+              "title": "Feedback",
+              "items": [
+                {
+                  "text": "My mentor and the systems engineers pushed me to strip away every passive control."
+                }
+              ]
             },
             {
-              "term": "The rule I set",
-              "text": "The screen shows only the single most important action for the current state. Anyone can look at it and see the next step without hunting through tools."
+              "title": "The rule I set",
+              "items": [
+                {
+                  "text": "The screen shows only the single most important action for the current state. Anyone can look at it and see the next step without hunting through tools."
+                }
+              ]
             }
           ]
         },
@@ -775,15 +1041,24 @@ const SurgicalConsole: CaseStudy = {
       "title": "What this testing could tell us, and what it couldn’t",
       "blocks": [
         {
-          "type": "pairs",
-          "items": [
+          "type": "compare",
+          "tone": "limits",
+          "cols": [
             {
-              "term": "Could tell us",
-              "text": "Fewer visible controls and parallel setup cut time and clicks in a controlled run. Every engineer who tried the scripted voice flow preferred it."
+              "title": "Could tell us",
+              "items": [
+                {
+                  "text": "Fewer visible controls and parallel setup cut time and clicks in a controlled run. Every engineer who tried the scripted voice flow preferred it."
+                }
+              ]
             },
             {
-              "term": "Couldn’t tell us",
-              "text": "How clinical staff perform under real pressure, noise and sterile barriers, whether voice recognition holds up in an operating room, or anything about patient safety."
+              "title": "Couldn’t tell us",
+              "items": [
+                {
+                  "text": "How clinical staff perform under real pressure, noise and sterile barriers, whether voice recognition holds up in an operating room, or anything about patient safety."
+                }
+              ]
             }
           ]
         },
@@ -799,12 +1074,27 @@ const SurgicalConsole: CaseStudy = {
       "title": "What I delivered",
       "blocks": [
         {
+          "type": "stats",
+          "items": [
+            {
+              "term": "30+",
+              "text": "console screens brought onto one set of rules, through workflows and user flows"
+            },
+            {
+              "term": "100+",
+              "text": "Figma components and variants on one severity scale"
+            },
+            {
+              "term": "10 tasks",
+              "text": "in the clinical study protocol, with 9 hypotheses and look-away frequency as the main measure"
+            }
+          ]
+        },
+        {
           "type": "list",
           "items": [
-            "Workflows and user flows that brought 30+ console screens onto one set of rules.",
-            "A library of 100+ Figma components and variants on one severity scale.",
             "A working, interactive Figma prototype.",
-            "Hand-off docs and a 10-task clinical study protocol, with 9 hypotheses and look-away frequency as the main measure."
+            "Hand-off docs for engineering."
           ]
         },
         {
@@ -834,7 +1124,8 @@ const SurgicalConsole: CaseStudy = {
           "text": "We planned a formal summative test with 12 hospital staff and paused it when the robotics program ended. The 10-task protocol stands as a finished hand-off for whoever picks it up."
         },
         {
-          "type": "pairs",
+          "type": "todo",
+          "label": "Still open",
           "items": [
             {
               "term": "Clinical workflow",
@@ -912,7 +1203,7 @@ const KuBrand: CaseStudy = {
     },
     {
       "label": "Timeline",
-      "value": "Jan 2023 to Apr 2024"
+      "value": "Jun 2022 to Apr 2025"
     },
     {
       "label": "Team",
@@ -975,28 +1266,33 @@ const KuBrand: CaseStudy = {
       "title": "The problem",
       "blocks": [
         {
-          "type": "pairs",
-          "items": [
+          "type": "compare",
+          "tone": "beforeafter",
+          "cols": [
             {
-              "term": "Buried guidelines",
-              "text": "KU had brand guidelines, but they sat in PDFs and outdated web pages."
+              "title": "Before",
+              "items": [
+                {
+                  "term": "Buried guidelines",
+                  "text": "KU had brand guidelines, but they sat in PDFs and outdated web pages."
+                },
+                {
+                  "term": "A site people skipped",
+                  "text": "The brand site was hard to navigate, so department communicators went around it. They sent central marketing a steady stream of requests for logos, hex codes and routine site fixes."
+                },
+                {
+                  "term": "Off-brand sites",
+                  "text": "Without clear rules close at hand, some departments built pages that drifted from the brand."
+                }
+              ]
             },
             {
-              "term": "A site people skipped",
-              "text": "The brand site was hard to navigate, so department communicators went around it. They sent central marketing a steady stream of requests for logos, hex codes and routine site fixes."
-            },
-            {
-              "term": "Off-brand sites",
-              "text": "Without clear rules close at hand, some departments built pages that drifted from the brand."
-            }
-          ]
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Goal",
-              "text": "Rebuild brand.ku.edu as one hub where non-technical staff can find what they need on their own, with accessibility and visual consistency built in."
+              "title": "Goal",
+              "items": [
+                {
+                  "text": "Rebuild brand.ku.edu as one hub where non-technical staff can find what they need on their own, with accessibility and visual consistency built in."
+                }
+              ]
             }
           ]
         },
@@ -1072,15 +1368,41 @@ const KuBrand: CaseStudy = {
           "text": "I mapped the content people needed most, grouped the guidelines, and turned brand rules into components."
         },
         {
+          "type": "tree",
+          "root": "brand.ku.edu",
+          "groups": [
+            {
+              "term": "Brand Strategy",
+              "items": []
+            },
+            {
+              "term": "Visual Identity",
+              "items": [
+                "Logos",
+                "Color",
+                "Type"
+              ]
+            },
+            {
+              "term": "Web Components",
+              "items": []
+            },
+            {
+              "term": "Downloads",
+              "items": [
+                "SVG",
+                "PNG",
+                "EPS"
+              ]
+            }
+          ]
+        },
+        {
           "type": "pairs",
           "items": [
             {
-              "term": "Four core sections",
-              "text": "Brand Strategy, Visual Identity (logos, color and type), Web Components, and Downloads."
-            },
-            {
               "term": "Download cards",
-              "text": "Each file got a clear card with its formats (SVG, PNG, EPS) and its usage rules."
+              "text": "Each file got its own card with its formats (SVG, PNG, EPS) and its usage rules."
             },
             {
               "term": "Live color and type",
@@ -1287,6 +1609,9 @@ const KuBrand: CaseStudy = {
               "text": "Square grid units, Fire holding boxes, Lake pinpoints."
             }
           ]
+        },
+        {
+          "type": "kutokens"
         }
       ]
     },
@@ -1436,7 +1761,7 @@ const KuBrand: CaseStudy = {
   ],
   "part": "Building an accessible brand hub and design token system for communicators across KU websites that serve 50,000+ people.",
   actions: [{ label: "Play with KU colors", href: "#color-sandbox", play: true }, { label: "Visit brand.ku.edu", href: "https://brand.ku.edu" }],
-  years: "2023 to 2024",
+  years: "2022 to 2025",
   accent: "#0051BA",
   cover: I("ku-brand-01-ff9ed1298f.webp", 2200, 942, "The KU Brand Center home page hero, with the Campanile against the sky and the brand grid over it"),
   card: I("card-ku-brand.webp", 2000, 856, "The Campanile against a blue sky inside the KU brand grid"),
@@ -1581,22 +1906,27 @@ const Asians: CaseStudy = {
           "text": "About 50 answers from a short Google Form. Each one led to a design choice."
         },
         {
-          "type": "pairs",
+          "type": "bars",
+          "label": "About 50 answers, and the choice each led to",
           "items": [
             {
-              "term": "90% want an app",
+              "value": 90,
+              "term": "Want an app",
               "text": "So: a simple, clear ordering flow."
             },
             {
-              "term": "77% are fine with English only",
+              "value": 77,
+              "term": "Are fine with English only",
               "text": "So: a language selector, for the rest."
             },
             {
-              "term": "100% want popular dishes",
+              "value": 100,
+              "term": "Want popular dishes",
               "text": "So: a Popular Items section."
             },
             {
-              "term": "70% like loyalty rewards",
+              "value": 70,
+              "term": "Like loyalty rewards",
               "text": "So: a loyalty badge and credits."
             }
           ]
@@ -1649,23 +1979,43 @@ const Asians: CaseStudy = {
           "text": "Card sorting showed four groups. Each became a section of the Menu screen."
         },
         {
-          "type": "pairs",
-          "items": [
+          "type": "tree",
+          "root": "Menu screen",
+          "groups": [
             {
               "term": "Browse the menu",
-              "text": "Popular dishes, categories, search, favorites."
+              "items": [
+                "Popular dishes",
+                "Categories",
+                "Search",
+                "Favorites"
+              ]
             },
             {
               "term": "Rewards",
-              "text": "VIP badge, credit, promo code, invites."
+              "items": [
+                "VIP badge",
+                "Credit",
+                "Promo code",
+                "Invites"
+              ]
             },
             {
               "term": "My account",
-              "text": "Payment, cards, order history, settings."
+              "items": [
+                "Payment",
+                "Cards",
+                "Order history",
+                "Settings"
+              ]
             },
             {
               "term": "Help",
-              "text": "Help center, about us, contact."
+              "items": [
+                "Help center",
+                "About us",
+                "Contact"
+              ]
             }
           ]
         }
@@ -1681,15 +2031,26 @@ const Asians: CaseStudy = {
           "text": "Here is how the app is organized."
         },
         {
-          "type": "pairs",
-          "items": [
+          "type": "chain",
+          "rows": [
             {
-              "term": "Get started",
-              "text": "Splash screen, welcome screen, language selector, sign up, log in."
+              "label": "Get started",
+              "steps": [
+                "Splash screen",
+                "Welcome screen",
+                "Language selector",
+                "Sign up",
+                "Log in"
+              ]
             },
             {
-              "term": "Ordering flow",
-              "text": "Menu → Cart → Confirm Order → Payment"
+              "label": "Ordering flow",
+              "steps": [
+                "Menu",
+                "Cart",
+                "Confirm Order",
+                "Payment"
+              ]
             }
           ]
         }
@@ -1702,10 +2063,11 @@ const Asians: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I sketched five very different concepts and showed them to people."
+          "text": "I sketched five different concepts and showed them to people."
         },
         {
-          "type": "pairs",
+          "type": "concepts",
+          "kept": "C",
           "items": [
             {
               "term": "A · Photo grid",
@@ -2354,18 +2716,21 @@ const Esri: CaseStudy = {
           "text": "I had a three-month internship, so I worked in three steps:"
         },
         {
-          "type": "pairs",
+          "type": "phases",
           "items": [
             {
-              "term": "Crawl (audit & structure)",
+              "tag": "Crawl",
+              "title": "Audit & structure",
               "text": "I audited the Calcite components on GitHub and in Figma and listed the gaps, inconsistencies and missing guidelines across 40+ front-end pages."
             },
             {
-              "term": "Walk (layout & component mechanics)",
-              "text": "I designed the page layouts in Figma, with a clear hierarchy that kept visual guidance apart from code specs."
+              "tag": "Walk",
+              "title": "Layout & component mechanics",
+              "text": "I designed the page layouts in Figma and kept visual guidance apart from code specs."
             },
             {
-              "term": "Run (build & launch)",
+              "tag": "Run",
+              "title": "Build & launch",
               "text": "I built the responsive site in HTML, CSS and JavaScript, and wrote a hand-off guide for the design team."
             }
           ]
@@ -2382,7 +2747,8 @@ const Esri: CaseStudy = {
           "text": "I brought every variant of a component onto one page, with tabs and side-by-side previews, and split the page into four regions:"
         },
         {
-          "type": "pairs",
+          "type": "anatomy",
+          "label": "The four regions of a component page",
           "items": [
             {
               "term": "Header & interactive preview",
@@ -2541,7 +2907,9 @@ const Esri: CaseStudy = {
       "title": "Measured impact",
       "blocks": [
         {
-          "type": "pairs",
+          "type": "cuts",
+          "before": "Old docs",
+          "after": "New site",
           "items": [
             {
               "term": "50%+ less time to find content",
@@ -2642,6 +3010,9 @@ const Luminary: CaseStudy = {
           "text": "Commercial map apps like Google Maps miss campus details that decide whether a route works: working elevators, steep slopes, accessible building entrances and temporary construction detours."
         },
         {
+          "type": "route"
+        },
+        {
           "type": "pairs",
           "items": [
             {
@@ -2691,18 +3062,21 @@ const Luminary: CaseStudy = {
       "title": "Phased strategy and route architecture",
       "blocks": [
         {
-          "type": "pairs",
+          "type": "phases",
           "items": [
             {
-              "term": "Phase 1 · Route filtering",
+              "tag": "Phase 1",
+              "title": "Route filtering",
               "text": "Accessible route toggles: Wheelchair Accessible, Avoid Steep Slopes and Indoor Elevator Access."
             },
             {
-              "term": "Phase 2 · Map interface",
+              "tag": "Phase 2",
+              "title": "Map interface",
               "text": "Map overlays with elevation markers and pins for accessible entrances."
             },
             {
-              "term": "Phase 3 · Turn by turn",
+              "tag": "Phase 3",
+              "title": "Turn by turn",
               "text": "Accessible turn-by-turn cards with audio and VoiceOver support."
             }
           ]

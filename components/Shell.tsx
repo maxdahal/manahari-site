@@ -66,7 +66,7 @@ function NepalDots() {
    black hole unless the page already has one in its hero (hole={false}). */
 export function Footer({ hole = true }: { hole?: boolean }) {
   return (
-    <footer className="site-foot dark" data-hole={hole ? "" : undefined}>
+    <footer className="site-foot site-foot--stage dark" data-hole={hole ? "" : undefined}>
       <div className="wrap">
         <p className="site-foot__ask">{profile.status}</p>
         <a className="site-foot__mail" href={`mailto:${profile.email}`}>{profile.email}</a>

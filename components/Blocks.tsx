@@ -2,6 +2,11 @@
 import { Fragment } from "react";
 import type { Block, ProjectIconKind } from "@/content/types";
 import { ArmPanel } from "./ArmPanel";
+import { RoleRoom } from "./RoleRoom";
+import { ArmFinder } from "./ArmFinder";
+import { Anatomy } from "./Anatomy";
+import { RouteDemo } from "./RouteDemo";
+import { Ladder, Compare, Phases, Bars, Cuts, Tree, Chain, Concepts, KuTokens, Owners, Todo } from "./Viz";
 import { KuSandbox } from "./KuSandbox";
 import { Frame } from "./Frame";
 
@@ -73,18 +78,28 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case "decisions":
             return (
-              <ol key={i} className="decisions">
-                {b.items.map((d, n) => (
-                  <li key={d.title} className="decision">
-                    <span className="pin" aria-hidden="true">{n + 1}</span>
-                    <h3>{d.title}</h3>
-                    <p>{d.text}</p>
-                    {d.instead ? (
-                      <p className="decision__instead"><span>Replaced</span><s>{d.instead}</s></p>
-                    ) : null}
-                  </li>
-                ))}
-              </ol>
+              <div key={i} className="decisions decisions--table">
+                <table className="dtable">
+                  <thead>
+                    <tr>
+                      <th scope="col"><span className="sr-only">Number</span></th>
+                      <th scope="col">Decision</th>
+                      <th scope="col">What it does</th>
+                      <th scope="col">Replaced</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.items.map((d, n) => (
+                      <tr key={d.title}>
+                        <td className="dtable__n"><span className="pin" aria-hidden="true">{n + 1}</span></td>
+                        <th scope="row">{d.title}</th>
+                        <td>{d.text}</td>
+                        <td className="dtable__was">{d.instead ? <s>{d.instead}</s> : "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             );
           case "versions":
             return (
@@ -196,6 +211,23 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 ))}
               </ol>
             );
+          case "ladder": return <Ladder key={i} b={b} />;
+          case "compare": return <Compare key={i} b={b} />;
+          case "phases": return <Phases key={i} b={b} />;
+          case "bars": return <Bars key={i} b={b} />;
+          case "cuts": return <Cuts key={i} b={b} />;
+          case "tree": return <Tree key={i} b={b} />;
+          case "chain": return <Chain key={i} b={b} />;
+          case "concepts": return <Concepts key={i} b={b} />;
+          case "anatomy": return <Anatomy key={i} b={b} />;
+          case "owners": return <Owners key={i} b={b} />;
+          case "todo": return <Todo key={i} b={b} />;
+          case "kutokens": return <KuTokens key={i} />;
+          case "route": return <RouteDemo key={i} />;
+          case "roleroom":
+            return <RoleRoom key={i} />;
+          case "armfinder":
+            return <ArmFinder key={i} />;
           case "kusandbox":
             return <KuSandbox key={i} />;
           case "armpanel":

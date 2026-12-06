@@ -2308,3 +2308,24 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 .lightbox__close, .lightbox__bar button { background: #282A2C; color: #E3E3E3; }
 .lightbox :focus-visible { outline-color: #A8C7FA; }
 .hstage__status i { box-shadow: 0 0 0 4px rgb(109 213 140 / 0.2); }
+
+/* ============================ MANROPE TUNING ============================
+   Dec 6, 2026 (owner: "my fonts look weird"). The type system above was tuned for Inclusive Sans,
+   which is heavier and tighter; Manrope at 400-600 reads thin and loose. Same weights and tracking
+   as the StudyRoom site and Thinkaloud Kit: 800 display, 700 titles and headings, 500 small text. */
+:root body .hero__title:not(#_):not(#_):not(#_), :root body .hero__title *:not(#_):not(#_):not(#_) { font-weight: 800 !important; letter-spacing: -0.04em !important; line-height: 1.04 !important; }
+:root body :is(h1, h2, .h2, .cs__title, .case-act__h, .rdlg__name, .site-foot__mail, .cs__nums b, .readout b):not(.hero__title):not(:is(.kusb, .armkit, .console, .carm) *):not(#_):not(#_) { font-weight: 700 !important; letter-spacing: -0.03em !important; }
+:root body .cs h1.cs__title:not(#_):not(#_), :root body .cs h1.cs__title *:not(#_):not(#_) { font-weight: 800 !important; letter-spacing: -0.035em !important; }
+:root body :is(h3, .h3, .wx__title, .case-part__h, .award--featured b, .roomviz__name, .compare__title):not(:is(.kusb, .armkit, .console, .carm) *):not(#_):not(#_) { font-weight: 700 !important; letter-spacing: -0.015em !important; }
+:root body .logo:not(#_):not(#_), :root body .logo *:not(#_):not(#_) { font-weight: 800 !important; letter-spacing: -0.04em !important; }
+:root body :is(b, strong, .xp h3, .xp__list h3, .gt__org, .xp__edu b, .project h3, .version h3, .recog__h, .split__h, .block-h3, .pairs dt, .takeaways b, .flow__step b, .check b):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) { font-weight: 700 !important; }
+:root body :is(.nav a, .nav__cta, .btn, .hbtn, .hlink, .wx__go, .approach__go, button, .toc__acts a, summary):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) { font-weight: 600 !important; }
+/* the big intro paragraph: a touch heavier and tighter so it doesn't look washed out */
+:root body .intro p:not(#_) { font-weight: 500 !important; letter-spacing: -0.015em !important; }
+:root body .intro p a:not(#_), :root body .intro p .nepal:not(#_) { font-weight: 700 !important; }
+/* small text: Manrope's 400 is spindly at 13px, so meta and captions use 500 with no extra tracking */
+:root body :is(time, figcaption, figcaption *, small, .tenure, .badge, .status, .wx__meta, .wx__num, .hstage__status, .toc__head, .cs__back, .cs__spec dt, .cs__details dt, .wx__facts dt, .rdlg dt, .avail__text, .site-foot p, .site-foot p *, .caveat, .caveat *, .muted, .xp .xp__label, .xp h3.xp__label):not(:is(.kusb, .armkit, .console, .carm) *):not(#_):not(#_) { font-weight: 500 !important; letter-spacing: 0 !important; }
+/* title dot follows the blue accent (it was the old green) */
+:root body :is(.h2, .rdlg__name) .h-dot:not(#_):not(#_) { color: var(--color-primary); }
+/* "Try it" chip in the case-study menu follows the blue (was green) */
+:root body .toc__try:not(#_) { --g-ink: var(--color-secondary-foreground); --g-tint: var(--color-secondary); --g-edge: transparent; --g-solid: var(--color-primary); --g-solid-ink: var(--color-primary-foreground); }

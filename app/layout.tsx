@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inclusive_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { HashScroll } from "@/components/HashScroll";
 import { ScrollFx } from "@/components/ScrollFx";
 
-/* One family for everything (Nov 28, 2026, owner's pick): Inclusive Sans, built
-   for legibility with distinct I/l/1, in every weight the site uses. It replaced
-   Atkinson Hyperlegible Next, which Next.js has no fallback metrics for. */
-const sans = Inclusive_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+/* One family for everything: Manrope (Dec 6, 2026, owner's pick), the font of the
+   shared Material 3 design system used across all the owner's projects. */
+const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
 
 /* set NEXT_PUBLIC_SITE_URL to the real domain before launch */
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";

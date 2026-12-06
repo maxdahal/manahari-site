@@ -1,5 +1,7 @@
 # DESIGN.md: Design Handoff Spec
 
+> **Dec 6, 2026 update (owner's call):** the site now uses the shared Material 3 design system that all the owner's projects use (`~/Desktop/Projects/design-system`). Font: Manrope (replaces Inclusive Sans). Colors are Google's own Material 3 blue (#0B57D0 light, #A8C7FA dark, as in Gmail and Drive) with Google's neutrals, set in `scripts/tokens.mjs`; dark keeps the pure black page, and the hero stage is Google's dark surface #131314 with the light blue accent. Buttons are pills, cards are filled tonal surfaces with no border (16px), dialogs 28px, chips 8px. See the MATERIAL 3 LAYER at the end of `app/globals.css`. The redline annotation vocabulary and product sandboxes are unchanged. Older color and type notes below are history where they conflict.
+
 The portfolio is a handoff document: daylight spec paper, ink type, Himalayan blue for action, and rhododendron crimson reserved for annotation. Both colours come from Nepal, and the footer says so. Every page reads like a design spec a developer would trust. The work leads; the chrome recedes.
 
 ## Thesis

@@ -2278,3 +2278,33 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 .ba__knob svg { width: 20px; height: 20px; }
 .ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .ba:has(.ba__range:focus-visible) .ba__knob { outline: 3px solid var(--color-ring); outline-offset: 2px; }
+
+
+/* ============================ MATERIAL 3 LAYER ============================
+   Dec 6, 2026 (owner's call): the shared Material 3 design system that all the owner's projects
+   use (~/Desktop/Projects/design-system). Colour roles come from scripts/tokens.mjs (Google's Material 3 blue #0B57D0 / #A8C7FA).
+   Pill buttons, filled tonal cards instead of hairline boxes, 28px dialogs, 8px chips.
+   Annotation vocabulary (frames, pins, redline) and the product sandboxes stay as they are. */
+:root { --md-ease: cubic-bezier(0.2, 0, 0, 1); --md-shape-lg: 16px; --md-shape-xl: 28px; }
+.btn { min-height: 48px; padding: 0 24px; border-radius: 999px; border-width: 1px; font-weight: 700; transition: background-color 200ms var(--md-ease), border-color 200ms var(--md-ease), color 200ms var(--md-ease), box-shadow 200ms var(--md-ease); }
+.btn--primary:hover { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15); }
+.btn--line { border-color: var(--color-input); color: var(--color-primary); }
+.btn--line:hover { background: color-mix(in srgb, var(--color-primary) 8%, transparent); color: var(--color-primary); }
+.project, .award, .viz { border: 0; border-radius: var(--md-shape-lg); background: var(--color-card); }
+.tree__groups > li { border: 0; border-radius: 12px; background: var(--color-card); }
+.skills li { border-radius: 8px; background: var(--color-secondary); color: var(--color-secondary-foreground); font-weight: 600; }
+.rdlg { border: 0; border-radius: var(--md-shape-xl); background: var(--color-popover); }
+@media (max-width: 560px) { .rdlg { border-radius: var(--md-shape-xl) var(--md-shape-xl) 0 0; } }
+.armkit__tab { border-radius: 8px; }
+/* Google blue on the dark stage (hero, footer) and in the lightbox, replacing the old lime-on-forest. */
+:root { --stage: #131314; --stage-dark: #131314; --stage-chip: #131314; --stage-ink: #E3E3E3; --stage-soft: #C4C7C5; --stage-mute: #A0A3A1;
+  --stage-accent: #A8C7FA; --stage-accent-hover: #D3E3FD; --stage-accent-ink: #062E6F; --stage-chip-ink: #A8C7FA; --stage-hue: #A8C7FA; --stage-line: rgb(227 227 227 / 0.12);
+  --steam: #E9EEF6; }
+:root.dark { --steam: #1E1F20; --stage-accent-ink: #062E6F; }
+@media (prefers-color-scheme: dark) { :root:not(.light) { --steam: #1E1F20; --stage-accent-ink: #062E6F; } }
+.case { --steam: #E9EEF6; }
+:root.dark .case { --steam: #1E1F20; }
+.hstage ::selection, .site-foot--stage ::selection { background: #A8C7FA; color: #062E6F; }
+.lightbox__close, .lightbox__bar button { background: #282A2C; color: #E3E3E3; }
+.lightbox :focus-visible { outline-color: #A8C7FA; }
+.hstage__status i { box-shadow: 0 0 0 4px rgb(109 213 140 / 0.2); }

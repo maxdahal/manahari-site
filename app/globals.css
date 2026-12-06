@@ -2254,3 +2254,27 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
      to the left of the text they introduce */
   :root body .cs .cs__main :is(.case-section > p, .case-section > .prose, .case-section > .bullets, .split__text):not(#_):not(#_) { max-width: 70ch; margin-left: auto; }
 }
+
+/* Dark mode is pure OLED black (Dec 6, 2026, owner's ask): the hero and
+   footer stages go black too and keep their thin edge line */
+:root.dark { --stage: #000000; --stage-dark: #000000; --stage-chip: #000000; --stage-accent-ink: #000000; }
+@media (prefers-color-scheme: dark) { :root:not(.light) { --stage: #000000; --stage-dark: #000000; --stage-chip: #000000; --stage-accent-ink: #000000; } }
+
+/* More room at the sides on laptop screens (Dec 6, 2026, owner's ask): the
+   content frame is a little narrower and the side gutter a little wider, so a
+   1280–1512px screen keeps about 100px or more on each side. */
+:root { --max: 1200px; --gutter: clamp(16px, 5vw, 64px); }
+
+/* Before/after slider (Dec 6, 2026): plain Canvas on the left of the handle,
+   StudyRoom on the right */
+.ba { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-card); touch-action: pan-y; user-select: none; }
+.ba__img { display: block; width: 100%; height: auto; }
+.ba__img--top { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba__tag { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.4; background: rgb(0 0 0 / 0.72); color: #fff; pointer-events: none; }
+.ba__tag--l { left: 12px; }
+.ba__tag--r { right: 12px; }
+.ba__line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); pointer-events: none; }
+.ba__knob { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; color: #111; box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
+.ba__knob svg { width: 20px; height: 20px; }
+.ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba:has(.ba__range:focus-visible) .ba__knob { outline: 3px solid var(--color-ring); outline-offset: 2px; }

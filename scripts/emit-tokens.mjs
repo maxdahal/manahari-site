@@ -5,7 +5,7 @@ let o=`/* Generated with the color-palette skill; strategy from impeccable color
    highlight tints). Redline: rhododendron crimson #DC143C, annotations only (frames, pins).
    Green (teal): #006D6A for text on paper, #3DB3AE on dark surfaces.
    Neutral: ink #191C24 (surfaces, text, borders, muted text).
-   No pure white or black: the lightest surface is paper #FBFCFD, text on dark
+   Light: warm paper #F6F3ED, dark: pure OLED black #000 (Dec 6, 2026, owner's ask). Earlier rule was no pure white or black: the lightest surface is paper #FBFCFD, text on dark
    or colour is neutral-50 #F6F7F8, the darkest ink is neutral-950 #15171E.
    Every pair is checked by scripts/check-contrast.mjs (WCAG AA, light and dark). */
 @import "tailwindcss";

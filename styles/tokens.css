@@ -3,7 +3,7 @@
    highlight tints). Redline: rhododendron crimson #DC143C, annotations only (frames, pins).
    Green (teal): #006D6A for text on paper, #3DB3AE on dark surfaces.
    Neutral: ink #191C24 (surfaces, text, borders, muted text).
-   No pure white or black: the lightest surface is paper #FBFCFD, text on dark
+   Light: warm paper #F6F3ED, dark: pure OLED black #000 (Dec 6, 2026, owner's ask). Earlier rule was no pure white or black: the lightest surface is paper #FBFCFD, text on dark
    or colour is neutral-50 #F6F7F8, the darkest ink is neutral-950 #15171E.
    Every pair is checked by scripts/check-contrast.mjs (WCAG AA, light and dark). */
 @import "tailwindcss";
@@ -67,24 +67,24 @@
   --color-green-950: #161F14;
 
   /* Light mode semantic tokens */
-  --color-background: #EEEDE2;
+  --color-background: #F6F3ED;
   --color-foreground: #263326;
-  --color-card: #F8F7F0;
+  --color-card: #FBF9F4;
   --color-card-foreground: #263326;
-  --color-popover: #F8F7F0;
+  --color-popover: #FBF9F4;
   --color-popover-foreground: #263326;
   --color-primary: #435B3D;
   --color-primary-foreground: #FFFFFF;
   --color-primary-hover: #344A30;
   --color-secondary: #E1E5D6;
   --color-secondary-foreground: #344A30;
-  --color-muted: #E8E7DC;
+  --color-muted: #EEEAE2;
   --color-muted-foreground: #626958;
   --color-accent: #E1E5D6;
   --color-accent-foreground: #344A30;
   --color-destructive: #C42020;
   --color-destructive-foreground: #FFFFFF;
-  --color-border: #D5D6C8;
+  --color-border: #DDD7CB;
   --color-input: #7D8473;
   --color-ring: #435B3D;
   --color-link: #435B3D;
@@ -99,60 +99,60 @@
 
 /* Dark mode overrides */
 .dark {
-  --color-background: #101D16;
+  --color-background: #000000;
   --color-foreground: #F8F5EA;
-  --color-card: #192A20;
+  --color-card: #111111;
   --color-card-foreground: #F8F5EA;
-  --color-popover: #192A20;
+  --color-popover: #111111;
   --color-popover-foreground: #F8F5EA;
   --color-primary: #B6D77A;
-  --color-primary-foreground: #101D16;
+  --color-primary-foreground: #000000;
   --color-primary-hover: #C6E58F;
-  --color-secondary: #2B3D28;
+  --color-secondary: #1C1C1C;
   --color-secondary-foreground: #C6E58F;
-  --color-muted: #192A20;
+  --color-muted: #111111;
   --color-muted-foreground: #D0D5C9;
-  --color-accent: #2B3D28;
+  --color-accent: #1C1C1C;
   --color-accent-foreground: #C6E58F;
   --color-destructive: #C42020;
   --color-destructive-foreground: #FFFFFF;
-  --color-border: #344A36;
+  --color-border: #2A2A2A;
   --color-input: #8A9A86;
   --color-ring: #B6D77A;
   --color-link: #B6D77A;
   --color-error: #F87171;
   --color-redline: var(--color-redline-400);
-  --color-redline-foreground: #101D16;
+  --color-redline-foreground: #000000;
   --color-redline-text: var(--color-redline-300);
   --color-green: #B6D77A;
   --color-green-text: #B6D77A;
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --color-background: #101D16;
+    --color-background: #000000;
     --color-foreground: #F8F5EA;
-    --color-card: #192A20;
+    --color-card: #111111;
     --color-card-foreground: #F8F5EA;
-    --color-popover: #192A20;
+    --color-popover: #111111;
     --color-popover-foreground: #F8F5EA;
     --color-primary: #B6D77A;
-    --color-primary-foreground: #101D16;
+    --color-primary-foreground: #000000;
     --color-primary-hover: #C6E58F;
-    --color-secondary: #2B3D28;
+    --color-secondary: #1C1C1C;
     --color-secondary-foreground: #C6E58F;
-    --color-muted: #192A20;
+    --color-muted: #111111;
     --color-muted-foreground: #D0D5C9;
-    --color-accent: #2B3D28;
+    --color-accent: #1C1C1C;
     --color-accent-foreground: #C6E58F;
     --color-destructive: #C42020;
     --color-destructive-foreground: #FFFFFF;
-    --color-border: #344A36;
+    --color-border: #2A2A2A;
     --color-input: #8A9A86;
     --color-ring: #B6D77A;
     --color-link: #B6D77A;
     --color-error: #F87171;
     --color-redline: var(--color-redline-400);
-    --color-redline-foreground: #101D16;
+    --color-redline-foreground: #000000;
     --color-redline-text: var(--color-redline-300);
     --color-green: #B6D77A;
     --color-green-text: #B6D77A;

@@ -1,15 +1,20 @@
 /* eslint-disable @next/next/no-img-element */
+import { BeforeAfter } from "@/components/BeforeAfter";
+
+type Pic = { src: string; small?: string; w: number; h: number; alt: string };
 
 /* Things I've built (Dec 5, 2026, owner's ask): side projects I designed and
    coded myself, under the case studies. Each links out to its live site. */
-const ITEMS = [
+/* before: a plain Canvas shot of the same page, shown in a before/after slider */
+const ITEMS: { title: string; meta: string; text: string; href: string; cta: string; img: Pic & { small: string }; before?: Pic }[] = [
   {
     title: "StudyRoom for Canvas",
     meta: "Chrome extension · 2026",
     text: "Canvas holds every syllabus, grade and deadline, but its layout feels cramped. I designed and built StudyRoom, a Chrome extension that gives Canvas light and dark themes, a deadline panel and a focus timer without hiding anything Canvas shows. It runs in the browser and collects no data.",
     href: "https://maxdahal.github.io/studyroom/",
     cta: "Visit the StudyRoom website",
-    img: { src: "/images/studyroom-dash-1600.webp", small: "/images/studyroom-dash-800.webp", w: 1600, h: 1000, alt: "StudyRoom’s Canvas dashboard with a sidebar, course cards and an Up next panel of deadlines, shown with sample courses" },
+    img: { src: "/images/studyroom-after-1600.webp", small: "/images/studyroom-after-800.webp", w: 1600, h: 840, alt: "The same Canvas dashboard with StudyRoom on: a dark theme, a sidebar, a compact course list and an Up next panel of deadlines" },
+    before: { src: "/images/studyroom-before-1600.webp", small: "/images/studyroom-before-800.webp", w: 1600, h: 840, alt: "Plain Canvas dashboard: big course-card pictures and a long To Do list on the right" },
   },
 ];
 
@@ -31,7 +36,11 @@ export function Built() {
               </a>
             </div>
             <figure className="built__fig">
+              {it.before ? (
+                <BeforeAfter before={it.before} after={it.img} beforeLabel="Canvas" afterLabel="StudyRoom" />
+              ) : (
               <img src={it.img.src} srcSet={`${it.img.small} 800w, ${it.img.src} 1600w`} sizes="(min-width: 900px) 640px, 100vw" width={it.img.w} height={it.img.h} alt={it.img.alt} loading="lazy" decoding="async" />
+              )}
             </figure>
           </li>
         ))}

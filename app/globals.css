@@ -2223,3 +2223,34 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
    takes the screen's own 16:9 instead of cropping its edges. */
 .wx__pic.is-whole:not(#_) { aspect-ratio: auto; }
 .wx__pic.is-whole img:not(#_) { height: auto; }
+
+/* Things I've built (Dec 5, 2026): side projects under the case studies */
+.built { padding-top: clamp(80px, 9vw, 128px); }
+.built__list { margin: clamp(28px, 3vw, 40px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-border); }
+.built__item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(28px, 3vw, 40px); border-bottom: 1px solid var(--color-border); }
+.built__title { margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.01em; }
+.built__meta { margin: 6px 0 0; color: var(--color-muted-foreground); }
+.built__desc { margin: 18px 0 0; line-height: 1.65; max-width: 46ch; text-wrap: pretty; }
+.built__go { margin-top: 24px; }
+.built__go svg { width: 16px; height: 16px; }
+.built__fig { margin: 0; }
+.built__fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--color-border); }
+@media (max-width: 860px) { .built__item { grid-template-columns: minmax(0, 1fr); } .built__fig { order: -1; } }
+
+/* Case study reading column (Dec 6, 2026, owner's asks). The sidebar and its
+   sticky section list work as before. The column fills the space beside it;
+   pictures and tables use the full width, body text stops near 70 characters
+   on the right, and split blocks stack. */
+@media (min-width: 1100px) {
+  .cs:not(#_) { grid-template-columns: 260px minmax(0, 1fr); column-gap: clamp(48px, 5vw, 80px); }
+  /* the column fills its track, so it ends at the header's right edge the way
+     the sidebar starts at its left edge (Dec 6, owner's ask) */
+  .cs:not(#_) > .cs__main { width: 100%; max-width: none; margin-inline: 0; }
+  .cs:not(#_) .split { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 20px; }
+  .cs:not(#_) .split--flip .split__text { order: 0; }
+  :root body .cs :is(.cs__main :is(.case-section > p, .case-section > .prose, .case-section > .bullets, .pairs dd, .split__text p, .split__text, .takeaways span, .caveat), .cs__lead):not(#_):not(#_) { max-width: none; }
+  /* body text stops near 70 characters and sits against the column's right
+     edge; headings, pictures and tables keep the left edge, so headings hang
+     to the left of the text they introduce */
+  :root body .cs .cs__main :is(.case-section > p, .case-section > .prose, .case-section > .bullets, .split__text):not(#_):not(#_) { max-width: 70ch; margin-left: auto; }
+}

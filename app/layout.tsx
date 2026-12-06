@@ -36,7 +36,7 @@ const person = {
   name: "Manahari Dahal",
   jobTitle: "UX Designer, Product Designer and UX Engineer",
   url: SITE,
-  sameAs: ["https://www.linkedin.com/in/manaharidahal/", "https://dribbble.com/manaharidahal"],
+  sameAs: ["https://www.linkedin.com/in/manaharidahal/", "https://dribbble.com/manaharidahal", "https://github.com/maxdahal"],
   alumniOf: ["University of North Carolina at Chapel Hill", "Brigham Young University-Idaho"],
 };
 

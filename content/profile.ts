@@ -3,6 +3,7 @@ export const profile = {
   email: "manahari.dahal1@gmail.com",
   linkedin: "https://www.linkedin.com/in/manaharidahal/",
   dribbble: "https://dribbble.com/manaharidahal",
+  github: "https://github.com/maxdahal",
   resume: "/resume.pdf",
   status: "Available for product designer roles",
 };

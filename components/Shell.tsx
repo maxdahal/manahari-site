@@ -75,6 +75,7 @@ export function Footer({ hole = true }: { hole?: boolean }) {
             <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)<span className="sr-only"> opens in a new tab</span></a>
             <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
             <a href={profile.dribbble} target="_blank" rel="noopener">Dribbble</a>
+            <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
           </nav>
           <nav className="site-foot__site" aria-label="Site">
             {NAV.map((n) => (

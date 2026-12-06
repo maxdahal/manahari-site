@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Header, Footer } from "@/components/Shell";
 import { HeroStage } from "@/components/HeroStage";
 import { WorkIndex } from "@/components/WorkIndex";
+import { Built } from "@/components/Built";
 import { ArtDialog } from "@/components/ArtDialog";
 import { AvailabilityRail } from "@/components/AvailabilityRail";
 import { cases } from "@/content/cases";
@@ -50,6 +51,8 @@ export default function Home() {
             return { slug: c.slug, title: c.title, org: ORG[c.slug] ?? "", years: c.years, short: c.short, glance: c.glance, pic: { src: pic.src, w: pic.w, h: pic.h }, contain: pic.src.endsWith(".svg") || c.slug === "esri", whole: c.slug === "surgical-console" };
           })}
         />
+
+        <Built />
 
         <ArtDialog items={artwork} title="Art I make for fun" note="Art is my hobby. Outside of design, I paint digital and traditional pieces." />
       </main>

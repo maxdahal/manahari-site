@@ -73,6 +73,10 @@ export function ContactDialog() {
             <dt>Dribbble</dt>
             <dd><a href={profile.dribbble} target="_blank" rel="noopener">dribbble.com/manaharidahal<span className="sr-only"> (opens in a new tab)</span></a></dd>
           </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href={profile.github} target="_blank" rel="noopener">github.com/maxdahal<span className="sr-only"> (opens in a new tab)</span></a></dd>
+          </div>
         </dl>
         <div className="actions" style={{ marginTop: 24 }}>
           <CopyEmail className="btn btn--primary" />

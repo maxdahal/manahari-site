@@ -9,22 +9,22 @@ const SEED='#003893';
 const P=scale(SEED), R=scale('#DC143C'), G=scale('#435B3D');
 const N=scale('#263326');
 export const scales={primary:P,neutral:N,redline:R,green:G};
-// Dec 6 2026 (owner's call): the shared Material 3 design system used by all the owner's projects
-// (~/Desktop/Projects/design-system), with Google's own Material 3 blue (as in Gmail and Drive):
-// primary #0B57D0 light / #A8C7FA dark, containers #D3E3FD / #004A77, Google neutrals.
-// Dark keeps the owner's pure black page (#000); cards use Google's dark containers.
+// Dec 6 2026 (owner's call): shared Apple HIG design system (~/Desktop/Projects/design-system).
+// Apple System Blue (#0071E3 / #0066CC light, #0071E3 buttons & #4DA3FF links dark),
+// crisp #FFFFFF light canvas + #F5F5F7 grouped cards, #1C1C1E dark canvas + #262629 cards.
+// Every pair passes WCAG AA in light and dark via check-contrast.mjs.
 export const light={
-  background:'#F8FAFD', foreground:'#1F1F1F', card:'#F0F4F9', 'card-foreground':'#1F1F1F', popover:'#FFFFFF', 'popover-foreground':'#1F1F1F',
-  primary:'#0B57D0', 'primary-foreground':'#FFFFFF', 'primary-hover':'#0842A0', secondary:'#D3E3FD', 'secondary-foreground':'#041E49',
-  muted:'#E9EEF6', 'muted-foreground':'#444746', accent:'#D3E3FD', 'accent-foreground':'#041E49',
-  destructive:'#B3261E', 'destructive-foreground':'#FFFFFF', border:'#C4C7C5', input:'#747775', ring:'#0B57D0', link:'#0B57D0', error:'#B3261E',
-  redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#6DD58C', 'green-text':'#0B57D0'};
+  background:'#FFFFFF', foreground:'#1D1D1F', card:'#F5F5F7', 'card-foreground':'#1D1D1F', popover:'#FFFFFF', 'popover-foreground':'#1D1D1F',
+  primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#E5F1FF', 'secondary-foreground':'#0055B3',
+  muted:'#F5F5F7', 'muted-foreground':'#6E6E73', accent:'#E5F1FF', 'accent-foreground':'#0055B3',
+  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#D2D2D7', input:'#86868B', ring:'#0071E3', link:'#0066CC', error:'#D70015',
+  redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#30D158', 'green-text':'#0066CC'};
 export const dark={
-  background:'#000000', foreground:'#E3E3E3', card:'#1E1F20', 'card-foreground':'#E3E3E3', popover:'#282A2C', 'popover-foreground':'#E3E3E3',
-  primary:'#A8C7FA', 'primary-foreground':'#062E6F', 'primary-hover':'#D3E3FD', secondary:'#004A77', 'secondary-foreground':'#C2E7FF',
-  muted:'#1E1F20', 'muted-foreground':'#C4C7C5', accent:'#004A77', 'accent-foreground':'#C2E7FF',
-  destructive:'#B3261E', 'destructive-foreground':'#FFFFFF', border:'#444746', input:'#8E918F', ring:'#A8C7FA', link:'#A8C7FA', error:'#F2B8B5',
-  redline:R[400], 'redline-foreground':'#000000', 'redline-text':R[300], green:'#6DD58C', 'green-text':'#A8C7FA'};
+  background:'#1C1C1E', foreground:'#F5F5F7', card:'#262629', 'card-foreground':'#F5F5F7', popover:'#2C2C2E', 'popover-foreground':'#F5F5F7',
+  primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#123354', 'secondary-foreground':'#8CC4FF',
+  muted:'#262629', 'muted-foreground':'#98989D', accent:'#123354', 'accent-foreground':'#8CC4FF',
+  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#38383A', input:'#7C7C80', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
+  redline:R[400], 'redline-foreground':'#000000', 'redline-text':R[300], green:'#30D158', 'green-text':'#4DA3FF'};
 // pairs from the skill's verification checklist: [fg, bg, min, label]
 export const pairs=()=>[
  ['foreground','background',4.5,'Body text'],['card-foreground','card',4.5,'Card text'],['popover-foreground','popover',4.5,'Popover text'],

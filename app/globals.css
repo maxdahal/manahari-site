@@ -43,7 +43,7 @@ button { font: inherit; color: inherit; }
 /* every text link is underlined; buttons, cards, the nav and the logo opt out with their own text-decoration: none */
 a { color: var(--color-link); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; border-radius: 3px; }
 .num { font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 14px; border-radius: 6px; background: var(--color-foreground); color: var(--color-background); }
@@ -1588,67 +1588,98 @@ body::after {
 .about-intro .about-facts { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--color-border); }
 
 /* ============================ TYPE SYSTEM ============================
-   (impeccable typeset, Nov 27, 2026; replaces the Urbanist/Work Sans,
-   Satoshi, JetBrains Mono and Poppins layers that stacked up before it)
-
-   One family: Inclusive Sans (Nov 28, 2026, after the audit flagged Geist
-   as overused and Atkinson Hyperlegible Next had no fallback metrics).
-   It holds at 13px and on the dark stage.
-   Three weights: 400 text, 500 headings and UI, 600 run-in labels and bold.
-   Five roles, named by job:
-     display  hero headline only         36-52px  1.1   -0.025em  500
-     title    page and section titles    24-30px  1.2   -0.02em   500
-     heading  sub-sections, card titles  18-20px  1.35  -0.01em   500
-     body     prose, lists, nav, buttons 16px     1.68   0        400
-     meta     dates, labels, captions    13px     1.4   +0.01em   400
-   No monospace costume: numbers align with tabular figures; real code keeps
-   a system mono. This block is the last word, so it uses !important over the
-   older rules. The sandboxes (.kusb, .armkit, .console, .carm) imitate other
-   products and keep their own type. */
+   Unified Manrope type system (Dec 6, 2026; shared with StudyRoom & Thinkaloud Kit).
+   One family (Manrope), strictly two weights (no thin 400, no heavy 700/800):
+     500  default text everywhere (body, prose, lead intros, nav, captions, metadata)
+     600  all headings, titles, wordmark, buttons, active nav, chips, bold labels, stats
+   No text smaller than 14px (0.875rem).
+   Five clear size steps (+ sub-title for case study acts and lead for intros):
+     display   hero headline only            36–52px   1.08  -0.03em   600
+     title     page H1, section H2, stats    26–32px   1.18  -0.02em   600
+     subtitle  case study act H2             22–28px   1.22  -0.02em   600
+     heading   H3, work/project titles, md.  18–20px   1.35  -0.01em   600
+     lead      intro / case-study opening    18–20px   1.58  -0.01em   500
+     body      prose, lists, buttons, nav    16px      1.65   0        500/600
+     meta      captions, dates, labels       14px      1.45   0        500/600
+   The sandboxes (.kusb, .armkit, .console, .carm) imitate other products and keep their own type. */
 :root {
-  --font-display: var(--font-sans);
-  --type-display: clamp(2.25rem, 1.55rem + 2.4vw, 3.25rem);
-  --type-title: clamp(1.5rem, 1.3rem + 0.75vw, 1.875rem);
-  --type-heading: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem);
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-apple);
+  --type-display: clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem);
+  --type-title: clamp(1.625rem, 1.35rem + 0.8vw, 2rem);
+  --type-subtitle: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --type-heading: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
+  --type-lead: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
   --type-body: 1rem;
-  --type-meta: 0.8125rem;
+  --type-meta: 0.875rem;
 }
-html { font-family: var(--font-sans), system-ui, sans-serif; }
+html { font-family: var(--font-apple); }
 body, body :not(:is(.kusb, .armkit, .console, .carm) *, .kusb, .armkit, .console, .carm, svg, svg *) {
-  font-family: var(--font-sans), system-ui, sans-serif !important;
-  font-size: var(--type-body) !important; font-weight: 400 !important; letter-spacing: 0 !important;
+  font-family: var(--font-apple) !important;
+  font-size: var(--type-body) !important; font-weight: 500 !important; letter-spacing: 0 !important;
 }
-:root body :is(p, li, dd, .prose, .lead):not(:is(.kusb, .armkit, .console, .carm) *) { line-height: 1.68 !important; text-wrap: pretty; }
+:root body :is(p, li, dd, .prose, .lead):not(:is(.kusb, .armkit, .console, .carm) *) { line-height: 1.65 !important; text-wrap: pretty; }
 
-/* display */
-:root body .hero__title, :root body .hero__title * { font-size: var(--type-display) !important; line-height: 1.1 !important; letter-spacing: -0.025em !important; font-weight: 500 !important; }
-/* title */
-:root body :is(h1, h2, .h2, .cs__title, .case-act__h, .rdlg__name, .site-foot__mail, .cs__nums b, .readout b):not(:is(.kusb, .armkit, .console, .carm) *):not(.hero__title) {
-  font-size: var(--type-title) !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; font-weight: 500 !important; text-wrap: balance;
+/* display: hero headline only */
+:root body .hero__title, :root body .hero__title * {
+  font-size: var(--type-display) !important; line-height: 1.08 !important; letter-spacing: -0.03em !important; font-weight: 600 !important;
 }
-/* heading */
-:root body :is(h3, .h3, .wx__title, .case-part__h, .logo, .award--featured b):not(:is(.kusb, .armkit, .console, .carm) *) {
-  font-size: var(--type-heading) !important; line-height: 1.35 !important; letter-spacing: -0.01em !important; font-weight: 500 !important; text-wrap: balance;
+/* title: page H1, section H2, case study H1, dialog title, footer email, outcome stats */
+:root body :is(h1, h2, .h2, .cs__title, .rdlg__name, .site-foot__mail, .cs__nums b, .readout b):not(:is(.kusb, .armkit, .console, .carm) *):not(.hero__title) {
+  font-size: var(--type-title) !important; line-height: 1.18 !important; letter-spacing: -0.02em !important; font-weight: 600 !important; text-wrap: balance;
 }
-/* words inside a title or heading take its size, weight and tracking */
-:root body :is(h1, h2, h3, .h2, .h3, .cs__title, .case-act__h, .case-part__h, .wx__title, .rdlg__name, .site-foot__mail, .logo, .cs__nums b):not(:is(.kusb, .armkit, .console, .carm) *) * {
+/* subtitle: case study act headings step cleanly below the case study H1 */
+:root body .cs .case-act__h:not(#_) {
+  font-size: var(--type-subtitle) !important; line-height: 1.22 !important; letter-spacing: -0.02em !important; font-weight: 600 !important; text-wrap: balance;
+}
+/* heading: H3, case-study row titles, built titles, part headings, recognition heads, wordmark, featured award */
+:root body :is(h3, .h3, .wx__title, .built__title, .case-part__h, .recog__h, .logo, .award--featured b):not(:is(.kusb, .armkit, .console, .carm) *) {
+  font-size: var(--type-heading) !important; line-height: 1.35 !important; letter-spacing: -0.01em !important; font-weight: 600 !important; text-wrap: balance;
+}
+:root body .logo, :root body .logo * { letter-spacing: -0.03em !important; }
+/* words inside a title or heading inherit its size, weight and tracking */
+:root body :is(h1, h2, h3, .h2, .h3, .cs__title, .case-act__h, .case-part__h, .wx__title, .built__title, .recog__h, .rdlg__name, .site-foot__mail, .logo, .cs__nums b):not(:is(.kusb, .armkit, .console, .carm) *) * {
   font-size: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; font-weight: inherit !important;
 }
-/* run-in labels: body size, set apart by weight 600 and the full ink */
-:root body :is(b, strong, .xp h3, .xp__list h3, .gt__org, .xp__edu b, .project h3, .version h3, .recog__h, .split__h, .block-h3, .pairs dt, .takeaways b, .flow__step b, .check b):not(:is(.kusb, .armkit, .console, .carm) *) {
+/* lead: homepage intro, About opening paragraph, case study problem statement, recruiter subtitle */
+:root body :is(.intro p, .about-intro > p:first-child, .cs .cs__lead, .rdlg .about-lede):not(#_) {
+  font-size: var(--type-lead) !important; line-height: 1.58 !important; letter-spacing: -0.01em !important; font-weight: 500 !important;
+}
+:root body .intro p :is(a, .nepal):not(#_) {
+  font-size: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; font-weight: 600 !important;
+}
+/* run-in headings and bold labels: body size (16px), weight 600 */
+:root body :is(b, strong, .xp__list h3, .gt__org, .xp__edu b, .project h3, .version h3, .split__h, .block-h3, .pairs dt, .takeaways b, .flow__step b, .check b, .dtable tbody th, .compare__title, .roomviz__name, .next-case b):not(:is(.kusb, .armkit, .console, .carm) *):not(.cs__nums b):not(.readout b):not(.award--featured b) {
   font-size: var(--type-body) !important; line-height: 1.45 !important; font-weight: 600 !important; letter-spacing: 0 !important;
 }
-/* UI: nav, buttons, links styled as actions, the section rail */
-:root body :is(.nav a, .nav__cta, .btn, .hbtn, .hlink, .wx__go, .approach__go, button, .toc__acts a, summary):not(:is(.kusb, .armkit, .console, .carm) *) { font-weight: 500 !important; }
-/* meta */
-:root body :is(time, figcaption, figcaption *, small, .tenure, .tenure *, .badge, .status, .num, .num *, .dolly__count, .dolly__count *, .gt__key li, .gt__now, .version__tag, .check__tag, .check b small, .frame__tag, .frame__size, .pin, .wx__meta, .wx__num, .hstage__status, .toc__head, .toc__try, .toc__try *, .cs__back, .cs__spec dt, .cs__details dt, .wx__facts dt, .rdlg dt, .avail__text, .site-foot p, .site-foot p *, .gpa-none__why, .caveat, .caveat *, .muted, .xp .xp__label, .xp h3.xp__label):not(:is(.kusb, .armkit, .console, .carm) *) {
-  font-size: var(--type-meta) !important; line-height: 1.4 !important; letter-spacing: 0.01em !important; text-transform: none !important;
+/* interactive controls: buttons, action links, active nav get weight 600; regular nav links stay default 500 */
+:root body :is(.nav__cta, .btn, .hbtn, .hlink, .wx__go, .approach__go, button:not(.wx__btn), summary):not(:is(.kusb, .armkit, .console, .carm) *) {
+  font-weight: 600 !important;
 }
-:root body :is(.frame__tag, .frame__size) { font-size: var(--type-meta) !important; letter-spacing: 0.01em !important; }
-/* chips and pins keep a little weight so they hold inside their shapes */
-:root body :is(.tenure, .badge, .version__tag, .check__tag, .check b small, .frame__tag, .toc__try, .pin, .gt__key li):not(:is(.kusb, .armkit, .console, .carm) *) { font-weight: 500 !important; }
+:root body .nav a:not(#_) { font-weight: 500 !important; }
+:root body .nav a[aria-current]:not(#_) { font-weight: 600 !important; }
+/* case study sidebar TOC: calm 14px default 500, active item 600 */
+:root body .toc__acts a:not(.toc__try):not(#_) {
+  font-size: var(--type-meta) !important; line-height: 1.45 !important; font-weight: 500 !important;
+}
+:root body .toc__acts a[aria-current="true"]:not(.toc__try):not(#_) { font-weight: 600 !important; }
+/* meta: captions, dates, labels, notes, table headers, footer secondary text — never smaller than 14px */
+:root body :is(time, figcaption, figcaption *, small, .tenure, .tenure *, .badge, .status, .num, .num *, .dolly__count, .dolly__count *, .gt__axis, .gt__axis *, .gt__key li, .gt__now, .version__tag, .check__tag, .check b small, .frame__tag, .frame__size, .wx__meta, .wx__num, .built__meta, .hstage__status, .toc__head, .toc__try, .toc__try *, .cs__back, .cs__spec dt, .cs__details dt, .cs__nums span, .readout span, .wx__facts dt, .rdlg dt, .about-facts dt, .rfacts dt, .cdlg__list dt, .avail__text, .site-foot__row p, .site-foot__row p *, .site-foot__colors, .gpa-none__why, .caveat, .caveat *, .muted, .xp .xp__label, .xp h3.xp__label, .award__note, .next-case span, .skills li, .dtable thead th, .viz__label, .viz > figcaption, .phases__tag, .concepts li p, .concepts__kept, .concepts__tag, .tree__groups ul li, .cuts__rows, .kutok code, .kutok s, .dust__cap, .dust__hint):not(:is(.kusb, .armkit, .console, .carm) *) {
+  font-size: var(--type-meta) !important; line-height: 1.45 !important; letter-spacing: 0 !important; font-weight: 500 !important; text-transform: none !important;
+}
+/* chips, badges, tags and table headers keep weight 600 so they hold inside their shapes */
+:root body :is(.tenure, .badge, .version__tag, .check__tag, .check b small, .frame__tag, .frame__size, .toc__try, .gt__key li, .skills li, .dtable thead th, .concepts__kept):not(:is(.kusb, .armkit, .console, .carm) *) {
+  font-weight: 600 !important;
+}
+/* numbered pins stay crisp inside their circular badges */
+:root body .pin:not(:is(.kusb, .armkit, .console, .carm) *) {
+  font-size: 0.8125rem !important; line-height: 1 !important; font-weight: 600 !important; font-variant-numeric: tabular-nums;
+}
+:root body .caveat .pin { font-size: 0.75rem !important; }
+/* footer prompt stays body size so it pairs cleanly with the email below it */
+:root body .site-foot__ask:not(#_) { font-size: var(--type-body) !important; font-weight: 500 !important; }
 /* labels read in the muted ink; standalone ones only, chips keep their colors */
-:root body :is(.cs__spec dt, .cs__details dt, .wx__facts dt, .wx__meta, .wx__num, .xp .xp__label, .toc__head, .rdlg dt, time):not(.hstage *):not(:is(.kusb, .armkit, .console, .carm) *) { color: var(--color-muted-foreground); }
+:root body :is(.cs__spec dt, .cs__details dt, .wx__facts dt, .wx__meta, .wx__num, .built__meta, .xp .xp__label, .toc__head, .rdlg dt, .about-facts dt, time):not(.hstage *):not(:is(.kusb, .armkit, .console, .carm) *) { color: var(--color-muted-foreground); }
 /* figures that line up */
 :root body :is(time, .cs__nums b, .readout b, .wx__meta, .wx__num, .num, .dolly__count, .tenure, .pin) { font-variant-numeric: tabular-nums; }
 /* real code keeps a mono */
@@ -1659,27 +1690,17 @@ body, body :not(:is(.kusb, .armkit, .console, .carm) *, .kusb, .armkit, .console
 .cs__back svg { width: 14px; height: 14px; }
 .cs__back:hover { color: var(--color-foreground); }
 .cs__back:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; border-radius: 4px; }
-:root body .xp h3.xp__label { font-weight: 400 !important; }
-:root body :is(.frame__tag, .frame__size) { font-weight: 500 !important; }
 /* measure: 35rem holds about 70 characters a line.
    Case studies are the exception below: their text fills the reading column. */
 :root body .cs__lead, :root body .prose { max-width: 35rem; }
 
-/* ===== Case study, matched to the reference (owner's call, Nov 27) =====
-   The page spans most of the window: a narrow sidebar, then one wide column
-   that text, images and headings all fill edge to edge. The title and
-   section headings are bold (700), the only place the site goes past 600;
-   sub-sections are 600. (:not(#_) lifts these over the role rules above.) */
+/* ===== Case study, matched to the reference (owner's call, Nov 27) ===== */
 @media (min-width: 961px) {
   .cs { grid-template-columns: clamp(220px, 18vw, 260px) minmax(0, 1fr); column-gap: clamp(48px, 5vw, 80px); }
   .cs > div.cs__main, .case-body.cs > div { max-width: none; }
 }
 :root body .cs :is(.cs__main :is(p, dd, li, .bullets, .pairs, .decisions, .lead, .prose, .split__text, .takeaways span, figcaption), .cs__lead):not(#_) { max-width: none; }
-:root body .cs h1.cs__title:not(#_) { font-size: 2rem !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; font-weight: 700 !important; }
-:root body .cs h1.cs__title:not(#_) * { font-weight: 700 !important; }
-:root body .cs .case-act__h:not(#_) { font-size: 1.625rem !important; line-height: 1.25 !important; letter-spacing: -0.015em !important; font-weight: 700 !important; }
-:root body .cs .case-part__h:not(#_) { font-size: 1.1875rem !important; line-height: 1.35 !important; letter-spacing: -0.01em !important; font-weight: 600 !important; }
-:root body .cs .cs__lead:not(#_) { font-size: 1.125rem !important; line-height: 1.6 !important; }
+:root body .cs h1.cs__title:not(#_) { hyphens: auto; overflow-wrap: break-word; }
 main .cs .case-act__h.h2::after { content: none; }
 
 /* term-and-answer lists read as a table on wide screens: the label in a
@@ -1727,18 +1748,7 @@ main .cs .case-act__h.h2::after { content: none; }
 .site-foot--stage .site-foot__row { align-items: center; }
 
 
-/* ---- One face, one edge, green with a job (Nov 28, 2026, owner's ask) ----
-   Every heading is Inclusive Sans, like the body. Type on the homepage comes in four
-   steps: display (hero), title (section heads), lead (the intro) and body, with
-   meta for labels; two inks, foreground and muted. Green means "you can act on
-   this" or "this is live": buttons, links, the current nav item, the open case,
-   focus rings and the availability dot. Nothing is green for decoration. */
-:root { --type-display: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem); --type-title: clamp(1.875rem, 1.45rem + 1.5vw, 2.75rem); --type-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); }
-:root body :is(h1, h2, .h2, .cs__title, .case-act__h, .rdlg__name):not(.hero__title):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) { font-weight: 600 !important; line-height: 1.12 !important; letter-spacing: -0.02em !important; }
-:root body .hero__title:not(#_):not(#_), :root body .hero__title *:not(#_):not(#_) { font-size: var(--type-display) !important; font-weight: 600 !important; letter-spacing: -0.035em !important; line-height: 1.02 !important; }
-:root body .cs h1.cs__title:not(#_) { font-size: clamp(2.5rem, 2rem + 1.4vw, 3rem) !important; line-height: 1.08 !important; font-weight: 600 !important; }
-:root body .cs .case-act__h:not(#_) { font-size: var(--type-title) !important; }
-:root body .site-foot__mail:not(#_) { font-size: var(--type-title) !important; }
+/* ---- Layout & accent rules (Nov 28, 2026) — type sizes & weights live solely in TYPE SYSTEM above ---- */
 
 /* the hero: status, title, actions, centred in a calm card */
 .hstage:not(#_) { min-height: clamp(460px, 68svh, 760px); align-content: center; }
@@ -1746,34 +1756,26 @@ main .cs .case-act__h.h2::after { content: none; }
 .hstage__intro > .actions:not(#_) { margin: clamp(28px, 3.5vw, 44px) 0 0; }
 .hstage .hero__title:not(#_) { max-width: 16ch; margin-top: clamp(20px, 2.4vw, 32px); }
 
-/* the intro: one column on the page's left edge, large type, links underlined in green */
+/* the intro: one column on the page's left edge, links underlined in accent */
 .intro { padding-block: clamp(72px, 10vw, 144px) 0; }
 .intro p { max-width: 38ch; }
-:root body .intro p:not(#_) { font-size: var(--type-lead) !important; line-height: 1.5 !important; letter-spacing: -0.01em !important; }
 .intro__lead { color: var(--color-foreground); }
 .intro__more { margin-top: 1em; color: var(--color-muted-foreground); }
 .intro a { color: var(--color-foreground); text-decoration: underline; text-decoration-color: var(--color-green-text); text-decoration-thickness: 2px; text-underline-offset: 0.18em; border-radius: 3px; transition: background-color 160ms ease; }
 .intro a:hover { background: color-mix(in srgb, var(--color-green-text) 14%, transparent); text-decoration-thickness: 2px; }
-:root body .intro p a:not(#_) { font-size: inherit !important; font-weight: 500 !important; }
 .ws:not(#_) { padding-top: clamp(96px, 11vw, 160px); }
 
-/* state in green: the page you are on, and the case that is open */
+/* state in accent: the page you are on, and the case that is open */
 .nav a[aria-current]::after { background: var(--color-green-text); }
 .wx__row.is-open .wx__num, .wx__row.is-open .wx__icon { color: var(--color-green-text); }
 .wx__row.is-open { box-shadow: inset 0 2px 0 var(--color-green-text); }
 /* the hero's text starts on the page's left edge, like the intro, the work list and the footer */
 .hstage:not(#_) { padding-inline: max(clamp(20px, 5vw, 32px), calc(max((100% - var(--max)) / 2, 0px) + var(--gutter) - max(clamp(8px, 1.5vw, 24px), (100% - 1680px) / 2))); }
 
-/* ---- The rest of the site, matched to the homepage (Nov 28, 2026, owner's ask) ----
-   Same four type steps, one section gap, one left edge, and green only where you
-   can act or where something is current. */
+/* ---- The rest of the site, matched to the homepage ---- */
 :root { --section-gap: clamp(96px, 11vw, 160px); }
 main .section:not(.about-top):not(#_), main .ws:not(#_), main .intro:not(#_) { padding-top: var(--section-gap); }
-/* opening text reads in the lead size, like the homepage intro */
-:root body :is(.about-intro > p:first-child, .cs .cs__lead):not(#_):not(#_) { font-size: var(--type-lead) !important; line-height: 1.5 !important; letter-spacing: -0.01em !important; }
 .about-intro:not(#_) { gap: 16px; }
-/* case study title: steps down a size in the narrow side column and breaks long words */
-:root body .cs h1.cs__title:not(#_):not(#_) { font-size: clamp(1.875rem, 1.5rem + 0.9vw, 2.25rem) !important; line-height: 1.12 !important; hyphens: auto; overflow-wrap: break-word; }
 /* 404: on the page's left edge */
 .nf:not(#_) { max-width: var(--max); }
 /* green off the decoration: outcome numbers, "How I work" rules, the journey line and the career chart are ink */
@@ -1814,7 +1816,7 @@ main .section:not(.about-top):not(#_), main .ws:not(#_), main .intro:not(#_) { p
 .roomviz__person .roomviz__ring { fill: none; stroke: var(--color-green-text); stroke-width: 2; opacity: 1; }
 .roomviz__note { display: grid; gap: 8px; align-content: center; min-height: 12rem; }
 .roomviz__place { color: var(--color-muted-foreground); font-size: var(--type-meta); }
-:root body .roomviz__name:not(#_) { font-size: var(--type-heading) !important; font-weight: 600 !important; margin: 0; }
+.roomviz__name { margin: 0; }
 .roomviz__note p { margin: 0; }
 .roomviz__mode { justify-self: start; margin-top: 4px !important; padding: 4px 10px; border-radius: 999px; background: var(--color-muted); color: var(--color-foreground); font-size: var(--type-meta); }
 .roomviz__mode.is-read { background: var(--color-foreground); color: var(--color-background); }
@@ -1872,7 +1874,7 @@ main .section:not(.about-top):not(#_), main .ws:not(#_), main .intro:not(#_) { p
 .compare__col { padding: clamp(18px, 2.4vw, 28px); }
 .compare__col.is-last { border-left: 1px solid var(--color-border); }
 .compare--beforeafter .compare__col.is-last { background: color-mix(in srgb, var(--color-green-text) 7%, var(--color-card)); }
-:root body .compare__title:not(#_) { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: var(--type-heading) !important; font-weight: 600 !important; }
+.compare__title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
 .compare__icon { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 0.8125rem; background: var(--color-muted); color: var(--color-foreground); }
 .compare__icon:empty { display: none; }
 .compare--limits .compare__col:first-child .compare__icon, .compare--beforeafter .is-last .compare__icon { background: var(--color-green-text); color: var(--color-background); }
@@ -2140,11 +2142,6 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
    the 96-128px gap is for between subsections, not under the heading. */
 .cs .case-act > .case-act__h + .case-section:not(#_) { margin-top: var(--gap-m); }
 
-/* Heading order on case studies (Nov 28, audit): the page title sits in the
-   narrow sidebar at 30-36px, so section heads step down to 26-32px, then
-   sub-sections at 19px, then card titles inside diagrams at body size. */
-:root body .cs .case-act__h:not(#_):not(#_) { font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2rem) !important; }
-:root body .cs :is(.compare__title, .roomviz__name):not(#_):not(#_) { font-size: var(--type-body) !important; }
 /* phones: the takeaways band stays inside the screen edge */
 @media (max-width: 560px) {
   .takeaways:not(#_) { margin-inline: 0; padding-inline: 20px; }
@@ -2154,21 +2151,17 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
    stops at about 70 characters a line. Figures, galleries, tables and the
    interactive pieces still fill the column. */
 :root body .cs :is(.cs__main :is(.case-section > p, .case-section > .prose, .case-section > .bullets, .pairs dd, .split__text p, .takeaways span, .caveat), .cs__lead):not(#_):not(#_) { max-width: 34rem; }
-/* Home headline: a full sentence, so it stops at 4rem instead of 5.25rem */
-:root { --type-display: clamp(2.5rem, 1.5rem + 3.2vw, 4rem); }
 
 /* Hero black hole caption (Nov 28, owner's ask): says what the visual is,
-   beside the pause button, dimmer and smaller than any hero text so it
-   stays in the background (#7F8A79 on --stage is 4.8:1, still AA). */
-.dust__cap { position: absolute; z-index: 2; right: calc(clamp(16px, 2vw, 28px) + 56px); bottom: calc(clamp(16px, 2vw, 28px) + 22px); transform: translateY(50%); max-width: 24rem; margin: 0; text-align: right; color: #7F8A79; font-size: 0.75rem; line-height: 1.5; pointer-events: none; }
+   beside the pause button, dimmer than hero text (#7F8A79 on --stage is 4.8:1, AA). */
+.dust__cap { position: absolute; z-index: 2; right: calc(clamp(16px, 2vw, 28px) + 56px); bottom: calc(clamp(16px, 2vw, 28px) + 22px); transform: translateY(50%); max-width: 24rem; margin: 0; text-align: right; color: #7F8A79; line-height: 1.45; pointer-events: none; }
 .dust__cap--still { right: clamp(16px, 2vw, 28px); }
 .dust__hint { display: block; }
 @media (hover: none) { .dust__hint { display: none; } }
 @media (max-width: 900px) {
   .dust__cap { top: calc(clamp(16px, 4vw, 24px) + 22px); bottom: auto; transform: translateY(-50%); max-width: 13rem; }
 }
-/* the hero's paragraph rules carry !important; the caption stays small and dim */
-:root body .hstage :is(.dust__cap, .dust__cap *):not(#_):not(#_) { font-size: 0.75rem !important; line-height: 1.5 !important; letter-spacing: 0.01em !important; color: #7F8A79 !important; }
+:root body .hstage :is(.dust__cap, .dust__cap *):not(#_):not(#_) { color: #7F8A79 !important; }
 
 /* Gravity cursor on the black hole stages (Nov 28, owner's ask): the arrow
    gives way to a lit point with a faint ring the size of its reach, so moving
@@ -2200,10 +2193,8 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
   .intro__photo { order: -1; width: 100%; margin-top: 0; }
 }
 
-/* "originally from Nepal" in the intro (Nov 28, owner's ask): the word a
-   step bolder, in the sentence's ink, with the flag after it. */
+/* "originally from Nepal" in the intro (Nov 28, owner's ask): stays together with the flag. */
 .intro .nepal { white-space: nowrap; }
-:root body .intro p .nepal:not(#_) { font-size: inherit !important; letter-spacing: inherit !important; font-weight: 600 !important; }
 .nepal__flag { display: inline-block; height: 1.1em; width: auto; margin-left: 0.28em; vertical-align: -0.18em; }
 
 /* Work index, all rows closed on load (Nov 28, owner's ask): titles read in
@@ -2280,52 +2271,65 @@ html:not(#_) { scroll-padding-top: calc(var(--head-h, 68px) + var(--head-gap)); 
 .ba:has(.ba__range:focus-visible) .ba__knob { outline: 3px solid var(--color-ring); outline-offset: 2px; }
 
 
-/* ============================ MATERIAL 3 LAYER ============================
-   Dec 6, 2026 (owner's call): the shared Material 3 design system that all the owner's projects
-   use (~/Desktop/Projects/design-system). Colour roles come from scripts/tokens.mjs (Google's Material 3 blue #0B57D0 / #A8C7FA).
-   Pill buttons, filled tonal cards instead of hairline boxes, 28px dialogs, 8px chips.
+/* ============================ APPLE HIG LAYER ============================
+   Dec 6, 2026 (owner's call): shared Apple HIG design system (~/Desktop/Projects/design-system).
+   Native SF Pro on macOS/iOS with Manrope fallback; Apple System Blue (#0071E3 / #0066CC / #4DA3FF).
+   Squircle geometry: 12px grouped cards with whisper hairlines, 9px rounded-rect app buttons
+   (999px capsule on hero CTA), 8px chips & TOC rows, 14px dialogs, 7px squircle md badge.
    Annotation vocabulary (frames, pins, redline) and the product sandboxes stay as they are. */
-:root { --md-ease: cubic-bezier(0.2, 0, 0, 1); --md-shape-lg: 16px; --md-shape-xl: 28px; }
-.btn { min-height: 48px; padding: 0 24px; border-radius: 999px; border-width: 1px; font-weight: 700; transition: background-color 200ms var(--md-ease), border-color 200ms var(--md-ease), color 200ms var(--md-ease), box-shadow 200ms var(--md-ease); }
-.btn--primary:hover { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15); }
-.btn--line { border-color: var(--color-input); color: var(--color-primary); }
-.btn--line:hover { background: color-mix(in srgb, var(--color-primary) 8%, transparent); color: var(--color-primary); }
-.project, .award, .viz { border: 0; border-radius: var(--md-shape-lg); background: var(--color-card); }
-.tree__groups > li { border: 0; border-radius: 12px; background: var(--color-card); }
-.skills li { border-radius: 8px; background: var(--color-secondary); color: var(--color-secondary-foreground); font-weight: 600; }
-.rdlg { border: 0; border-radius: var(--md-shape-xl); background: var(--color-popover); }
+:root {
+  --md-w-body: 500;
+  --md-w-strong: 600;
+  --md-shape-xs: 8px;
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 12px;
+  --md-shape-xl: 14px;
+  --md-shape-full: 999px;
+  --hig-btn-radius: 9px;
+  --hig-icon-radius: 7px;
+  --md-elev-1: 0 1px 3px rgb(0 0 0 / 0.08), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+  --md-elev-2: 0 4px 14px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.08);
+  --md-elev-3: 0 12px 32px rgb(0 0 0 / 0.22), 0 0 0 0.5px rgb(0 0 0 / 0.1);
+  --md-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --md-ease-emph: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* macOS vibrancy header */
+.site-head { -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.logo__dot { color: var(--color-link); }
+/* buttons: 9px Apple rounded-rect (hero CTA .hbtn stays a 999px Apple.com marketing capsule) */
+.btn { min-height: 40px; padding: 0 20px; border-radius: var(--hig-btn-radius); border-width: 1px; box-shadow: none; transition: background-color 180ms var(--md-ease), border-color 180ms var(--md-ease), color 180ms var(--md-ease), box-shadow 180ms var(--md-ease); }
+.btn:hover { transform: none; }
+.btn--primary { box-shadow: none; }
+.btn--primary:hover { box-shadow: var(--md-elev-1); }
+.btn--line { border-color: var(--color-border); color: var(--color-link); background: transparent; }
+.btn--line:hover { background: var(--color-secondary); border-color: transparent; color: var(--color-secondary-foreground); }
+.nav__cta { border-radius: var(--hig-btn-radius) !important; }
+/* cards, chips, dialogs, TOC */
+.project, .award:not(.award--featured), .viz, .built__fig img, .ba { border: 1px solid var(--color-border); border-radius: var(--md-shape-lg); background: var(--color-card); }
+.award--featured { border: 1px solid transparent; border-radius: var(--md-shape-lg); background: var(--color-primary); color: var(--color-primary-foreground); }
+.tree__groups > li { border: 1px solid var(--color-border); border-radius: var(--md-shape-md); background: var(--color-card); }
+.skills li { border-radius: var(--md-shape-sm); background: var(--color-secondary); color: var(--color-secondary-foreground); }
+.rdlg { border: 1px solid var(--color-border); border-radius: var(--md-shape-xl); background: var(--color-popover); box-shadow: var(--md-elev-3); }
 @media (max-width: 560px) { .rdlg { border-radius: var(--md-shape-xl) var(--md-shape-xl) 0 0; } }
-.armkit__tab { border-radius: 8px; }
-/* Google blue on the dark stage (hero, footer) and in the lightbox, replacing the old lime-on-forest. */
-:root { --stage: #131314; --stage-dark: #131314; --stage-chip: #131314; --stage-ink: #E3E3E3; --stage-soft: #C4C7C5; --stage-mute: #A0A3A1;
-  --stage-accent: #A8C7FA; --stage-accent-hover: #D3E3FD; --stage-accent-ink: #062E6F; --stage-chip-ink: #A8C7FA; --stage-hue: #A8C7FA; --stage-line: rgb(227 227 227 / 0.12);
-  --steam: #E9EEF6; }
-:root.dark { --steam: #1E1F20; --stage-accent-ink: #062E6F; }
-@media (prefers-color-scheme: dark) { :root:not(.light) { --steam: #1E1F20; --stage-accent-ink: #062E6F; } }
-.case { --steam: #E9EEF6; }
-:root.dark .case { --steam: #1E1F20; }
-.hstage ::selection, .site-foot--stage ::selection { background: #A8C7FA; color: #062E6F; }
-.lightbox__close, .lightbox__bar button { background: #282A2C; color: #E3E3E3; }
-.lightbox :focus-visible { outline-color: #A8C7FA; }
-.hstage__status i { box-shadow: 0 0 0 4px rgb(109 213 140 / 0.2); }
-
-/* ============================ MANROPE TUNING ============================
-   Dec 6, 2026 (owner: "my fonts look weird"). The type system above was tuned for Inclusive Sans,
-   which is heavier and tighter; Manrope at 400-600 reads thin and loose. Same weights and tracking
-   as the StudyRoom site and Thinkaloud Kit: 800 display, 700 titles and headings, 500 small text. */
-:root body .hero__title:not(#_):not(#_):not(#_), :root body .hero__title *:not(#_):not(#_):not(#_) { font-weight: 800 !important; letter-spacing: -0.04em !important; line-height: 1.04 !important; }
-:root body :is(h1, h2, .h2, .cs__title, .case-act__h, .rdlg__name, .site-foot__mail, .cs__nums b, .readout b):not(.hero__title):not(:is(.kusb, .armkit, .console, .carm) *):not(#_):not(#_) { font-weight: 700 !important; letter-spacing: -0.03em !important; }
-:root body .cs h1.cs__title:not(#_):not(#_), :root body .cs h1.cs__title *:not(#_):not(#_) { font-weight: 800 !important; letter-spacing: -0.035em !important; }
-:root body :is(h3, .h3, .wx__title, .case-part__h, .award--featured b, .roomviz__name, .compare__title):not(:is(.kusb, .armkit, .console, .carm) *):not(#_):not(#_) { font-weight: 700 !important; letter-spacing: -0.015em !important; }
-:root body .logo:not(#_):not(#_), :root body .logo *:not(#_):not(#_) { font-weight: 800 !important; letter-spacing: -0.04em !important; }
-:root body :is(b, strong, .xp h3, .xp__list h3, .gt__org, .xp__edu b, .project h3, .version h3, .recog__h, .split__h, .block-h3, .pairs dt, .takeaways b, .flow__step b, .check b):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) { font-weight: 700 !important; }
-:root body :is(.nav a, .nav__cta, .btn, .hbtn, .hlink, .wx__go, .approach__go, button, .toc__acts a, summary):not(:is(.kusb, .armkit, .console, .carm) *):not(#_) { font-weight: 600 !important; }
-/* the big intro paragraph: a touch heavier and tighter so it doesn't look washed out */
-:root body .intro p:not(#_) { font-weight: 500 !important; letter-spacing: -0.015em !important; }
-:root body .intro p a:not(#_), :root body .intro p .nepal:not(#_) { font-weight: 700 !important; }
-/* small text: Manrope's 400 is spindly at 13px, so meta and captions use 500 with no extra tracking */
-:root body :is(time, figcaption, figcaption *, small, .tenure, .badge, .status, .wx__meta, .wx__num, .hstage__status, .toc__head, .cs__back, .cs__spec dt, .cs__details dt, .wx__facts dt, .rdlg dt, .avail__text, .site-foot p, .site-foot p *, .caveat, .caveat *, .muted, .xp .xp__label, .xp h3.xp__label):not(:is(.kusb, .armkit, .console, .carm) *):not(#_):not(#_) { font-weight: 500 !important; letter-spacing: 0 !important; }
-/* title dot follows the blue accent (it was the old green) */
-:root body :is(.h2, .rdlg__name) .h-dot:not(#_):not(#_) { color: var(--color-primary); }
-/* "Try it" chip in the case-study menu follows the blue (was green) */
+.armkit__tab { border-radius: var(--md-shape-sm); }
+.toc__acts a[aria-current="true"]::before { background: var(--color-secondary); border-radius: var(--md-shape-sm); }
+/* Apple dark product stage (hero & footer): pure black #000000 with Apple System Blue CTA */
+:root {
+  --stage: #000000; --stage-dark: #000000; --stage-chip: rgb(255 255 255 / 0.18); --stage-ink: #F5F5F7; --stage-soft: #A1A1A6; --stage-mute: #86868B;
+  --stage-accent: #0071E3; --stage-accent-hover: #0077ED; --stage-accent-ink: #FFFFFF; --stage-chip-ink: #FFFFFF; --stage-hue: #0A84FF; --stage-line: rgb(255 255 255 / 0.12);
+  --steam: #F5F5F7;
+}
+:root.dark { --steam: #262629; --stage-accent-ink: #FFFFFF; --stage-chip: rgb(255 255 255 / 0.18); }
+@media (prefers-color-scheme: dark) { :root:not(.light) { --steam: #262629; --stage-accent-ink: #FFFFFF; --stage-chip: rgb(255 255 255 / 0.18); } }
+.case { --steam: #F5F5F7; }
+:root.dark .case { --steam: #262629; }
+.hstage ::selection, .site-foot--stage ::selection { background: #0A84FF; color: #FFFFFF; }
+.lightbox__close, .lightbox__bar button { background: #2C2C2E; color: #F5F5F7; }
+.lightbox :focus-visible { outline-color: #0A84FF; }
+.hstage__status i { background: #30D158; box-shadow: 0 0 0 4px rgb(48 209 88 / 0.22); }
+/* remove film grain overlay so Apple surfaces stay crisp and clean */
+body::after, .rdlg::after { display: none; }
+/* title dot and "Try it" chip follow Apple Blue */
+:root body :is(.h2, .rdlg__name) .h-dot:not(#_):not(#_) { color: var(--color-link); }
 :root body .toc__try:not(#_) { --g-ink: var(--color-secondary-foreground); --g-tint: var(--color-secondary); --g-edge: transparent; --g-solid: var(--color-primary); --g-solid-ink: var(--color-primary-foreground); }

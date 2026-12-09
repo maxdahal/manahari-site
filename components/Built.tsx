@@ -6,13 +6,15 @@ type Pic = { src: string; small?: string; w: number; h: number; alt: string };
 /* Things I've built (Dec 5, 2026, owner's ask): side projects I designed and
    coded myself, under the case studies. Each links out to its live site. */
 /* before: a plain Canvas shot of the same page, shown in a before/after slider */
-const ITEMS: { title: string; meta: string; text: string; href: string; cta: string; img: Pic & { small: string }; before?: Pic }[] = [
+const ITEMS: { title: string; meta: string; text: string; href: string; cta: string; storeHref?: string; storeCta?: string; img: Pic & { small: string }; before?: Pic }[] = [
   {
     title: "StudyRoom for Canvas",
     meta: "Chrome extension · 2026",
     text: "Canvas holds every syllabus, grade and deadline, but its layout feels cramped. I designed and built StudyRoom, a Chrome extension that gives Canvas light and dark themes, a deadline panel and a focus timer without hiding anything Canvas shows. It runs in the browser and collects no data.",
     href: "https://maxdahal.github.io/studyroom/",
     cta: "Visit the StudyRoom website",
+    storeHref: "https://chromewebstore.google.com/detail/studyroom-for-canvas/ponagopmlcojbeanjdlgklinjglkiiho",
+    storeCta: "Add to Chrome",
     img: { src: "/images/studyroom-after-1600.webp", small: "/images/studyroom-after-800.webp", w: 1600, h: 840, alt: "The same Canvas dashboard with StudyRoom on: a dark theme, a sidebar, a compact course list and an Up next panel of deadlines" },
     before: { src: "/images/studyroom-before-1600.webp", small: "/images/studyroom-before-800.webp", w: 1600, h: 840, alt: "Plain Canvas dashboard: big course-card pictures and a long To Do list on the right" },
   },
@@ -29,11 +31,20 @@ export function Built() {
               <h3 className="built__title">{it.title}</h3>
               <p className="built__meta">{it.meta}</p>
               <p className="built__desc">{it.text}</p>
-              <a className="btn btn--line built__go" href={it.href} target="_blank" rel="noopener">
-                {it.cta}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              <div className="built__acts">
+                {it.storeHref && (
+                  <a className="btn btn--primary built__go" href={it.storeHref} target="_blank" rel="noopener noreferrer">
+                    {it.storeCta ?? "Add to Chrome"}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+                <a className="btn btn--line built__go" href={it.href} target="_blank" rel="noopener noreferrer">
+                  {it.cta}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
             </div>
             <figure className="built__fig">
               {it.before ? (

@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#1C1C1E" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF8F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#141416" },
   ],
 };
 
@@ -33,7 +33,7 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Manahari Dahal",
-  jobTitle: "UX Designer, Product Designer and UX Engineer",
+  jobTitle: "Product Designer and UX Designer",
   url: SITE,
   sameAs: ["https://www.linkedin.com/in/manaharidahal/", "https://dribbble.com/manaharidahal", "https://github.com/maxdahal"],
   alumniOf: ["University of North Carolina at Chapel Hill", "Brigham Young University-Idaho"],

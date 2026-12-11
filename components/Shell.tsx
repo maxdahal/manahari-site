@@ -4,7 +4,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { MenuButton } from "./MenuButton";
 import { NavSpy } from "./NavSpy";
 import { RecruiterDialog } from "./RecruiterDialog";
-import { BlackHole } from "./BlackHole";
 import { ContactDialog } from "./ContactDialog";
 
 /* Work is a homepage section; About is its own page. Resume and Contact
@@ -25,7 +24,6 @@ export function Header({ current }: { current?: string }) {
         <Link prefetch={false} className="logo" href="/" aria-label={`${profile.name}, home`}>
           md<span className="logo__dot">.</span>
         </Link>
-        <span className="site-head__end">
         <nav className="nav" id="site-nav" aria-label="Main">
           {NAV.map((n) => (
             <Link prefetch={false} key={n.href} href={n.href} aria-current={current === n.label ? "page" : undefined}>
@@ -45,10 +43,11 @@ export function Header({ current }: { current?: string }) {
             <a className="nav__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
           </span>
         </nav>
-        <RecruiterDialog />
-        <ContactDialog />
-        <ThemeToggle />
-        <MenuButton />
+        <span className="site-head__end">
+          <RecruiterDialog />
+          <ContactDialog />
+          <ThemeToggle />
+          <MenuButton />
         </span>
       </div>
     </header>
@@ -61,35 +60,49 @@ function NepalDots() {
   return <span className="nepal-dots" aria-hidden="true"><i style={{ background: "#DC143C" }} /></span>;
 }
 
-/* The footer is a dark stage, like the hero, so the page opens and closes on the
-   same panel; the dark tokens apply inside it in both themes. It carries the
-   black hole unless the page already has one in its hero (hole={false}). */
-export function Footer({ hole = true }: { hole?: boolean }) {
+/* Clean multi-column editorial footer matching the warm canvas. */
+export function Footer() {
   return (
-    <footer className="site-foot site-foot--stage dark" data-hole={hole ? "" : undefined}>
+    <footer className="site-foot site-foot--calm">
       <div className="wrap">
-        <p className="site-foot__ask">{profile.status}</p>
-        <a className="site-foot__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <div className="site-foot__row">
-          <nav aria-label="Elsewhere">
-            <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)<span className="sr-only"> opens in a new tab</span></a>
+        <div className="foot-grid">
+          <div className="foot-brand">
+            <Link prefetch={false} className="logo" href="/" aria-label={`${profile.name}, home`}>
+              md<span className="logo__dot">.</span>
+            </Link>
+            <p className="foot-brand__bio">Product designer and HCI graduate student at UNC Chapel Hill, graduating May 2027.</p>
+            <div className="foot-brand__acts">
+              <a className="btn btn--primary" href={`mailto:${profile.email}`}>Get in touch</a>
+            </div>
+          </div>
+          <nav className="foot-col" aria-label="Site">
+            <p className="foot-col__h">Links</p>
+            {NAV.map((n) => (
+              <Link prefetch={false} key={n.href} href={n.href}>{n.label}</Link>
+            ))}
+            <a href={profile.resume} target="_blank" rel="noopener">Resume (PDF)</a>
+            <a href="#contact" aria-haspopup="dialog">Contact</a>
+          </nav>
+          <nav className="foot-col" aria-label="Elsewhere">
+            <p className="foot-col__h">Socials</p>
             <a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a>
             <a href={profile.dribbble} target="_blank" rel="noopener">Dribbble</a>
             <a href={profile.github} target="_blank" rel="noopener">GitHub</a>
           </nav>
-          <nav className="site-foot__site" aria-label="Site">
-            {NAV.map((n) => (
-              <Link prefetch={false} key={n.href} href={n.href}>{n.label}</Link>
-            ))}
-            <a href="#contact" aria-haspopup="dialog">Contact</a>
-          </nav>
-          <p>© 2026 Manahari Dahal <a href="#main">Back to top</a></p>
+          <div className="foot-col">
+            <p className="foot-col__h">Info</p>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <span>Chapel Hill, NC</span>
+            <span>Open to relocate (US)</span>
+          </div>
         </div>
-        <p className="site-foot__colors">
-          <NepalDots />
-          Designed and built by me, with no template. The red marks are rhododendron, Nepal’s national flower.
-          {hole ? <BlackHole place="foot" /> : null}
-        </p>
+        <div className="foot-bottom">
+          <p className="site-foot__colors">
+            <NepalDots />
+            Designed and built by me, with no template. The red marks are rhododendron, Nepal’s national flower.
+          </p>
+          <p className="foot-copy">© 2026 Manahari Dahal · <a href="#main">Back to top</a></p>
+        </div>
       </div>
     </footer>
   );

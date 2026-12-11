@@ -1,55 +1,61 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { BlackHole } from "./BlackHole";
 
-/* The home hero, kept calm: the availability line, a two-tone headline and two
-   actions on the stage, with the dust black hole (components/BlackHole.tsx)
-   behind them. The intro and outcomes sit under it, on the page (app/page.tsx). */
+const LOGOS = [
+  "Karl Storz",
+  "University of Kansas",
+  "Esri",
+  "UNC Chapel Hill",
+  "AppTeamCarolina",
+];
+
+/* Centered, airy editorial hero on the warm canvas so the headline, actions,
+   experience strip, and visual case studies breathe cleanly above the fold. */
 export function HeroStage({ status, resume }: { status: string; resume: string }) {
   const root = useRef<HTMLElement>(null);
 
-  // one entrance: the headline rises word by word, then the rest blurs in
   useEffect(() => {
     const el = root.current;
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.timeline({ delay: 0.1, defaults: { ease: "expo.out" } })
-        .fromTo(el.querySelectorAll(".hero__title .w > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045 }, 0)
-        .fromTo(el.querySelectorAll(".hstage__status, .hstage .actions"), { autoAlpha: 0, y: 16, filter: "blur(6px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1, stagger: 0.08 }, 0.35);
+      gsap.fromTo(
+        el.querySelectorAll(".hero-calm__in > *"),
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.06, ease: "power3.out" }
+      );
     });
     return () => mm.revert();
   }, []);
 
   return (
-    <section className="hstage" aria-labelledby="hero-title" ref={root} data-hole="">
-      <BlackHole place="hero" />
-      <div className="hstage__intro">
-        <p className="hstage__status"><i aria-hidden="true" />{status}</p>
-        <h1 className="hero__title" id="hero-title">
-          {[["Product designer with", "hero__hi"], ["frontend engineering depth.", "hero__tail"]].map(([line, cls]) => (
-            <span className={cls} key={cls}>
-              {line.split(" ").map((w, i) => (
-                <Fragment key={i}><span className="w"><span>{w}</span></span>{" "}</Fragment>
-              ))}
-            </span>
-          ))}
+    <section className="wrap hero-calm" aria-labelledby="hero-title" ref={root}>
+      <div className="hero-calm__in">
+        <p className="hero-calm__status">
+          <i aria-hidden="true" />
+          <span>{status} · M.S. HCI, UNC Chapel Hill (May 2027)</span>
+        </p>
+        <h1 className="hero__title hero-calm__title" id="hero-title">
+          Product designer with <span className="hero-calm__muted">frontend engineering depth.</span>
         </h1>
-        <div className="actions">
-          <a className="hbtn" href="#work">
-            See case studies
-            <span className="hbtn__chip" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-            </span>
-          </a>
-          <a className="hlink" href={resume} target="_blank" rel="noopener">
-            Resume
+        <p className="hero-calm__sub">
+          I design systems, clinical interfaces, and web tools. Previously at Karl Storz, the University of Kansas, and Esri.
+        </p>
+        <div className="hero-calm__acts">
+          <a className="btn btn--primary" href={resume} target="_blank" rel="noopener">
+            Resume (PDF)
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-            <span className="sr-only"> (PDF, opens in a new tab)</span>
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
+          <a className="btn btn--soft" href="#work">See case studies</a>
         </div>
+        <ul className="hero-logos" aria-label="Organizations I have worked with">
+          {LOGOS.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

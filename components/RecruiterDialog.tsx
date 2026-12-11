@@ -39,11 +39,6 @@ const noSubscribe = () => () => {};
 const idx = ([y, m]: Ym) => y * 12 + (m - 1);
 const span = (from: Ym, to: Ym | null, now: number) => { const a = idx(from), b = to ? idx(to) : now; return { a, b }; };
 const months = (from: Ym, to: Ym | null, now: number) => { const { a, b } = span(from, to, now); return Math.max(1, b - a + 1); };
-const totalMonths = (now: number) => {
-  const seen = new Set<number>();
-  for (const j of JOBS) { const { a, b } = span(j.from, j.to, now); for (let m = a; m <= b; m++) seen.add(m); }
-  return seen.size;
-};
 /* short form on screen ("2 yrs 11 mos"); full words for screen readers */
 const say = (n: number, long: boolean) => {
   const y = Math.floor(n / 12), m = n % 12;
@@ -54,11 +49,11 @@ const fmt = (n: number) => say(n, false);
 const spoken = (n: number) => say(n, true);
 /* the quick facts a recruiter screens for, in the order they ask */
 const FACTS: [string, string][] = [
-  ["Target roles", "Senior Product Designer, Design Systems Engineer"],
+  ["Target roles", "Product Designer, UX Designer, UI/UX Designer (Early Career / Associate)"],
   ["Now", "M.S. Information Science (HCI), UNC Chapel Hill, graduating May 2027"],
-  ["Strengths", "Design systems, complex workflows, accessibility (WCAG 2.1), production frontend prototypes"],
-  ["Stack", "Figma, React, TypeScript, HTML and CSS, StencilJS and web components, Drupal"],
-  ["Highlights", "Karl Storz (robotic surgery console), Esri (Calcite docs), University of Kansas (brand system), AppTeamCarolina (Luminary campus navigation)"],
+  ["Strengths", "Design systems, complex workflows, user research, accessibility (WCAG 2.1), frontend prototyping"],
+  ["Stack", "Figma, Adobe CC, ProtoPie, Framer, HTML/CSS, JavaScript, React, Drupal, Claude Code, Figma AI"],
+  ["Highlights", "Karl Storz (surgical console), University of Kansas (hundreds of sites & brand hub), Esri (Calcite docs), StudyRoom for Canvas (Chrome Web Store)"],
 ];
 const INTERVIEW = `mailto:${profile.email}?subject=${encodeURIComponent("Interview with Manahari Dahal")}`;
 const SKILLS = ["Figma", "AI-assisted design and development", "Prototyping", "Wireframing", "User research", "Usability testing", "Interaction design", "Design systems", "Accessibility (WCAG)", "HTML and CSS", "React", "User flows", "Visual design", "Typography", "Layout", "Heuristic analysis", "Component libraries", "Adobe Creative Suite", "JavaScript (TypeScript)", "Tailwind CSS", "Next.js", "Drupal", "Git", "Design documentation", "Design critiques", "Agile", "Miro", "Jira", "Trello"];
@@ -66,7 +61,6 @@ const SKILLS = ["Figma", "AI-assisted design and development", "Prototyping", "W
 export function RecruiterDialog() {
   const dlg = useRef<HTMLDialogElement>(null);
   const now = useSyncExternalStore(noSubscribe, thisMonth, () => BUILD_MONTH);
-  const total = totalMonths(now);
   const open = () => { if (!dlg.current?.open) dlg.current?.showModal(); };
   const close = () => dlg.current?.close();
 
@@ -135,7 +129,6 @@ export function RecruiterDialog() {
             <section aria-labelledby="exp-h">
               <div className="rdlg__exphead">
               <h3 className="h3" id="exp-h">Experience</h3>
-              <span className="tenure tenure--total"><span aria-hidden="true">{fmt(total)}</span><span className="sr-only">{spoken(total)}</span> total</span>
             </div>
               <ul className="sheet__jobs">
                 {JOBS.map((j) => (

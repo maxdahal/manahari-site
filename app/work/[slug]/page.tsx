@@ -84,7 +84,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                   {c.actions.map((a, i) => {
                     const out = a.href.startsWith("http");
                     return (
-                      <a key={a.href} className={`btn ${i === 0 ? "btn--primary" : "btn--line"}`} href={a.href} {...(out ? { target: "_blank", rel: "noopener" } : {})}>
+                      <a key={a.href} className={`btn ${i === 0 ? "btn--primary" : "btn--soft"}`} href={a.href} {...(out ? { target: "_blank", rel: "noopener" } : {})}>
                         {a.play ? <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg> : null}
                         {a.label}
                         {out ? <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg><span className="sr-only"> (opens in a new tab)</span></> : null}
@@ -123,8 +123,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                 {c.note ? <p className="caveat"><span className="pin" aria-hidden="true">i</span><span>{c.note}</span></p> : null}
                 <div className="case-end">
                   <div className="actions">
-                    <a className="btn btn--primary" href={profile.resume}>Resume</a>
-                    <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+                    <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)</a>
+                    <a className="btn btn--soft" href={`mailto:${profile.email}`}>Get in touch</a>
                   </div>
                 </div>
               </section>

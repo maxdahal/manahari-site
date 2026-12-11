@@ -14,18 +14,22 @@ const SurgicalConsole: CaseStudy = {
     "role": "UX Design Intern, Karl Storz (Summer 2026, 3 months)",
     "domain": "Medical robotics, high-stakes surgical software",
     "problem": "Surgeons and nurses lacked a shared picture of the case during live robotic surgery, and couldn’t tell which arm was throwing an error.",
-    "impact": ">50% less task time in internal simulation runs of the prototype"
+    "impact": "Case setup cut from 10 to 5 minutes, with under 4 taps per person in simulation runs"
   },
   "problem": "I helped rethink how an operating-room team shares situational awareness around a robotic surgical system, so nurses and residents can understand, communicate and act without breaking the surgeon’s focus.",
   "part": "Designing a robotic surgery console interface focused on operating-room situational awareness and one-second visual checks.",
   "metrics": [
     {
-      "value": ">50%",
-      "label": "Less task-completion time in internal simulation runs of the prototype"
+      "value": "10 → 5 min",
+      "label": "Case setup time in internal simulation runs"
     },
     {
-      "value": "10 → 5 min",
-      "label": "Case setup, with fewer than 4 taps per person"
+      "value": "5–10 → <4",
+      "label": "Taps per person during setup, down from 5 to 10 clicks"
+    },
+    {
+      "value": "100+",
+      "label": "Figma components created and refined across 30+ screens"
     }
   ],
   "caveat": "Internal, exploratory simulation runs of an interactive Figma prototype, with systems engineers and fellow interns, not clinical staff. An early usability signal, not clinical or production evidence. A 12-person summative study with hospital staff was planned and paused when the program ended. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
@@ -56,7 +60,7 @@ const SurgicalConsole: CaseStudy = {
     },
     {
       "label": "Outcome",
-      "value": "A working interactive prototype with >50% less task time in internal simulation runs, and one unified component system"
+      "value": "A working interactive prototype cutting case setup from 10 to 5 minutes (under 4 taps per person) in internal simulation runs, plus 100+ Figma components"
     }
   ],
   "sections": [
@@ -983,12 +987,12 @@ const SurgicalConsole: CaseStudy = {
           "type": "stats",
           "items": [
             {
-              "term": ">50%",
-              "text": "less task-completion time across the three tasks"
+              "term": "10 → 5 min",
+              "text": "case setup time across parallel setup tasks in internal simulation runs"
             },
             {
-              "term": "10 → 5 min",
-              "text": "case setup, with fewer than 4 taps per person instead of 5 to 10 clicks"
+              "term": "5–10 → <4",
+              "text": "taps per person instead of 5 to 10 sequential clicks"
             }
           ]
         }
@@ -1064,7 +1068,7 @@ const SurgicalConsole: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "The >50% is an early signal from internal simulation runs. It isn’t clinical or production evidence."
+          "text": "These times and tap counts are an early signal from internal simulation runs. They aren’t clinical or production evidence."
         }
       ]
     },
@@ -1178,13 +1182,17 @@ const KuBrand: CaseStudy = {
     "role": "UX Designer & Front-End Developer",
     "domain": "Design systems, university web platform (50,000+ people)",
     "problem": "Brand guidelines sat in PDFs and old pages, so communicators skipped the brand site and asked central marketing instead.",
-    "impact": "One brand hub for 20+ departments, and fewer routine asset requests to central marketing (reported, not measured)"
+    "impact": "One brand hub for 20+ departments, and ~1 minute longer page visits across KU sites after IA updates"
   },
   "problem": "KU had brand guidelines, but people couldn’t find them, so they asked central marketing for every logo and hex code.",
   "metrics": [
     {
       "value": "20+",
       "label": "Departments and units pointed to one brand hub"
+    },
+    {
+      "value": "~1 min",
+      "label": "Longer page visits across KU sites after navigation and IA updates"
     },
     {
       "value": "17",
@@ -1764,7 +1772,7 @@ const KuBrand: CaseStudy = {
   years: "2022 to 2025",
   accent: "#0051BA",
   cover: I("ku-brand-01-ff9ed1298f.webp", 2200, 942, "The KU Brand Center home page hero, with the Campanile against the sky and the brand grid over it"),
-  card: I("card-ku-brand.webp", 2000, 856, "The Campanile against a blue sky inside the KU brand grid"),
+  card: I("ku-brand-05-flat.webp", 992, 1086, "High-fidelity KU Brand Center home page with navigation, hero, and brand guidelines"),
 };
 
 const Asians: CaseStudy = {
@@ -2563,20 +2571,20 @@ const Esri: CaseStudy = {
     "role": "UI/UX Design & Front-End Intern",
     "domain": "Developer tooling, design system documentation",
     "problem": "Each Calcite component variant lived in its own HTML file, so developers clicked in and out of pages to compare them.",
-    "impact": "50%+ less time to find content and 50%+ fewer clicks per variant check, in A/B tests against the old docs"
+    "impact": "Users found component variants within 5 seconds instead of nearly a minute, in A/B tests against the old docs"
   },
   "problem": "Esri’s designers and developers had no single website to check how a component behaves, how to use it, or what code to copy.",
   "metrics": [
     {
-      "value": "50%+",
-      "label": "Less time to find content, and fewer clicks per variant check, in A/B tests"
+      "value": "5 sec vs. ~1 min",
+      "label": "To find a component variant in A/B tests against the old docs"
     },
     {
       "value": "20+",
       "label": "Designers and developers"
     }
   ],
-  "caveat": "Both 50%+ figures come from moderated A/B tests with internal designers and developers, comparing the old docs (single-variant HTML files) with my design: one timed how long people took to find content, the other counted clicks per variant check. To follow privacy and NDA rules, I generalized internal metrics and unreleased component specs.",
+  "caveat": "Moderated A/B tests with internal designers and developers compared the old single-variant HTML files against my redesign. To follow privacy and NDA rules, I generalized internal component specs.",
   "spec": [
     {
       "label": "Product",
@@ -2912,12 +2920,12 @@ const Esri: CaseStudy = {
           "after": "New site",
           "items": [
             {
-              "term": "50%+ less time to find content",
-              "text": "Reorganized pages and a clearer hierarchy helped people find specs and code snippets faster, timed in A/B tests against the old docs."
+              "term": "5 sec vs. ~1 min to find component variants",
+              "text": "Reorganized pages and a clearer hierarchy helped people find component variants in seconds instead of nearly a minute, timed in A/B tests against the old docs."
             },
             {
-              "term": "50%+ fewer clicks per variant check",
-              "text": "With every variant on one page, comparing them no longer took a two-click round trip to another file."
+              "term": "No back-and-forth clicks between files",
+              "text": "With every variant on one page, comparing them no longer took opening a file, going back, and opening another variation."
             }
           ]
         }

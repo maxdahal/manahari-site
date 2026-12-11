@@ -30,7 +30,7 @@ export function ArtDialog({ items, title, note }: { items: Art[]; title: string;
       <div className="about-mini">
         <h2 className="h2" id="art-h">{title}<span className="h-dot">.</span></h2>
         <p className="about-lede">{note}</p>
-        <button type="button" className="btn btn--line" aria-haspopup="dialog" onClick={open}>
+        <button type="button" className="btn btn--primary" aria-haspopup="dialog" onClick={open}>
           See my artwork ({items.length} pieces)
         </button>
       </div>

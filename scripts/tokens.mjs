@@ -14,16 +14,16 @@ export const scales={primary:P,neutral:N,redline:R,green:G};
 // crisp #FFFFFF light canvas + #F5F5F7 grouped cards, #1C1C1E dark canvas + #262629 cards.
 // Every pair passes WCAG AA in light and dark via check-contrast.mjs.
 export const light={
-  background:'#FFFFFF', foreground:'#1D1D1F', card:'#F5F5F7', 'card-foreground':'#1D1D1F', popover:'#FFFFFF', 'popover-foreground':'#1D1D1F',
-  primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#E5F1FF', 'secondary-foreground':'#0055B3',
-  muted:'#F5F5F7', 'muted-foreground':'#6E6E73', accent:'#E5F1FF', 'accent-foreground':'#0055B3',
-  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#D2D2D7', input:'#86868B', ring:'#0071E3', link:'#0066CC', error:'#D70015',
-  redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#30D158', 'green-text':'#0066CC'};
+  background:'#FAF8F6', foreground:'#18181B', card:'#FFFFFF', 'card-foreground':'#18181B', popover:'#FFFFFF', 'popover-foreground':'#18181B',
+  primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#EAF3FF', 'secondary-foreground':'#0052AD',
+  muted:'#F2EEE9', 'muted-foreground':'#5F5D64', accent:'#EAF3FF', 'accent-foreground':'#0052AD',
+  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#E7E2DC', input:'#7A787F', ring:'#0071E3', link:'#0062C4', error:'#D70015',
+  redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#30D158', 'green-text':'#0062C4'};
 export const dark={
-  background:'#1C1C1E', foreground:'#F5F5F7', card:'#262629', 'card-foreground':'#F5F5F7', popover:'#2C2C2E', 'popover-foreground':'#F5F5F7',
+  background:'#141416', foreground:'#F5F5F7', card:'#1F1F23', 'card-foreground':'#F5F5F7', popover:'#242429', 'popover-foreground':'#F5F5F7',
   primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#123354', 'secondary-foreground':'#8CC4FF',
-  muted:'#262629', 'muted-foreground':'#98989D', accent:'#123354', 'accent-foreground':'#8CC4FF',
-  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#38383A', input:'#7C7C80', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
+  muted:'#25252A', 'muted-foreground':'#A1A1AA', accent:'#123354', 'accent-foreground':'#8CC4FF',
+  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#2F2F35', input:'#7C7C85', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
   redline:R[400], 'redline-foreground':'#000000', 'redline-text':R[300], green:'#30D158', 'green-text':'#4DA3FF'};
 // pairs from the skill's verification checklist: [fg, bg, min, label]
 export const pairs=()=>[

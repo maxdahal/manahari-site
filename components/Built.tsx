@@ -23,10 +23,13 @@ const ITEMS: { title: string; meta: string; text: string; href: string; cta: str
 export function Built() {
   return (
     <section className="wrap built" id="built" aria-labelledby="built-h">
-      <h2 className="h2" id="built-h">Things I’ve built<span className="h-dot">.</span></h2>
+      <header className="sec-head">
+        <h2 className="h2" id="built-h">Things I’ve built<span className="h-dot">.</span></h2>
+        <p className="sec-head__sub">Side projects designed and shipped on my own.</p>
+      </header>
       <ul className="built__list">
         {ITEMS.map((it) => (
-          <li key={it.title} className="built__item">
+          <li key={it.title} className="built__item built__card">
             <div className="built__text">
               <h3 className="built__title">{it.title}</h3>
               <p className="built__meta">{it.meta}</p>
@@ -39,7 +42,7 @@ export function Built() {
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
-                <a className="btn btn--line built__go" href={it.href} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn--soft built__go" href={it.href} target="_blank" rel="noopener noreferrer">
                   {it.cta}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
                   <span className="sr-only"> (opens in a new tab)</span>

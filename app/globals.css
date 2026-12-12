@@ -2481,15 +2481,24 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 .wx-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.4vw, 28px);
+  gap: clamp(32px, 3.8vw, 48px) clamp(26px, 3vw, 40px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.wx-card { display: flex; }
+.wx-card { display: flex; flex-direction: column; gap: 10px; }
+:root body .wx-card__num:not(#_) {
+  padding-left: 6px;
+  font-size: var(--type-heading) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  color: var(--color-link);
+  font-variant-numeric: tabular-nums;
+}
 .wx-card__link {
   display: flex;
   flex-direction: column;
+  flex: 1;
   width: 100%;
   padding: 10px;
   border-radius: 20px;
@@ -2528,7 +2537,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 10px 8px;
+  padding: 18px 12px 10px;
 }
 .wx-card__info { min-width: 0; }
 .wx-card__title { margin: 0; color: var(--color-foreground); }

@@ -25,6 +25,7 @@ export function WorkIndex({ items }: { items: IndexCase[] }) {
       <ol className="wx-grid">
         {items.map((c, i) => (
           <li key={c.slug} className="wx-card">
+            <span className="wx-card__num" aria-hidden="true">{i + 1}.</span>
             <Link prefetch={false} href={`/work/${c.slug}`} className="wx-card__link">
               <div className={`wx-card__media${c.contain ? " is-contain" : ""}${c.topCrop ? " is-top" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

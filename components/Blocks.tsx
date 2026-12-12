@@ -8,6 +8,9 @@ import { Anatomy } from "./Anatomy";
 import { RouteDemo } from "./RouteDemo";
 import { Ladder, Compare, Phases, Bars, Cuts, Tree, Chain, Concepts, KuTokens, Owners, Todo } from "./Viz";
 import { KuSandbox } from "./KuSandbox";
+import { CalciteSandbox } from "./CalciteSandbox";
+import { CaseSetupDemo } from "./CaseSetupDemo";
+import { LunaEditorProto } from "./LunaEditorProto";
 import { Frame } from "./Frame";
 
 /* The v1 captures were drawn as rounded cards on a near-white page, so about
@@ -230,6 +233,12 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             return <ArmFinder key={i} />;
           case "kusandbox":
             return <KuSandbox key={i} />;
+          case "calcitesandbox":
+            return <CalciteSandbox key={i} />;
+          case "casesetup":
+            return <CaseSetupDemo key={i} />;
+          case "lunaeditor":
+            return <LunaEditorProto key={i} />;
           case "armpanel":
             return (
               <div key={i} style={{ maxWidth: 620, paddingTop: 36 }}>

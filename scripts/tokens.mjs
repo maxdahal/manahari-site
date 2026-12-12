@@ -14,11 +14,11 @@ export const scales={primary:P,neutral:N,redline:R,green:G};
 // crisp #FFFFFF light canvas + #F5F5F7 grouped cards, #1C1C1E dark canvas + #262629 cards.
 // Every pair passes WCAG AA in light and dark via check-contrast.mjs.
 export const light={
-  background:'#FAF8F6', foreground:'#18181B', card:'#FFFFFF', 'card-foreground':'#18181B', popover:'#FFFFFF', 'popover-foreground':'#18181B',
-  primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#EAF3FF', 'secondary-foreground':'#0052AD',
-  muted:'#F2EEE9', 'muted-foreground':'#5F5D64', accent:'#EAF3FF', 'accent-foreground':'#0052AD',
-  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#E7E2DC', input:'#7A787F', ring:'#0071E3', link:'#0062C4', error:'#D70015',
-  redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#30D158', 'green-text':'#0062C4'};
+  background:'#F3F1EC', foreground:'#141417', card:'#FFFFFF', 'card-foreground':'#141417', popover:'#FFFFFF', 'popover-foreground':'#141417',
+  primary:'#0066CC', 'primary-foreground':'#FFFFFF', 'primary-hover':'#004FA3', secondary:'#C7DFFF', 'secondary-foreground':'#003A80',
+  muted:'#E6E2DA', 'muted-foreground':'#4E4C53', accent:'#C7DFFF', 'accent-foreground':'#003A80',
+  destructive:'#C40014', 'destructive-foreground':'#FFFFFF', border:'#D8D3CA', input:'#6B6970', ring:'#0066CC', link:'#0056B3', error:'#C40014',
+  redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#249F47', 'green-text':'#0056B3'};
 export const dark={
   background:'#141416', foreground:'#F5F5F7', card:'#1F1F23', 'card-foreground':'#F5F5F7', popover:'#242429', 'popover-foreground':'#F5F5F7',
   primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#123354', 'secondary-foreground':'#8CC4FF',

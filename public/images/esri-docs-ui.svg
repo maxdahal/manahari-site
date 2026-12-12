@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 694" width="1080" height="694" fill="none">
+  <!-- Window frame -->
+  <rect width="1080" height="694" rx="16" fill="#111318"/>
+  <!-- Top browser / app header -->
+  <rect width="1080" height="54" rx="16" fill="#181B22"/>
+  <rect y="38" width="1080" height="16" fill="#181B22"/>
+  <line x1="0" y1="54" x2="1080" y2="54" stroke="#262B36" stroke-width="1"/>
+  <circle cx="28" cy="27" r="5.5" fill="#323846"/>
+  <circle cx="46" cy="27" r="5.5" fill="#323846"/>
+  <circle cx="64" cy="27" r="5.5" fill="#323846"/>
+  <text x="96" y="32" fill="#E5E7EB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Calcite Design System</text>
+  <rect x="268" y="16" width="84" height="22" rx="11" fill="#1E293B"/>
+  <text x="310" y="31" text-anchor="middle" fill="#60A5FA" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600">Internal Docs</text>
+  <!-- Search box -->
+  <rect x="816" y="13" width="236" height="28" rx="8" fill="#111318" stroke="#2A303D" stroke-width="1"/>
+  <text x="832" y="31" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Search components...</text>
+
+  <!-- Left Sidebar -->
+  <rect x="0" y="54" width="218" height="640" fill="#14171D"/>
+  <line x1="218" y1="54" x2="218" y2="694" stroke="#262B36" stroke-width="1"/>
+  <text x="24" y="88" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">COMPONENTS</text>
+  <rect x="14" y="102" width="190" height="36" rx="8" fill="#0071E3" fill-opacity="0.18"/>
+  <rect x="14" y="110" width="3" height="20" rx="1.5" fill="#4DA3FF"/>
+  <text x="30" y="125" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600">Button</text>
+  <text x="30" y="163" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Alert</text>
+  <text x="30" y="199" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Chip</text>
+  <text x="30" y="235" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Input</text>
+  <text x="30" y="271" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Modal</text>
+  <text x="30" y="307" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Notice</text>
+  <text x="30" y="343" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Tabs</text>
+  <text x="24" y="400" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">FOUNDATIONS</text>
+  <text x="30" y="432" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Color tokens</text>
+  <text x="30" y="468" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Typography</text>
+  <text x="30" y="504" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Accessibility</text>
+
+  <!-- Main Content Area -->
+  <!-- Title + Tag + Design/Code Toggle -->
+  <text x="254" y="102" fill="#F9FAFB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700">Button</text>
+  <rect x="352" y="81" width="122" height="26" rx="6" fill="#1C212B" stroke="#2D3442"/>
+  <text x="413" y="98" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, Menlo, monospace" font-size="12">&lt;calcite-button&gt;</text>
+
+  <!-- Segmented Design | Code toggle -->
+  <rect x="852" y="76" width="192" height="36" rx="18" fill="#1C212B" stroke="#2A303D"/>
+  <rect x="856" y="80" width="92" height="28" rx="14" fill="#0071E3"/>
+  <text x="902" y="99" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="600">Design</text>
+  <text x="994" y="99" text-anchor="middle" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Code</text>
+
+  <!-- Live Interactive Preview Card -->
+  <rect x="254" y="130" width="790" height="206" rx="14" fill="#181C24" stroke="#272D3A"/>
+  <!-- Variant controls bar -->
+  <rect x="254" y="130" width="790" height="44" rx="14" fill="#1D222C"/>
+  <rect x="254" y="158" width="790" height="16" fill="#1D222C"/>
+  <line x1="254" y1="174" x2="1044" y2="174" stroke="#272D3A"/>
+  <text x="274" y="157" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">Appearance:</text>
+  <rect x="356" y="140" width="54" height="24" rx="12" fill="#0071E3"/>
+  <text x="383" y="156" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600">Solid</text>
+  <rect x="418" y="140" width="62" height="24" rx="12" fill="#252B37"/>
+  <text x="449" y="156" text-anchor="middle" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">Outline</text>
+  <rect x="488" y="140" width="84" height="24" rx="12" fill="#252B37"/>
+  <text x="530" y="156" text-anchor="middle" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">Transparent</text>
+
+  <text x="614" y="157" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">Scale:</text>
+  <rect x="660" y="140" width="30" height="24" rx="12" fill="#252B37"/>
+  <text x="675" y="156" text-anchor="middle" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">S</text>
+  <rect x="696" y="140" width="32" height="24" rx="12" fill="#0071E3"/>
+  <text x="712" y="156" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600">M</text>
+  <rect x="734" y="140" width="30" height="24" rx="12" fill="#252B37"/>
+  <text x="749" y="156" text-anchor="middle" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">L</text>
+
+  <!-- Live component previews centered -->
+  <rect x="394" y="232" width="136" height="44" rx="8" fill="#0071E3"/>
+  <text x="462" y="259" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Save changes</text>
+
+  <rect x="550" y="232" width="128" height="44" rx="8" fill="none" stroke="#4DA3FF" stroke-width="1.5"/>
+  <text x="614" y="259" text-anchor="middle" fill="#60A5FA" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Cancel</text>
+
+  <rect x="698" y="232" width="134" height="44" rx="8" fill="#D70015"/>
+  <text x="765" y="259" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Delete layer</text>
+
+  <!-- Bottom Row: Usage Guidelines (Do / Don't) + Copyable Code Snippet -->
+  <!-- Do / Don't card -->
+  <rect x="254" y="356" width="384" height="162" rx="14" fill="#181C24" stroke="#272D3A"/>
+  <text x="274" y="386" fill="#F3F4F6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600">Usage guidelines</text>
+  <rect x="274" y="402" width="164" height="96" rx="10" fill="#13261E" stroke="#1E4D36"/>
+  <circle cx="292" cy="422" r="5" fill="#30D158"/>
+  <text x="304" y="426" fill="#86EFAC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">Do</text>
+  <text x="288" y="452" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">Use one solid primary</text>
+  <text x="288" y="470" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">action per view.</text>
+
+  <rect x="452" y="402" width="166" height="96" rx="10" fill="#2A161A" stroke="#5C232B"/>
+  <circle cx="470" cy="422" r="5" fill="#FF6961"/>
+  <text x="482" y="426" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600">Don’t</text>
+  <text x="466" y="452" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">Stack multiple solid</text>
+  <text x="466" y="470" fill="#D1D5DB" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">buttons side by side.</text>
+
+  <!-- Code snippet card -->
+  <rect x="656" y="356" width="388" height="162" rx="14" fill="#181C24" stroke="#272D3A"/>
+  <text x="676" y="386" fill="#F3F4F6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600">Code snippet</text>
+  <rect x="966" y="368" width="60" height="24" rx="12" fill="#0071E3" fill-opacity="0.22"/>
+  <text x="996" y="384" text-anchor="middle" fill="#60A5FA" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600">Copy</text>
+  <rect x="676" y="402" width="348" height="96" rx="10" fill="#101319"/>
+  <text x="692" y="430" fill="#93C5FD" font-family="ui-monospace, Menlo, monospace" font-size="12">&lt;calcite-button</text>
+  <text x="708" y="450" fill="#D1D5DB" font-family="ui-monospace, Menlo, monospace" font-size="12">appearance="solid" scale="m"</text>
+  <text x="708" y="470" fill="#D1D5DB" font-family="ui-monospace, Menlo, monospace" font-size="12">kind="brand"&gt;Save changes</text>
+  <text x="692" y="490" fill="#93C5FD" font-family="ui-monospace, Menlo, monospace" font-size="12">&lt;/calcite-button&gt;</text>
+
+  <!-- API Properties strip -->
+  <rect x="254" y="538" width="790" height="122" rx="14" fill="#181C24" stroke="#272D3A"/>
+  <text x="274" y="568" fill="#F3F4F6" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="600">Component properties (StencilJS API)</text>
+  <text x="274" y="600" fill="#93C5FD" font-family="ui-monospace, Menlo, monospace" font-size="12">appearance</text>
+  <text x="410" y="600" fill="#9CA3AF" font-family="ui-monospace, Menlo, monospace" font-size="12">"solid" | "outline" | "transparent"</text>
+  <text x="740" y="600" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Matches Figma variant property</text>
+  <line x1="274" y1="616" x2="1024" y2="616" stroke="#242936"/>
+  <text x="274" y="640" fill="#93C5FD" font-family="ui-monospace, Menlo, monospace" font-size="12">scale</text>
+  <text x="410" y="640" fill="#9CA3AF" font-family="ui-monospace, Menlo, monospace" font-size="12">"s" | "m" | "l"</text>
+  <text x="740" y="640" fill="#9CA3AF" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Controls height and font size</text>
+</svg>

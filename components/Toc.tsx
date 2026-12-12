@@ -40,7 +40,7 @@ export function Toc({ acts }: { acts: Act[] }) {
     const update = () => {
       frame = 0;
       if (target) return;
-      const line = headerOffset() + 8;
+      const line = headerOffset() + 36;
       let current = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -80,6 +80,7 @@ export function Toc({ acts }: { acts: Act[] }) {
     { id: a.id, title: a.title, level: 0 as const, tryId: a.parts.find((p) => p.play)?.id },
     ...(a.id === openAct && a.parts.length > 1 ? a.parts.map((p) => ({ id: p.id, title: p.title, level: 1 as const, play: p.play })) : []),
   ]);
+  const singlePartActs = new Set(acts.filter((a) => a.parts.length <= 1).map((a) => a.id));
   const order = ids.indexOf(active);
   const read = (id: string) => ids.indexOf(id) <= order;
 
@@ -167,7 +168,7 @@ export function Toc({ acts }: { acts: Act[] }) {
                 data-level={it.level}
                 data-read={read(it.id) ? "true" : undefined}
                 data-open={!it.level && openAct === it.id ? "true" : undefined}
-                aria-current={(it.level ? active === it.id : openAct === it.id && active === it.id) ? "true" : undefined}
+                aria-current={(it.level ? active === it.id : openAct === it.id && (active === it.id || singlePartActs.has(it.id))) ? "true" : undefined}
               >
                 {it.title}
                 {it.play ? <span className="toc__try toc__try--in" aria-hidden="true">Try it</span> : null}

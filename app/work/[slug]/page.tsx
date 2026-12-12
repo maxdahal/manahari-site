@@ -11,7 +11,7 @@ import type { Block } from "@/content/types";
 
 /* a part with no image and little text gets less air above it */
 const isShort = (blocks: Block[]) =>
-  blocks.every((b) => !["figure", "gallery", "split", "stages", "armpanel", "kusandbox", "versions"].includes(b.type)) &&
+  blocks.every((b) => !["figure", "gallery", "split", "stages", "armpanel", "kusandbox", "calcitesandbox", "casesetup", "lunaeditor", "versions"].includes(b.type)) &&
   JSON.stringify(blocks).length < 900;
 
 /* the facts that stay in the sidebar; the rest sit under the numbers */
@@ -40,7 +40,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     if (last && last.title === s.stage) last.parts.push(s);
     else acts.push({ id: `act-${acts.length + 1}`, title: s.stage, parts: [s] });
   }
-  const toc = [...acts.map((a) => ({ id: a.id, title: a.title, parts: a.parts.map((p) => ({ id: p.id, title: p.title, play: p.blocks.some((b) => b.type === "armpanel" || b.type === "kusandbox") })) })), { id: "takeaways", title: "Takeaways", parts: [] }];
+  const toc = [...acts.map((a) => ({ id: a.id, title: a.title, parts: a.parts.map((p) => ({ id: p.id, title: p.title, play: p.blocks.some((b) => b.type === "armpanel" || b.type === "kusandbox" || b.type === "calcitesandbox" || b.type === "lunaeditor") })) })), { id: "takeaways", title: "Takeaways", parts: [] }];
 
   return (
     <>

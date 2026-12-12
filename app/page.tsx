@@ -37,7 +37,7 @@ export default function Home() {
 
         <WorkIndex
           items={HOME_ORDER.map((slug) => cases.find((c) => c.slug === slug)!).map((c) => {
-            const pic = c.slug === "surgical-console" ? c.cover : c.card ?? c.cover;
+            const pic = c.card ?? c.cover;
             const copy = CARD_COPY[c.slug] ?? { summary: c.short, tag: "Case Study" };
             return {
               slug: c.slug,
@@ -48,8 +48,8 @@ export default function Home() {
               summary: copy.summary,
               tag: copy.tag,
               pic: { src: pic.src, w: pic.w, h: pic.h },
-              contain: pic.src.endsWith(".svg") || c.slug === "esri",
-              topCrop: c.slug === "ku-brand",
+              contain: c.slug === "luminary",
+              topCrop: c.slug === "ku-brand" || c.slug === "esri",
             };
           })}
         />

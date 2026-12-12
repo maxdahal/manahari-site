@@ -11,8 +11,8 @@ const LOGOS = [
   "AppTeamCarolina",
 ];
 
-/* Centered, airy editorial hero on the warm canvas so the headline, actions,
-   experience strip, and visual case studies breathe cleanly above the fold. */
+/* Centered, airy editorial hero. Lets the real UI-first case study cards
+   directly below carry the visual showcase without duplicating them. */
 export function HeroStage({ status, resume }: { status: string; resume: string }) {
   const root = useRef<HTMLElement>(null);
 
@@ -51,12 +51,13 @@ export function HeroStage({ status, resume }: { status: string; resume: string }
           </a>
           <a className="btn btn--soft" href="#work">See case studies</a>
         </div>
-        <ul className="hero-logos" aria-label="Organizations I have worked with">
-          {LOGOS.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
       </div>
+
+      <ul className="hero-logos" aria-label="Organizations I have worked with">
+        {LOGOS.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
     </section>
   );
 }

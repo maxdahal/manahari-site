@@ -41,12 +41,30 @@ export function ScrollFx() {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const els = gsap.utils.toArray<HTMLElement>(REVEAL).filter((e) => !e.closest(".rail, .hstage, .ws"));
+      let onJump: (() => void) | null = null;
       if (els.length) {
-        gsap.set(els, { opacity: 0, y: 36 });
+        const show = (batch: Element[]) =>
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out", stagger: 0.05, overwrite: true });
+        gsap.set(els, { opacity: 0, y: 24 });
         ScrollTrigger.batch(els, {
-          start: "top 88%",
+          start: "top 96%",
           once: true,
-          onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: 0.08, overwrite: true }),
+          onEnter: show,
+          onEnterBack: show,
+        });
+        const revealVisible = () => {
+          const vh = window.innerHeight;
+          const ready = els.filter((el) => el.getBoundingClientRect().top <= vh * 1.15);
+          if (ready.length) gsap.to(ready, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", overwrite: true });
+        };
+        onJump = () => {
+          window.setTimeout(revealVisible, 120);
+          window.setTimeout(revealVisible, 520);
+        };
+        window.addEventListener("site:jump", onJump);
+        requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          revealVisible();
         });
       }
 
@@ -58,6 +76,7 @@ export function ScrollFx() {
 
       // anything revealed later changes layout below it; keep triggers honest
       requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => { if (onJump) window.removeEventListener("site:jump", onJump); };
     });
     return () => mm.revert();
   }, [path]);

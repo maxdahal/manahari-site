@@ -19,12 +19,27 @@ export function headerOffset() {
   return h + gap;
 }
 
+let settleTimer = 0;
+
 function jumpTo(id: string, smooth: boolean) {
   const el = document.getElementById(id);
   if (!el) return false;
-  const y = el.getBoundingClientRect().top + window.scrollY - headerOffset();
+  clearTimeout(settleTimer);
+  const measure = () => el.getBoundingClientRect().top + window.scrollY - headerOffset() + 2;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: Math.max(0, y), behavior: smooth && !reduce ? "smooth" : "auto" });
+  const useSmooth = smooth && !reduce;
+  window.scrollTo({ top: Math.max(0, measure()), behavior: useSmooth ? "smooth" : "auto" });
+  if (useSmooth) {
+    /* Lazy images above the target can shift layout mid-scroll; snap cleanly once settled */
+    settleTimer = window.setTimeout(() => {
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+      const diff = targetEl.getBoundingClientRect().top - headerOffset();
+      if (Math.abs(diff) > 10) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + diff + 2), behavior: "auto" });
+      }
+    }, 620);
+  }
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });
   return true;

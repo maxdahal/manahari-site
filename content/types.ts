@@ -60,6 +60,12 @@ export type Block =
   | { type: "armfinder" }
   /* KU color sandbox: contrast-check any two Brand Center colors */
   | { type: "kusandbox" }
+  /* Esri Calcite one-page component docs interactive prototype */
+  | { type: "calcitesandbox" }
+  /* Luna: interactive parallel case setup & 3-state Start Case prototype */
+  | { type: "casesetup" }
+  /* Luna: 6-region annotated wireframe & live annotation console prototype */
+  | { type: "lunaeditor" }
   /* numbers inside a section: the value, and what it counts */
   | { type: "stats"; items: { term: string; text: string }[] }
   | { type: "link"; text: string; href: string }

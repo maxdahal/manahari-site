@@ -635,6 +635,9 @@ const SurgicalConsole: CaseStudy = {
           "caption": "Schematic. Only the totals and the click counts were measured."
         },
         {
+          "type": "casesetup"
+        },
+        {
           "type": "pairs",
           "items": [
             {
@@ -921,7 +924,10 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I built a prototype in Figma to check annotation mode, tap target size and how views switch."
+          "text": "I mapped the console into six fixed regions based on reach frequency and one-second visual checks, then built an interactive prototype in Figma to test annotation mode, glove-sized targets, selective wall mirroring, and hardware alert priority."
+        },
+        {
+          "type": "lunaeditor"
         },
         {
           "type": "gallery",
@@ -932,14 +938,14 @@ const SurgicalConsole: CaseStudy = {
               "w": 1600,
               "h": 900,
               "alt": "Wireframe of the live video editor",
-              "caption": "Wireframe."
+              "caption": "Early six-region wireframe mapping the live feed, timeline, and bottom toolbar."
             },
             {
               "src": "/images/console-01-7142ae9c81.webp",
               "w": 1600,
               "h": 900,
               "alt": "Prototype of the live video editor in annotation mode",
-              "caption": "Prototype."
+              "caption": "High-fidelity Figma prototype in annotation mode with numbered pins and measurement."
             }
           ]
         }
@@ -1166,7 +1172,7 @@ const SurgicalConsole: CaseStudy = {
       "text": "My early screens showed every tool. Showing only the action that matters now is what made the prototype faster."
     }
   ],
-  actions: [{ label: "Try the glance test", href: "#arm-sandbox", play: true }, { label: "See the early sketches", href: "#arm-status" }],
+  actions: [{ label: "Try the glance test", href: "#arm-sandbox", play: true }, { label: "Try the console prototype", href: "#wireframe-to-prototype", play: true }, { label: "Parallel case setup", href: "#case-setup" }],
   years: "2026",
   accent: "#13B3B9",
   cover: I("console-01-7142ae9c81.webp", 1600, 900, "The live video editor in annotation mode, with numbered pins and a 3.27 cm measurement on the feed"),
@@ -1771,7 +1777,7 @@ const KuBrand: CaseStudy = {
   actions: [{ label: "Play with KU colors", href: "#color-sandbox", play: true }, { label: "Visit brand.ku.edu", href: "https://brand.ku.edu" }],
   years: "2022 to 2025",
   accent: "#0051BA",
-  cover: I("ku-brand-01-ff9ed1298f.webp", 2200, 942, "The KU Brand Center home page hero, with the Campanile against the sky and the brand grid over it"),
+  cover: I("ku-brand-05-flat.webp", 992, 1086, "High-fidelity KU Brand Center home page with navigation, hero, and brand guidelines"),
   card: I("ku-brand-05-flat.webp", 992, 1086, "High-fidelity KU Brand Center home page with navigation, hero, and brand guidelines"),
 };
 
@@ -2585,6 +2591,13 @@ const Esri: CaseStudy = {
     }
   ],
   "caveat": "Moderated A/B tests with internal designers and developers compared the old single-variant HTML files against my redesign. To follow privacy and NDA rules, I generalized internal component specs.",
+  "actions": [
+    {
+      "label": "Try the one-page docs",
+      "href": "#calcite-sandbox",
+      "play": true
+    }
+  ],
   "spec": [
     {
       "label": "Product",
@@ -2779,6 +2792,20 @@ const Esri: CaseStudy = {
       ]
     },
     {
+      "id": "calcite-sandbox",
+      "stage": "System architecture & information layout",
+      "title": "Try the one-page docs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Switch between Design and Code, change Appearance, Kind, or Scale, and copy the matching snippet on one page."
+        },
+        {
+          "type": "calcitesandbox"
+        }
+      ]
+    },
+    {
       "id": "decision-1",
       "stage": "Key design decisions & technical execution",
       "title": "Decision 1: Separating design guidance from code specs",
@@ -2949,7 +2976,7 @@ const Esri: CaseStudy = {
   "part": "Bringing Calcite’s web component docs and StencilJS API reference onto one page per component, so developers stop clicking back and forth.",
   years: "2021",
   accent: "#007AC2",
-  cover: I("card-esri.png", 1080, 694, "The four regions of a Calcite component documentation page"),
+  cover: I("esri-docs-ui.svg", 1080, 694, "One-page Calcite component documentation UI showing sidebar navigation, Design and Code toggle, live button previews, Do and Don’t guidelines, code snippet, and API properties"),
 };
 
 /* Luminary: still in development and under NDA, so the screens are our own

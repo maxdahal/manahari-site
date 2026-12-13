@@ -90,7 +90,7 @@ export function RoleRoom() {
           <p className={`roomviz__mode${r.mode === "Has time to read" ? " is-read" : ""}`}>{r.mode}</p>
         </div>
       </div>
-      <figcaption>Schematic, not to scale. Pick a role to see where they stand and what they look at.</figcaption>
+      <figcaption>Schematic. Pick a role to see where they stand and what they look at.</figcaption>
     </figure>
   );
 }

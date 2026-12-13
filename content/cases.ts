@@ -16,7 +16,7 @@ const SurgicalConsole: CaseStudy = {
     "problem": "Surgeons and nurses lacked a shared picture of the case during live robotic surgery, and couldn’t tell which arm was throwing an error.",
     "impact": "Case setup cut from 10 to 5 minutes, with under 4 taps per person in simulation runs"
   },
-  "problem": "I helped rethink how an operating-room team shares situational awareness around a robotic surgical system, so nurses and residents can understand, communicate and act without breaking the surgeon’s focus.",
+  "problem": "During live robotic surgery, staff couldn’t tell which arm was throwing an error, and case setup ran one person at a time. I helped rethink the console so the whole operating room shares one picture without breaking the surgeon’s focus.",
   "part": "Designing a robotic surgery console interface focused on operating-room situational awareness and one-second visual checks.",
   "metrics": [
     {
@@ -32,7 +32,7 @@ const SurgicalConsole: CaseStudy = {
       "label": "Figma components created and refined across 30+ screens"
     }
   ],
-  "caveat": "Internal, exploratory simulation runs of an interactive Figma prototype, with systems engineers and fellow interns, not clinical staff. An early usability signal, not clinical or production evidence. A 12-person summative study with hospital staff was planned and paused when the program ended. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
+  "caveat": "Internal simulation runs of an interactive Figma prototype with systems engineers and fellow interns. No clinical staff took part, so the numbers are an early signal only. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
   "spec": [
     {
       "label": "Organization",
@@ -40,7 +40,7 @@ const SurgicalConsole: CaseStudy = {
     },
     {
       "label": "Role",
-      "value": "UX Design Intern (3 months)"
+      "value": "UX Design Intern"
     },
     {
       "label": "Timeline",
@@ -57,10 +57,6 @@ const SurgicalConsole: CaseStudy = {
     {
       "label": "Platform",
       "value": "Console primary display, secondary touch display, tablet and wall display"
-    },
-    {
-      "label": "Outcome",
-      "value": "A working interactive prototype cutting case setup from 10 to 5 minutes (under 4 taps per person) in internal simulation runs, plus 100+ Figma components"
     }
   ],
   "sections": [
@@ -70,19 +66,8 @@ const SurgicalConsole: CaseStudy = {
       "title": "The short version",
       "blocks": [
         {
-          "type": "split",
-          "text": "Luna is the operating system for a robotic surgery console. During a case, the surgeon, two nurses and a biomed engineer work around it from different places, and each sees a different slice of the same surgery.",
-          "img": {
-            "src": "/images/card-console.webp",
-            "w": 1100,
-            "h": 619,
-            "alt": "The Luna live camera feed editor: numbered pins and a measurement on the video, a timeline, and one labeled tool bar"
-          },
-          "caption": "The live camera feed editor."
-        },
-        {
           "type": "p",
-          "text": "I designed three connected parts so the whole room shares one picture: arm status, the live camera feed editor and live annotation. I also redesigned case setup so the team can start sooner."
+          "text": "Luna is the operating system for a robotic surgery console. The surgeon, two nurses and a biomed engineer work around it from different places, each seeing a different slice of the same surgery. I designed arm status, case setup, the live camera feed editor and live annotation so the whole room shares one picture."
         }
       ]
     },
@@ -93,7 +78,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I was a UX design intern for three months, working with one design mentor, one clinical supervisor, systems engineers and fellow interns."
+          "text": "Engineering built some of these designs; which ones is under NDA."
         },
         {
           "type": "owners",
@@ -122,10 +107,6 @@ const SurgicalConsole: CaseStudy = {
               ]
             }
           ]
-        },
-        {
-          "type": "p",
-          "text": "I brought evidence and trade-offs to every review. Engineering built some of these designs; which ones is under NDA."
         }
       ]
     },
@@ -136,11 +117,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I started with a hands-on tour of the robotic hardware. Each robotic arm has two physical screens: a touchscreen on the front and a duplicate button display on the back."
-        },
-        {
-          "type": "p",
-          "text": "When an arm had a technical fault, staff struggled to tell which arm, and which panel, was throwing the error. So I set out to show each arm’s identity and error state right on the console."
+          "text": "On the hardware tour, I saw that each arm has two screens, front and back. When an arm had a fault, staff couldn’t tell which arm, or which panel, was throwing the error."
         },
         {
           "type": "armfinder"
@@ -154,11 +131,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "The brief asked for video annotation tools. I reframed the problem: how might we give the whole operating room a shared picture of what the surgeon sees, without making staff decode confusing machine states?"
-        },
-        {
-          "type": "p",
-          "text": "I pitched this to my clinical supervisor in plain words. “Video annotation” named one feature. The new goal named an outcome anyone on the team could test a design against."
+          "text": "The brief asked for video annotation tools. I reframed it: how might we give the whole room a shared picture of what the surgeon sees, without making staff decode machine states?"
         },
         {
           "type": "figure",
@@ -168,7 +141,7 @@ const SurgicalConsole: CaseStudy = {
             "h": 780,
             "alt": "Diagram of three flows. Arm status: arm alerts reach the arm panels, read by the circulating nurse. Video workspace: the recorded case, named by procedure step, reaches the gallery and editor, used by the resident. Live annotation: the surgeon’s video and numbered marks reach the wall monitor, watched by the scrub nurse. All three share one component system, one alert scale and one set of arm colors."
           },
-          "caption": "Who needs what, and where it reaches them. Each row is one part of the project."
+          "caption": "Who needs what, and where it reaches them."
         }
       ]
     },
@@ -179,14 +152,10 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "The team’s usability process referenced IEC 62366-1, the usability standard for medical devices. I mapped each role by where they stand and what they need to see."
+          "text": "Working from IEC 62366-1, the usability standard for medical devices, I mapped where each role stands and what they look at. Only the biomed engineer has time to read. Everyone else works in glances."
         },
         {
           "type": "roleroom"
-        },
-        {
-          "type": "p",
-          "text": "Only the biomed engineer has time to read dense text. Everyone else works in glances."
         }
       ]
     },
@@ -198,23 +167,14 @@ const SurgicalConsole: CaseStudy = {
         {
           "type": "split",
           "title": "Protect the surgeon’s focus",
-          "text": "I watched recordings of past surgeries and saw how short every look away from the feed was. Research on surgical reaction time supports keeping it short: in one simulated microsurgery study, reactions took about a third of a second, and the authors note that surgery “require[s] a fast reaction time” (Pfister et al., 2014). So I set one rule: every check has to work in about a second.",
+          "text": "Recordings of past surgeries showed how brief every look away from the feed was. In one simulated microsurgery study, reactions took about a third of a second. So I set one rule: every check has to work in about a second.",
           "img": {
             "src": "/images/surgical-console-05-flat.webp",
             "w": 952,
             "h": 380,
             "alt": "Diagram: a surgeon looks at the screen for one second"
           },
-          "caption": "Source: Pfister et al., “Comparison of Reaction Response Time between Hand and Foot Controlled Devices in Simulated Microsurgical Testing,” BioMed Research International, 2014."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Physical constraints",
-              "text": "A dim operating room, a bright endoscope feed, sterile barriers that limit what staff can touch, and fail-safe hardware overrides that must always win."
-            }
-          ]
+          "caption": "Source: Pfister et al., BioMed Research International, 2014."
         }
       ]
     },
@@ -232,15 +192,15 @@ const SurgicalConsole: CaseStudy = {
             },
             {
               "term": "Where is that moment?",
-              "text": "The editor handled still images only, so finding a moment meant scrubbing through an hour of footage."
+              "text": "Still images only, so finding one meant scrubbing an hour of footage."
             },
             {
               "term": "What is the surgeon pointing at?",
-              "text": "The live feed couldn’t be marked, and the surgeon couldn’t free a hand to show anyone."
+              "text": "Nobody could mark the live feed."
             },
             {
               "term": "Who goes first?",
-              "text": "Case setup ran one person at a time: about 1.5 minutes and 5 to 10 clicks each, and about 10 minutes in all."
+              "text": "Setup ran one person at a time, about 10 minutes in all."
             }
           ]
         },
@@ -270,89 +230,24 @@ const SurgicalConsole: CaseStudy = {
             }
           ],
           "cols": 1
-        },
-        {
-          "type": "p",
-          "text": "I redrew every “before” as a wireframe, since the originals showed patient video."
         }
       ]
     },
     {
       "id": "phasing",
-      "stage": "The strategy",
+      "stage": "The design",
       "title": "Crawl, walk, run",
       "blocks": [
         {
           "type": "split",
-          "text": "Engineering had limited capacity, so I planned the work in my mentor’s crawl, walk, run steps. Each step could be built on its own.",
+          "text": "With limited engineering time, I planned in my mentor’s crawl, walk, run steps: basic tools in the old layout, then annotation as its own mode, then one severity scale on every screen.",
           "img": {
-            "src": "/images/surgical-console-09-flat.webp",
+            "src": "/images/luna-crawl-walk-run.svg",
             "w": 952,
             "h": 364,
             "alt": "Diagram: three steps rising from Crawl to Walk to Run"
           },
-          "caption": ""
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Crawl",
-              "text": "Add basic pin, capture and measure tools to the old editor layout."
-            },
-            {
-              "term": "Walk",
-              "text": "Rebuild annotation as its own mode, on a structured six-region console grid."
-            },
-            {
-              "term": "Run",
-              "text": "Use one four-color severity scale and one component library on every console and service screen."
-            }
-          ]
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "What waited",
-              "text": "Post-operative AI analytics. My mentor, my clinical supervisor and I put fast controls during live surgery first."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "knowns",
-      "stage": "The strategy",
-      "title": "What we knew, what we assumed, and what we needed to validate",
-      "blocks": [
-        {
-          "type": "ladder",
-          "label": "From what we saw to what we only assumed",
-          "from": "Seen",
-          "to": "Assumed",
-          "items": [
-            {
-              "term": "Observed",
-              "text": "The hardware tour and recordings of past surgeries: short glances, arms that were hard to tell apart, alerts competing with anatomy, setup that ran one person at a time."
-            },
-            {
-              "term": "Heard from stakeholders",
-              "text": "About 20 conversations with the in-house surgeon, designers, software and hardware engineers, product managers and my clinical supervisor."
-            },
-            {
-              "term": "Engineering constraints",
-              "text": "Follow the console’s official UX documentation, keep the feed clear, and fit limited build time."
-            },
-            {
-              "term": "Design hypotheses",
-              "text": "Color, word and icon together make arm state readable in a glance. Marks on the wall display give the scrub nurse the surgeon’s view. Parallel setup is faster."
-            },
-            {
-              "term": "Unvalidated assumptions",
-              "text": "That engineers and interns in simulation runs stand in for clinical staff under pressure, that voice survives a noisy room, and that clinicians read our wording as meant."
-            }
-          ]
+          "caption": "Each step could ship on its own."
         }
       ]
     },
@@ -363,7 +258,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "Before any full screen, I wrote the rules every part would share."
+          "text": "Before any full screen, I wrote the rules every part shares."
         },
         {
           "type": "figure",
@@ -373,28 +268,24 @@ const SurgicalConsole: CaseStudy = {
             "h": 440,
             "alt": "Three states, Running, Warning and Error, each shown by color, by word, by icon, and by all three together"
           },
-          "caption": "Each state shown by color, by word, by icon, and all three together."
+          "caption": "Each state by color, by word, by icon, and all three together."
         },
         {
           "type": "pairs",
           "items": [
             {
               "term": "Severity scale",
-              "text": "Green running, amber warning, red error, grey inactive. Cyan is only for an active selection and never means severity."
+              "text": "Green running, amber warning, red error, grey inactive. Cyan only means selected."
             },
             {
               "term": "Arm identity",
-              "text": "Each physical arm has its own color, shown only as a thin bar along the top edge of its panel, so identity never competes with a warning. The colors on this page are stand-ins."
+              "text": "A thin color bar on each arm’s panel, so identity never competes with a warning."
             },
             {
               "term": "Triple encoding",
-              "text": "Every alert uses color, a text label and an icon together, so color-blind staff can read it in a dim room."
+              "text": "Color, word and icon on every alert, readable by color-blind staff in a dim room."
             }
           ]
-        },
-        {
-          "type": "p",
-          "text": "From those rules I built the parts every screen uses. Each tool has a resting state and an active state. An active tool is a solid block, actions stay outlines, and only Delete is red."
         },
         {
           "type": "gallery",
@@ -471,40 +362,6 @@ const SurgicalConsole: CaseStudy = {
               "caption": ""
             }
           ]
-        },
-        {
-          "type": "gallery",
-          "cols": 2,
-          "items": [
-            {
-              "src": "/images/console-14-53d587ef8d.svg",
-              "w": 453,
-              "h": 290,
-              "alt": "Gallery tab: All, Images and Videos on one track, shown with each one selected",
-              "caption": "Gallery tab. All, Images and Videos on one track."
-            },
-            {
-              "src": "/images/console-15-f1c113985a.svg",
-              "w": 428,
-              "h": 202,
-              "alt": "Screenshots panel, closed and open",
-              "caption": "Screenshots panel, closed and open."
-            },
-            {
-              "src": "/images/console-16-cec2e33647.svg",
-              "w": 428,
-              "h": 244,
-              "alt": "Captures panel opened as a grid of saved images and clips",
-              "caption": "Captures panel, opened as a grid of saved images and clips."
-            },
-            {
-              "src": "/images/console-17-79778c49b0.svg",
-              "w": 426,
-              "h": 604,
-              "alt": "Media popup with two saved clips, each with its procedure step and time",
-              "caption": "Media popup."
-            }
-          ]
         }
       ]
     },
@@ -514,29 +371,8 @@ const SurgicalConsole: CaseStudy = {
       "title": "Arm status: which arm, in one glance",
       "blocks": [
         {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "User problem",
-              "text": "A nurse needs to know which physical arm needs help, from across the room."
-            },
-            {
-              "term": "Legacy failure",
-              "text": "Arms were numbers in a list of identical messages, and the two screens on each arm didn’t match anything on the console."
-            },
-            {
-              "term": "Core insight",
-              "text": "Identity and state are two questions. One color can’t answer both."
-            },
-            {
-              "term": "Explored",
-              "text": "The three sketches below: a warning label on the video, the whole panel filled with the arm’s color, and a color bar with a dot and a word."
-            },
-            {
-              "term": "Shared awareness",
-              "text": "The nurse at the arm and the surgeon at the console read the same arm the same way."
-            }
-          ]
+          "type": "p",
+          "text": "Identity and state are two questions, and one color can’t answer both. I sketched three options."
         },
         {
           "type": "gallery",
@@ -569,31 +405,14 @@ const SurgicalConsole: CaseStudy = {
           "type": "split",
           "flip": true,
           "title": "Decision and trade-off",
-          "text": "I kept the arm’s color to a thin top-edge bar and showed state with a dot, a word and an icon. The cost is less arm color on screen. I made the case with pros, cons and test results, and my clinical supervisor made the call.",
+          "text": "I kept the arm’s color to a thin top bar and showed state with a dot, a word and an icon. I made the case with pros, cons and test results, and my clinical supervisor made the call.",
           "img": {
             "src": "/images/console-26-279be3c21e.webp",
             "w": 1600,
             "h": 900,
             "alt": "The instruments panel with the arm color as a bar along the top"
           },
-          "caption": "Instruments panel: the arm color shows as a plain bar along the top."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Before",
-              "text": "“Arm 2 · Force limit exceeded” in a list of identical rows."
-            },
-            {
-              "term": "After",
-              "text": "A color bar for which arm, and a dot, word and icon for its state."
-            },
-            {
-              "term": "Trade-off",
-              "text": "Less arm color on screen, for a state anyone can read in a second."
-            }
-          ]
+          "caption": "Instruments panel: the arm color is a bar along the top."
         }
       ]
     },
@@ -604,7 +423,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "Switch between the designs I tested, from the old number-only panels to the final one, and set each arm’s state. Then take the glance test: the screen shows for one second, and you pick the arm that needs help."
+          "text": "Set each arm’s state, then take the glance test: the screen shows for one second, and you pick the arm that needs help."
         },
         {
           "type": "armpanel"
@@ -618,11 +437,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "Setup ran as one sequence of same-size cards, so each person waited for the one before. I turned it into parallel workflows, and every task carries an owner tag, Bedside or Console."
-        },
-        {
-          "type": "p",
-          "text": "The old “Start Case” button stayed inactive and didn’t say why. I turned it into a three-state indicator: Tasks outstanding, Blocked (with the reason), and Ready."
+          "text": "Setup ran one person at a time. I split it into parallel tasks tagged Bedside or Console, and gave the silent Start Case button three states: tasks outstanding, blocked with the reason, and ready."
         },
         {
           "type": "figure",
@@ -636,23 +451,6 @@ const SurgicalConsole: CaseStudy = {
         },
         {
           "type": "casesetup"
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Before",
-              "text": "One person at a time: 5 to 10 clicks each, about 10 minutes."
-            },
-            {
-              "term": "After",
-              "text": "Everyone at once: fewer than 4 taps each, about 5 minutes in simulation runs."
-            },
-            {
-              "term": "Trade-off",
-              "text": "With everyone acting at once, every task has to show its owner."
-            }
-          ]
         }
       ]
     },
@@ -662,142 +460,29 @@ const SurgicalConsole: CaseStudy = {
       "title": "Live camera feed editor: capture now, find it later",
       "blocks": [
         {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "User problem",
-              "text": "The whole surgery records automatically. The surgeon needs to capture a moment without losing orientation, and a resident needs to find it later."
-            },
-            {
-              "term": "Legacy failure",
-              "text": "Still images only, filter chips, and a recording state that looked like any other."
-            }
-          ]
-        },
-        {
           "type": "split",
           "title": "Core insight",
-          "text": "Capture happens by time, and review happens by procedure step. The editor connects the two.",
+          "text": "The whole surgery records itself. People capture by time but look for a moment by procedure step, so the editor connects the two.",
           "img": {
             "src": "/images/console-20-5fb9ae48d8.webp",
             "w": 1280,
             "h": 720,
             "alt": "The new gallery with a procedures list and All, Images and Videos tabs"
           },
-          "caption": "The gallery. Procedures on the left, one track for All, Images and Videos."
+          "caption": "The gallery, sorted by procedure step."
         },
         {
           "type": "split",
           "flip": true,
           "title": "Interaction",
-          "text": "Six named regions, placed by how often people look and reach. The feed stays clear, and the tool bar is sized for gloves. The surgeon can do by voice anything someone else does by hand (voice existed only in the prototype).",
+          "text": "Six regions, placed by how often people look and reach. The feed stays clear, every tool sits in one labeled bar sized for gloves, and recording dims the markup tools.",
           "img": {
             "src": "/images/console-21-d36600b9b3.webp",
             "w": 1920,
             "h": 1080,
             "alt": "The live video editor with a back button and breadcrumb at the top, numbered pins and a measurement on the feed, a timeline below, and one tool bar at the bottom"
           },
-          "caption": "The editor. Nothing permanent sits on the feed; the timeline and tool bar sit below it."
-        },
-        {
-          "type": "decisions",
-          "items": [
-            {
-              "title": "Captures in a corner player",
-              "text": "A compact thumbnail player in the bottom-right corner.",
-              "instead": "a sliding drawer that pushed the live feed off center."
-            },
-            {
-              "title": "Numbered pins and in-feed measurements",
-              "text": "Pins show numbers (1, 2) on the feed, and measurements show their value right at the anatomy.",
-              "instead": "unnumbered pins and a side list."
-            },
-            {
-              "title": "On-demand command log",
-              "text": "Speech transcriptions and system replies stay in an expandable drawer.",
-              "instead": "text that cluttered the live video."
-            },
-            {
-              "title": "One labeled tool bar",
-              "text": "Every tool in one bottom bar, each with a word.",
-              "instead": "a side panel of icon tabs."
-            },
-            {
-              "title": "One gallery filter",
-              "text": "All, Images and Videos share one track.",
-              "instead": "separate filter chips."
-            },
-            {
-              "title": "Recording changed the screen",
-              "text": "A red Stop, and the markup tools dim.",
-              "instead": "a state that looked like any other."
-            }
-          ]
-        },
-        {
-          "type": "gallery",
-          "cols": 2,
-          "items": [
-            {
-              "src": "/images/console-22-4900e38a87.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "The live video editor while recording, with a red REC badge and timer, a timeline with markers, Stop and Snap, and a controls rail on the right",
-              "caption": "Recording on: the markup tools dim, so nobody edits by accident while recording."
-            },
-            {
-              "src": "/images/console-27-056df30be1.svg",
-              "w": 800,
-              "h": 450,
-              "alt": "Wireframe of the editor in voice standby: a microphone in the center of the feed and the words Voice standby, Waiting for the wake phrase",
-              "caption": "Voice standby: the system is awake and waits for the wake phrase."
-            }
-          ]
-        },
-        {
-          "type": "gallery",
-          "cols": 3,
-          "more": "See the gallery with each filter",
-          "items": [
-            {
-              "src": "/images/console-23-efa1ebb08d.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Gallery showing all media",
-              "caption": "Gallery, all media."
-            },
-            {
-              "src": "/images/console-24-662d520da5.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Gallery showing images only",
-              "caption": "Gallery, images."
-            },
-            {
-              "src": "/images/console-25-76b1a46dd1.webp",
-              "w": 1600,
-              "h": 900,
-              "alt": "Gallery showing videos only",
-              "caption": "Gallery, videos."
-            }
-          ]
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Before",
-              "text": "Still images, icon tabs and an hour of scrubbing."
-            },
-            {
-              "term": "After",
-              "text": "A timeline with recordings and pins, one labeled tool bar, captures named by procedure step."
-            },
-            {
-              "term": "Trade-off",
-              "text": "The command log left the screen, so checking a failed command takes one tap."
-            }
-          ]
+          "caption": "Nothing permanent sits on the feed."
         }
       ]
     },
@@ -807,21 +492,8 @@ const SurgicalConsole: CaseStudy = {
       "title": "Live annotation: point without letting go",
       "blocks": [
         {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "User problem",
-              "text": "The scrub nurse can’t see what the surgeon points at, and the surgeon’s hands stay on the controllers."
-            },
-            {
-              "term": "Legacy failure",
-              "text": "There was no way to mark the live video at all."
-            },
-            {
-              "term": "Core insight",
-              "text": "The hard part was the state: in a glance, people must know whether a touch will mark the live video."
-            }
-          ]
+          "type": "p",
+          "text": "The hard part was showing, at a glance, whether a touch will mark the live video. It took six versions."
         },
         {
           "type": "versions",
@@ -829,7 +501,7 @@ const SurgicalConsole: CaseStudy = {
             {
               "tag": "V1",
               "title": "Watch and Annotate segments",
-              "text": "Watching isn’t a mode."
+              "text": "Watching has no mode of its own."
             },
             {
               "tag": "V2",
@@ -860,26 +532,9 @@ const SurgicalConsole: CaseStudy = {
           ]
         },
         {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Decision and trade-off",
-              "text": "I replaced five always-on tool buttons in the main dock with one entry point. It slides in a tool rail, lights a cyan border around the feed, and ends with a check button. It costs one more step, and in return no tap leaves a stray mark on live video."
-            },
-            {
-              "term": "Selective wall mirroring",
-              "text": "The wall display shows only the camera feed and the marks. Menus and toolbars stay on the console."
-            },
-            {
-              "term": "Fail-safe priority",
-              "text": "A critical hardware warning takes visual priority at once, temporarily overriding the markup tools to alert the team."
-            }
-          ]
-        },
-        {
           "type": "split",
-          "title": "Shared awareness",
-          "text": "The surgeon points once and the whole room sees it. Numbered pins mean “pin two” can be called out by voice.",
+          "title": "Decision and trade-off",
+          "text": "One entry point replaced five always-on tool buttons, and a check button ends the mode. It costs one step, and no tap leaves a stray mark on live video. The wall display shows only the feed and numbered pins, so “pin two” can be called out loud. Hardware warnings always win.",
           "img": {
             "src": "/images/console-18-bceb1fb1ce.webp",
             "w": 1280,
@@ -897,23 +552,6 @@ const SurgicalConsole: CaseStudy = {
             "alt": "State diagram. Live view goes to annotation mode by tap or voice, and back with a check button that keeps the marks. Live view goes to recording and back with Stop. Annotation mode sends video and numbered marks to the wall monitor. A safety alert takes over from any state, above every mark."
           },
           "caption": "The states behind the button. A safety alert outranks all of them."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Before",
-              "text": "No way to mark the live feed, and five tool buttons always on."
-            },
-            {
-              "term": "After",
-              "text": "A named mode with one way in and one way out, and numbered marks on the wall display."
-            },
-            {
-              "term": "Trade-off",
-              "text": "One extra step to enter, for no accidental marks on live video."
-            }
-          ]
         }
       ]
     },
@@ -924,7 +562,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I mapped the console into six fixed regions based on reach frequency and one-second visual checks, then built an interactive prototype in Figma to test annotation mode, glove-sized targets, selective wall mirroring, and hardware alert priority."
+          "text": "I built an interactive Figma prototype to test the mode, glove-sized targets, wall mirroring and alert priority. Try it below."
         },
         {
           "type": "lunaeditor"
@@ -938,14 +576,14 @@ const SurgicalConsole: CaseStudy = {
               "w": 1600,
               "h": 900,
               "alt": "Wireframe of the live video editor",
-              "caption": "Early six-region wireframe mapping the live feed, timeline, and bottom toolbar."
+              "caption": "Early six-region wireframe."
             },
             {
               "src": "/images/console-01-7142ae9c81.webp",
               "w": 1600,
               "h": 900,
               "alt": "Prototype of the live video editor in annotation mode",
-              "caption": "High-fidelity Figma prototype in annotation mode with numbered pins and measurement."
+              "caption": "High-fidelity prototype in annotation mode."
             }
           ]
         }
@@ -959,122 +597,18 @@ const SurgicalConsole: CaseStudy = {
         {
           "type": "split",
           "flip": true,
-          "text": "I ran about 10 internal, exploratory simulation runs on my interactive Figma prototype, with systems engineers and fellow interns. None of them were clinical staff.",
+          "text": "I ran about 10 internal simulation runs with systems engineers and fellow interns, none of them clinical staff. I measured time, clicks, errors and frustration, and checked the design against Nielsen’s 10 heuristics.",
           "img": {
             "src": "/images/console-19-cc6b761fa7.webp",
             "w": 1280,
             "h": 720,
             "alt": "A prototype screen while recording: a red Stop button, the markup tools dimmed, and a timeline along the bottom"
           },
-          "caption": "A screen from the prototype: recording on, so the markup tools dim."
-        },
-        {
-          "type": "pairs",
-          "items": [
-            {
-              "term": "Tasks",
-              "text": "Starting case setup, taking a surgical capture, and using the live annotation flow."
-            },
-            {
-              "term": "Measures",
-              "text": "Time to finish, clicks and steps, errors, and signs of frustration."
-            },
-            {
-              "term": "Voice",
-              "text": "Participants read from a script to drive the prototype by voice, so the runs tested the flow, not speech recognition."
-            },
-            {
-              "term": "Heuristic audit",
-              "text": "I checked the prototype against Nielsen’s 10 heuristics. Fixed: system status cues, mode exits and triple-encoded alerts. Still open: single-mark undo and merging repeated error logs."
-            }
-          ]
-        },
-        {
-          "type": "stats",
-          "items": [
-            {
-              "term": "10 → 5 min",
-              "text": "case setup time across parallel setup tasks in internal simulation runs"
-            },
-            {
-              "term": "5–10 → <4",
-              "text": "taps per person instead of 5 to 10 sequential clicks"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "why-faster",
-      "stage": "Validation",
-      "title": "Why it got faster",
-      "blocks": [
-        {
-          "type": "compare",
-          "tone": "beforeafter",
-          "cols": [
-            {
-              "title": "Too many buttons",
-              "items": [
-                {
-                  "text": "In early drafts I put too many tool buttons on screen, and it caused real visual overload."
-                }
-              ]
-            },
-            {
-              "title": "Feedback",
-              "items": [
-                {
-                  "text": "My mentor and the systems engineers pushed me to strip away every passive control."
-                }
-              ]
-            },
-            {
-              "title": "The rule I set",
-              "items": [
-                {
-                  "text": "The screen shows only the single most important action for the current state. Anyone can look at it and see the next step without hunting through tools."
-                }
-              ]
-            }
-          ]
+          "caption": "Recording on, so the markup tools dim."
         },
         {
           "type": "p",
-          "text": "An early version also broke the console’s official UX documentation, and my clinical supervisor sent it back. I went back to the rules and found a simpler way to the same outcome. The prototype also exposed a tap-through bug, where a tap on a tool could mark the live video, and the mode now blocks it."
-        }
-      ]
-    },
-    {
-      "id": "limits",
-      "stage": "Validation",
-      "title": "What this testing could tell us, and what it couldn’t",
-      "blocks": [
-        {
-          "type": "compare",
-          "tone": "limits",
-          "cols": [
-            {
-              "title": "Could tell us",
-              "items": [
-                {
-                  "text": "Fewer visible controls and parallel setup cut time and clicks in a controlled run. Every engineer who tried the scripted voice flow preferred it."
-                }
-              ]
-            },
-            {
-              "title": "Couldn’t tell us",
-              "items": [
-                {
-                  "text": "How clinical staff perform under real pressure, noise and sterile barriers, whether voice recognition holds up in an operating room, or anything about patient safety."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "text": "These times and tap counts are an early signal from internal simulation runs. They aren’t clinical or production evidence."
+          "text": "The runs also caught a tap-through bug, where tapping a tool could mark the live video. The mode now blocks it. This is an early signal from controlled runs: it says nothing about clinical staff under real pressure, voice recognition in a noisy room, or patient safety."
         }
       ]
     },
@@ -1088,15 +622,15 @@ const SurgicalConsole: CaseStudy = {
           "items": [
             {
               "term": "30+",
-              "text": "console screens brought onto one set of rules, through workflows and user flows"
+              "text": "console screens brought onto one set of rules"
             },
             {
               "term": "100+",
-              "text": "Figma components and variants on one severity scale"
+              "text": "Figma components and variants"
             },
             {
               "term": "10 tasks",
-              "text": "in the clinical study protocol, with 9 hypotheses and look-away frequency as the main measure"
+              "text": "in a clinical study protocol, with 9 hypotheses"
             }
           ]
         },
@@ -1109,51 +643,11 @@ const SurgicalConsole: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "The 30+ and 100+ show how much of the system I consolidated for engineering. They don’t measure product impact."
-        }
-      ]
-    },
-    {
-      "id": "validated",
-      "stage": "Outcomes",
-      "title": "What was validated",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "The simulation runs above validated prototype usability only. My clinical supervisor said the component system and annotation mode could be the basis for future console software."
-        }
-      ]
-    },
-    {
-      "id": "to-validate",
-      "stage": "Outcomes",
-      "title": "What still needs validating",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "We planned a formal summative test with 12 hospital staff and paused it when the robotics program ended. The 10-task protocol stands as a finished hand-off for whoever picks it up."
+          "text": "The 30+ and 100+ show scope, not product impact."
         },
         {
-          "type": "todo",
-          "label": "Still open",
-          "items": [
-            {
-              "term": "Clinical workflow",
-              "text": "Whether clinical staff see the gains the engineers and interns did."
-            },
-            {
-              "term": "Real operating-room conditions",
-              "text": "Noise, gloves, sterile barriers, lighting, and the 4 to 6 foot view of the wall display."
-            },
-            {
-              "term": "Safety and regulatory review",
-              "text": "A prototype never went through it."
-            },
-            {
-              "term": "Open design work",
-              "text": "Single-mark undo, merging repeated error logs, clinical wording for an expert to review, and the Edit button for live annotation."
-            }
-          ]
+          "type": "p",
+          "text": "My clinical supervisor said the component system and annotation mode could be the basis for future console software. A 12-person study with hospital staff is designed and ready to run, with a 10-task protocol."
         }
       ]
     }
@@ -1161,21 +655,21 @@ const SurgicalConsole: CaseStudy = {
   "takeaways": [
     {
       "title": "Awareness lives between screens",
-      "text": "Each old screen worked alone. The failure sat between them: which arm, who could see what, and who waited on whom. Walking the hardware first exposed it."
+      "text": "Each old screen worked alone. The failure sat between them: which arm, who could see what, and who waited on whom."
     },
     {
       "title": "In high-stakes UI, design the state before the control",
-      "text": "Six annotation buttons failed until I defined the mode: how you enter it, how you know you’re in it, and how you leave. After that, the button was the easy part."
+      "text": "Six annotation buttons failed until I defined how you enter the mode, know you’re in it, and leave it."
     },
     {
       "title": "Show the one action that matters now",
-      "text": "My early screens showed every tool. Showing only the action that matters now is what made the prototype faster."
+      "text": "Stripping every passive control is what made the prototype faster."
     }
   ],
   actions: [{ label: "Try the glance test", href: "#arm-sandbox", play: true }, { label: "Try the console prototype", href: "#wireframe-to-prototype", play: true }, { label: "Parallel case setup", href: "#case-setup" }],
   years: "2026",
   accent: "#13B3B9",
-  cover: I("console-01-7142ae9c81.webp", 1600, 900, "The live video editor in annotation mode, with numbered pins and a 3.27 cm measurement on the feed"),
+  cover: I("luna-cover-arms.png", 1860, 747, "The final arm status design: under the camera feed, four arm panels each carry a thin color bar for which arm and a dot and word for its state: Running, Warning, Error and Inactive"),
   card: I("console-20-5fb9ae48d8.webp", 1280, 720, "The gallery with procedures by date and All, Images and Videos tabs"),
 };
 
@@ -1205,7 +699,7 @@ const KuBrand: CaseStudy = {
       "label": "Brand colors with contrast-checked pairing rules"
     }
   ],
-  "caveat": "The brand site is live at brand.ku.edu. The changes in requests and adoption are what central marketing saw after launch; we didn’t measure them with numbers. The color sandbox on this page is my rebuild of the contrast check, not a tool on brand.ku.edu.",
+  "caveat": "The brand site is live at brand.ku.edu. Visit length comes from site analytics. Fewer routine requests and wider adoption were observed, not counted. The color sandbox on this page is my own rebuild of the contrast check and does not run on brand.ku.edu.",
   "spec": [
     {
       "label": "Organization",
@@ -3125,6 +2619,7 @@ const Luminary: CaseStudy = {
       "blocks": [
         {
           "type": "decisions",
+          "noReplaced": true,
           "items": [
             {
               "title": "Rerouting around obstacles",
@@ -3198,7 +2693,7 @@ const Luminary: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I measured navigation task completion across 50+ student sessions, looking at how fast students picked a route and whether they avoided detours."
+          "text": "Across 50+ student sessions, I watched how quickly students picked a route and whether they avoided detours."
         },
         {
           "type": "p",

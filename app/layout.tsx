@@ -12,7 +12,7 @@ const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE),
+  metadataBase: new URL("https://manaharidahal.me"),
   title: { default: "Manahari Dahal", template: "%s · Manahari Dahal" },
   description: "Manahari Dahal, a product designer with frontend engineering depth: design systems, developer tooling and high-stakes software. Case studies: Luna Surgical Console (Karl Storz), KU Brand, Esri Calcite and Luminary.",
   openGraph: { type: "website", siteName: "Manahari Dahal", images: ["/images/card-console.webp"] },
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3F1EC" },
-    { media: "(prefers-color-scheme: dark)", color: "#141416" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 

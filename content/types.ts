@@ -10,7 +10,7 @@ export type Block =
   | { type: "h3"; text: string }
   | { type: "list"; items: string[] }
   /* numbered decision pins: the choice, and the pattern it replaced */
-  | { type: "decisions"; items: { title: string; text: string; instead?: string }[] }
+  | { type: "decisions"; noReplaced?: boolean; items: { title: string; text: string; instead?: string }[] }
   /* tried versions in order, e.g. V1 to V6 */
   | { type: "versions"; items: { tag: string; title: string; text: string; kept?: boolean }[] }
   | { type: "figure"; img: Img; caption: string; frame?: string }

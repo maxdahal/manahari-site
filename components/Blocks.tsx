@@ -82,13 +82,13 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case "decisions":
             return (
               <div key={i} className="decisions decisions--table">
-                <table className="dtable">
+                <table className={`dtable${b.noReplaced ? " dtable--no-was" : ""}`}>
                   <thead>
                     <tr>
                       <th scope="col"><span className="sr-only">Number</span></th>
                       <th scope="col">Decision</th>
                       <th scope="col">What it does</th>
-                      <th scope="col">Replaced</th>
+                      {b.noReplaced ? null : <th scope="col">Replaced</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -97,7 +97,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                         <td className="dtable__n"><span className="pin" aria-hidden="true">{n + 1}</span></td>
                         <th scope="row">{d.title}</th>
                         <td>{d.text}</td>
-                        <td className="dtable__was">{d.instead ? <s>{d.instead}</s> : "—"}</td>
+                        {b.noReplaced ? null : <td className="dtable__was">{d.instead ? <s>{d.instead}</s> : "—"}</td>}
                       </tr>
                     ))}
                   </tbody>

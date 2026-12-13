@@ -49,7 +49,7 @@ const fmt = (n: number) => say(n, false);
 const spoken = (n: number) => say(n, true);
 /* the quick facts a recruiter screens for, in the order they ask */
 const FACTS: [string, string][] = [
-  ["Target roles", "Product Designer, UX Designer, UI/UX Designer (Early Career / Associate)"],
+  ["Target roles", "Product Designer, UX Designer"],
   ["Now", "M.S. Information Science (HCI), UNC Chapel Hill, graduating May 2027"],
   ["Strengths", "Design systems, complex workflows, user research, accessibility (WCAG 2.1), frontend prototyping"],
   ["Stack", "Figma, Adobe CC, ProtoPie, Framer, HTML/CSS, JavaScript, React, Drupal, Claude Code, Figma AI"],
@@ -94,7 +94,7 @@ export function RecruiterDialog() {
           </button>
 
           <section className="rec-top" aria-labelledby="r-h">
-            <p className="status"><i aria-hidden="true" />Available for new roles</p>
+            <p className="status"><i aria-hidden="true" />Available for product designer roles</p>
             <h2 className="rdlg__name" id="r-h">{profile.name}</h2>
             <p className="about-lede">Product designer with frontend engineering depth</p>
             <dl className="rfacts">

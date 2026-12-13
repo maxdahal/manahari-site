@@ -12,18 +12,21 @@ export const scales={primary:P,neutral:N,redline:R,green:G};
 // Dec 6 2026 (owner's call): shared Apple HIG design system (~/Desktop/Projects/design-system).
 // Apple System Blue (#0071E3 / #0066CC light, #0071E3 buttons & #4DA3FF links dark),
 // crisp #FFFFFF light canvas + #F5F5F7 grouped cards, #1C1C1E dark canvas + #262629 cards.
-// Every pair passes WCAG AA in light and dark via check-contrast.mjs.
+// Dec 12 2026 (owner's call): Apple's own surface pattern, no white slabs with shadows.
+// Light: white #FFFFFF page, #F5F5F7 cards, #1D1D1F text (apple.com). Dark: true black #000000
+// page, #1C1C1E cards, #2C2C2E fills (iOS secondary/tertiary backgrounds). Cards separate by tone,
+// not shadow. Every pair passes WCAG AA in light and dark via check-contrast.mjs.
 export const light={
-  background:'#F3F1EC', foreground:'#141417', card:'#FFFFFF', 'card-foreground':'#141417', popover:'#FFFFFF', 'popover-foreground':'#141417',
+  background:'#FFFFFF', foreground:'#1D1D1F', card:'#F5F5F7', 'card-foreground':'#1D1D1F', popover:'#FFFFFF', 'popover-foreground':'#1D1D1F',
   primary:'#0066CC', 'primary-foreground':'#FFFFFF', 'primary-hover':'#004FA3', secondary:'#C7DFFF', 'secondary-foreground':'#003A80',
-  muted:'#E6E2DA', 'muted-foreground':'#4E4C53', accent:'#C7DFFF', 'accent-foreground':'#003A80',
-  destructive:'#C40014', 'destructive-foreground':'#FFFFFF', border:'#D8D3CA', input:'#6B6970', ring:'#0066CC', link:'#0056B3', error:'#C40014',
+  muted:'#E8E8ED', 'muted-foreground':'#5E5E63', accent:'#C7DFFF', 'accent-foreground':'#003A80',
+  destructive:'#C40014', 'destructive-foreground':'#FFFFFF', border:'#D2D2D7', input:'#86868B', ring:'#0066CC', link:'#0056B3', error:'#C40014',
   redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#249F47', 'green-text':'#0056B3'};
 export const dark={
-  background:'#141416', foreground:'#F5F5F7', card:'#1F1F23', 'card-foreground':'#F5F5F7', popover:'#242429', 'popover-foreground':'#F5F5F7',
+  background:'#000000', foreground:'#F5F5F7', card:'#1C1C1E', 'card-foreground':'#F5F5F7', popover:'#2C2C2E', 'popover-foreground':'#F5F5F7',
   primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#123354', 'secondary-foreground':'#8CC4FF',
-  muted:'#25252A', 'muted-foreground':'#A1A1AA', accent:'#123354', 'accent-foreground':'#8CC4FF',
-  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#2F2F35', input:'#7C7C85', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
+  muted:'#2C2C2E', 'muted-foreground':'#A1A1A6', accent:'#123354', 'accent-foreground':'#8CC4FF',
+  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#38383A', input:'#7C7C85', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
   redline:R[400], 'redline-foreground':'#000000', 'redline-text':R[300], green:'#30D158', 'green-text':'#4DA3FF'};
 // pairs from the skill's verification checklist: [fg, bg, min, label]
 export const pairs=()=>[

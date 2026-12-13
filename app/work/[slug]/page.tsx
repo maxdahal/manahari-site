@@ -14,8 +14,6 @@ const isShort = (blocks: Block[]) =>
   blocks.every((b) => !["figure", "gallery", "split", "stages", "armpanel", "kusandbox", "calcitesandbox", "casesetup", "lunaeditor", "versions"].includes(b.type)) &&
   JSON.stringify(blocks).length < 900;
 
-/* the facts that stay in the sidebar; the rest sit under the numbers */
-const SIDE = ["Role", "Organization", "Timeline"];
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -41,99 +39,98 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     else acts.push({ id: `act-${acts.length + 1}`, title: s.stage, parts: [s] });
   }
   const toc = [...acts.map((a) => ({ id: a.id, title: a.title, parts: a.parts.map((p) => ({ id: p.id, title: p.title, play: p.blocks.some((b) => b.type === "armpanel" || b.type === "kusandbox" || b.type === "calcitesandbox" || b.type === "lunaeditor") })) })), { id: "takeaways", title: "Takeaways", parts: [] }];
+  const sections = [...acts.map((a) => ({ id: a.id, title: a.title })), { id: "takeaways", title: "Takeaways" }];
+  const org = (c.spec.find((s) => s.label === "Organization") ?? c.spec.find((s) => s.label === "Product"))?.value.split(" (")[0];
 
   return (
     <>
-      <Header current="Work" />
+      <Header current="Work" sections={sections} />
       <main id="main">
-        <article>
-          {/* Sidebar and reading column (Nov 27, 2026, owner's reference): the
-              left column holds what the study is (kind, title, one line, the
-              facts) and where you are in it; it stays put while the right
-              column reads top to bottom in one plain column. */}
-          <div className="wrap case-body cs">
-            <aside className="cs__side">
-              <div className="cs__id">
-                <Link prefetch={false} href="/#work" className="cs__back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>All case studies</Link>
-                <h1 className="cs__title">{c.heading ?? c.title}</h1>
-                {c.part ? <p className="cs__part">{c.part}</p> : null}
-                <dl className="cs__spec">
-                  {c.spec.filter((s) => SIDE.includes(s.label)).map((s) => (
-                    <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
-                  ))}
-                </dl>
+        {/* Apple product-page layout (Dec 12, 2026, owner's ask): one site header only,
+            a hero over a wide cover, the highlights as big numbers, the
+            project facts as a spec grid, then each act under a centered headline
+            with text in one comfortable reading column and visuals wider. */}
+        <article id="top" className="cs ap-case">
+          {/* the sections rail on the left (laptops and up); the case study reads in the column beside it */}
+          <aside className="cs__side ap-side">
+            <Toc acts={toc} />
+          </aside>
+          <div className="ap-main">
+          <header className="ap-hero">
+            {org ? <p className="ap-hero__eyebrow">{org}</p> : null}
+            <h1 className="ap-hero__title">{c.heading ?? c.title}</h1>
+            {c.part ? <p className="ap-hero__sub">{c.part}</p> : null}
+            {c.actions?.length ? (
+              <div className="ap-hero__acts">
+                {c.actions.slice(0, 2).map((a, i) => {
+                  const out = a.href.startsWith("http");
+                  return (
+                    <a key={a.href} className={i === 0 ? "btn btn--primary" : "ap-link"} href={a.href} {...(out ? { target: "_blank", rel: "noopener" } : {})}>
+                      {a.label}
+                      {out ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                      {i > 0 ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg> : null}
+                    </a>
+                  );
+                })}
               </div>
-              <Toc acts={toc} />
-            </aside>
-            <div className="cs__main">
-              <figure className="cs__cover">
-                <img src={c.cover.src} alt={c.cover.alt} width={c.cover.w} height={c.cover.h} />
-              </figure>
-              {c.problem ? <p className="cs__lead">{c.problem}</p> : null}
-              <section className="cs__outcome" aria-labelledby="case-outcome-h">
-                <h2 className="sr-only" id="case-outcome-h">Outcome</h2>
-                <ul className="cs__nums">
-                  {c.metrics.map((m) => (
-                    <li key={m.label}><b>{m.value}</b><span>{m.label}</span></li>
-                  ))}
-                </ul>
-                <p className="caveat"><span className="pin" aria-hidden="true">i</span><span>{c.caveat}</span></p>
-              </section>
-              {c.actions?.length ? (
-                <div className="actions cs__actions">
-                  {c.actions.map((a, i) => {
-                    const out = a.href.startsWith("http");
-                    return (
-                      <a key={a.href} className={`btn ${i === 0 ? "btn--primary" : "btn--soft"}`} href={a.href} {...(out ? { target: "_blank", rel: "noopener" } : {})}>
-                        {a.play ? <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg> : null}
-                        {a.label}
-                        {out ? <><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg><span className="sr-only"> (opens in a new tab)</span></> : null}
-                      </a>
-                    );
-                  })}
-                </div>
-              ) : null}
+            ) : null}
+          </header>
+          <figure className="ap-cover">
+            <img src={c.cover.src} alt={c.cover.alt} width={c.cover.w} height={c.cover.h} />
+          </figure>
 
-              {c.spec.some((s) => !SIDE.includes(s.label)) ? (
-                <dl className="cs__details" aria-label="Project details">
-                  {c.spec.filter((s) => !SIDE.includes(s.label)).map((s) => (
-                    <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
-                  ))}
-                </dl>
-              ) : null}
-
-              {acts.map((a) => (
-                <section key={a.id} id={a.id} className="case-act" aria-labelledby={`${a.id}-h`}>
-                  <h2 className="h2 case-act__h" id={`${a.id}-h`}>{a.title}</h2>
-                  {a.parts.map((s) => (
-                    <section key={s.id} id={s.id} className={`case-section${isShort(s.blocks) ? " case-section--short" : ""}`} aria-labelledby={`${s.id}-h`}>
-                      {s.title !== a.title ? <h3 className="h3 case-part__h" id={`${s.id}-h`}>{s.title}</h3> : <span id={`${s.id}-h`} hidden>{s.title}</span>}
-                      <Blocks blocks={s.blocks} />
-                    </section>
-                  ))}
-                </section>
+          <section className="ap-band" aria-labelledby="highlights-h">
+            <h2 className="ap-sec__h" id="highlights-h">The highlights.</h2>
+            {c.problem ? <p className="ap-lead">{c.problem}</p> : null}
+            <ul className="ap-stats">
+              {c.metrics.map((m) => (
+                <li key={m.label}><b>{m.value}</b><span>{m.label}</span></li>
               ))}
-              <section id="takeaways" className="case-act" aria-labelledby="takeaways-h">
-                <h2 className="h2 case-act__h" id="takeaways-h">Takeaways</h2>
-                <ul className="takeaways">
-                  {c.takeaways.map((t) => (
-                    <li key={t.title}><b>{t.title}</b><span>{t.text}</span></li>
-                  ))}
-                </ul>
-                {c.note ? <p className="caveat"><span className="pin" aria-hidden="true">i</span><span>{c.note}</span></p> : null}
-                <div className="case-end">
-                  <div className="actions">
-                    <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)</a>
-                    <a className="btn btn--soft" href={`mailto:${profile.email}`}>Get in touch</a>
-                  </div>
-                </div>
-              </section>
-            </div>
-          </div>
+            </ul>
+            <p className="caveat ap-caveat"><span className="pin" aria-hidden="true">i</span><span>{c.caveat}</span></p>
+          </section>
 
-          <section className="wrap section" aria-labelledby="more-h">
-            <div className="section__head"><h2 className="h2" id="more-h">More projects</h2></div>
-            <ul className="next-case">
+          <section className="ap-specs" aria-labelledby="specs-h">
+            <h2 className="ap-specs__h" id="specs-h">Project details</h2>
+            <dl className="ap-specs__grid">
+              {c.spec.map((s) => (
+                <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>
+              ))}
+            </dl>
+          </section>
+
+          <div className="ap-body">
+            {acts.map((a) => (
+              <section key={a.id} id={a.id} className="case-act ap-act" aria-labelledby={`${a.id}-h`}>
+                <h2 className="ap-sec__h" id={`${a.id}-h`}>{a.title}</h2>
+                {a.parts.map((s) => (
+                  <section key={s.id} id={s.id} className={`case-section${isShort(s.blocks) ? " case-section--short" : ""}`} aria-labelledby={`${s.id}-h`}>
+                    {s.title !== a.title ? <h3 className="h3 case-part__h" id={`${s.id}-h`}>{s.title}</h3> : <span id={`${s.id}-h`} hidden>{s.title}</span>}
+                    <Blocks blocks={s.blocks} />
+                  </section>
+                ))}
+              </section>
+            ))}
+            <section id="takeaways" className="case-act ap-act" aria-labelledby="takeaways-h">
+              <h2 className="ap-sec__h" id="takeaways-h">Takeaways</h2>
+              <ul className="ap-takeaways">
+                {c.takeaways.map((t) => (
+                  <li key={t.title}><b>{t.title}</b><span>{t.text}</span></li>
+                ))}
+              </ul>
+              {c.note ? <p className="caveat ap-caveat"><span className="pin" aria-hidden="true">i</span><span>{c.note}</span></p> : null}
+              <div className="ap-end">
+                <a className="btn btn--primary" href={profile.resume} target="_blank" rel="noopener">Resume (PDF)<span className="sr-only"> (opens in a new tab)</span></a>
+                <a className="btn btn--soft" href={`mailto:${profile.email}`}>Get in touch</a>
+              </div>
+            </section>
+          </div>
+          </div>
+        </article>
+
+        <section className="wrap ap-more" aria-labelledby="more-h">
+            <h2 className="ap-sec__h" id="more-h">More projects.</h2>
+            <ul className="next-case ap-more__list">
               {others.map((o) => (
                 <li key={o.slug}>
                   <Link prefetch={false} href={`/work/${o.slug}`}>
@@ -144,8 +141,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                 </li>
               ))}
             </ul>
-          </section>
-        </article>
+        </section>
       </main>
       <Footer />
     </>

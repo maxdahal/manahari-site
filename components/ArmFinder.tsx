@@ -106,7 +106,7 @@ export function ArmFinder() {
           <button type="button" className="btn btn--line" onClick={() => setFound(true)}>Show me</button>
         )}
       </div>
-      <figcaption>Schematic, not to scale. Arm positions and alerts are stand-ins.</figcaption>
+      <figcaption>Schematic. Arm positions and alerts are stand-ins.</figcaption>
     </figure>
   );
 }

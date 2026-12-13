@@ -5,25 +5,34 @@ import { MenuButton } from "./MenuButton";
 import { NavSpy } from "./NavSpy";
 import { RecruiterDialog } from "./RecruiterDialog";
 import { ContactDialog } from "./ContactDialog";
+import { SectionIndicator } from "./SectionIndicator";
 
 /* Work is a homepage section; About is its own page. Resume and Contact
    follow in both the header and the footer. Artwork stays off the header so
    it keeps to the work; it closes the homepage and the About page. */
 const NAV = [
   { href: "/#work", label: "Work" },
-  { href: "/about", label: "About" },
 ];
 
 /* Full-width bar: wordmark left; links, the recruiter pill and the theme
    toggle right. Clear at the top of the page, frosted with a hairline once
    the page scrolls. On phones the links fold behind a menu button. */
-export function Header({ current }: { current?: string }) {
+/* sections: on a case study, the header also shows which part is being read */
+export function Header({ current, sections }: { current?: string; sections?: { id: string; title: string }[] }) {
+  const logo = (
+    <Link prefetch={false} className="logo" href="/" aria-label={`${profile.name}, home`}>
+      md<span className="logo__dot">.</span>
+    </Link>
+  );
   return (
     <header className="site-head">
       <div className="wrap site-head__bar">
-        <Link prefetch={false} className="logo" href="/" aria-label={`${profile.name}, home`}>
-          md<span className="logo__dot">.</span>
-        </Link>
+        {sections?.length ? (
+          <div className="site-head__lead">
+            {logo}
+            <SectionIndicator sections={sections} />
+          </div>
+        ) : logo}
         <nav className="nav" id="site-nav" aria-label="Main">
           {NAV.map((n) => (
             <Link prefetch={false} key={n.href} href={n.href} aria-current={current === n.label ? "page" : undefined}>
@@ -52,12 +61,6 @@ export function Header({ current }: { current?: string }) {
       </div>
     </header>
   );
-}
-
-/* the two source colours, Himalayan blue and rhododendron crimson: shown in the footer
-   colophon and at the Nepal stop in the About section. Decorative; the footer line names them. */
-function NepalDots() {
-  return <span className="nepal-dots" aria-hidden="true"><i style={{ background: "#DC143C" }} /></span>;
 }
 
 /* Clean multi-column editorial footer matching the warm canvas. */
@@ -97,10 +100,6 @@ export function Footer() {
           </div>
         </div>
         <div className="foot-bottom">
-          <p className="site-foot__colors">
-            <NepalDots />
-            Designed and built by me, with no template. The red marks are rhododendron, Nepal’s national flower.
-          </p>
           <p className="foot-copy">© 2026 Manahari Dahal · <a href="#main">Back to top</a></p>
         </div>
       </div>

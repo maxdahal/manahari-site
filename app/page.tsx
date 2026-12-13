@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { Header, Footer } from "@/components/Shell";
 import { HeroStage } from "@/components/HeroStage";
-import { WorkIndex } from "@/components/WorkIndex";
+import { WorkTiles, type WorkTile } from "@/components/WorkTiles";
 import { Built } from "@/components/Built";
 import { ArtDialog } from "@/components/ArtDialog";
 import { cases } from "@/content/cases";
@@ -14,11 +13,12 @@ const ORG: Record<string, string> = {
   esri: "Esri",
   luminary: "AppTeamCarolina",
 };
-const CARD_COPY: Record<string, { summary: string; tag: string }> = {
-  "surgical-console": { summary: "Case setup cut from 10 to 5 min and under 4 taps · Karl Storz", tag: "Healthcare" },
-  "ku-brand": { summary: "One brand hub for 20+ departments · University of Kansas", tag: "Design Systems" },
-  esri: { summary: "Component lookup cut from ~1 min to 5 sec · Esri", tag: "Dev Tools" },
-  luminary: { summary: "Accessible campus routing tested with 50+ students · UNC", tag: "Accessibility" },
+/* Apple-style tiles (Dec 12, 2026): one line each, then where each tile sits and its tone */
+const TILE: Record<string, Pick<WorkTile, "summary" | "size" | "tone">> = {
+  "surgical-console": { summary: "Case setup cut from 10 to 5 minutes, and under 4 taps.", size: "full", tone: "dark" },
+  "ku-brand": { summary: "One brand hub for 20+ departments.", size: "half", tone: "light" },
+  esri: { summary: "Component lookup cut from about a minute to 5 seconds.", size: "half", tone: "dark" },
+  luminary: { summary: "Accessible campus routing, tested with 50+ students.", size: "full", tone: "light" },
 };
 
 const HIGHLIGHTS = [
@@ -35,21 +35,18 @@ export default function Home() {
       <main id="main">
         <HeroStage status={profile.status} resume={profile.resume} />
 
-        <WorkIndex
+        <WorkTiles
           items={HOME_ORDER.map((slug) => cases.find((c) => c.slug === slug)!).map((c) => {
             const pic = c.card ?? c.cover;
-            const copy = CARD_COPY[c.slug] ?? { summary: c.short, tag: "Case Study" };
+            const demo = c.actions?.find((a) => a.href.startsWith("#"));
             return {
               slug: c.slug,
               title: c.title,
               org: ORG[c.slug] ?? "",
-              years: c.years,
-              short: c.short,
-              summary: copy.summary,
-              tag: copy.tag,
               pic: { src: pic.src, w: pic.w, h: pic.h },
+              demo: demo ? { label: demo.label, href: demo.href } : undefined,
               contain: c.slug === "luminary",
-              topCrop: c.slug === "ku-brand" || c.slug === "esri",
+              ...TILE[c.slug],
             };
           })}
         />
@@ -90,12 +87,6 @@ export default function Home() {
             </ul>
           </div>
 
-          <div className="bento__foot">
-            <Link prefetch={false} href="/about" className="btn btn--soft">
-              More about my background
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
-          </div>
         </section>
 
         <Built />

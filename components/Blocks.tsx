@@ -6,7 +6,7 @@ import { RoleRoom } from "./RoleRoom";
 import { ArmFinder } from "./ArmFinder";
 import { Anatomy } from "./Anatomy";
 import { RouteDemo } from "./RouteDemo";
-import { Ladder, Compare, Phases, Bars, Cuts, Tree, Chain, Concepts, KuTokens, Owners, Todo } from "./Viz";
+import { Ladder, Compare, Phases, TimeBudget, Bars, Cuts, Tree, Chain, Concepts, KuTokens, Owners, Todo } from "./Viz";
 import { KuSandbox } from "./KuSandbox";
 import { CalciteSandbox } from "./CalciteSandbox";
 import { CaseSetupDemo } from "./CaseSetupDemo";
@@ -217,6 +217,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case "ladder": return <Ladder key={i} b={b} />;
           case "compare": return <Compare key={i} b={b} />;
           case "phases": return <Phases key={i} b={b} />;
+          case "timebudget": return <TimeBudget key={i} b={b} />;
           case "bars": return <Bars key={i} b={b} />;
           case "cuts": return <Cuts key={i} b={b} />;
           case "tree": return <Tree key={i} b={b} />;

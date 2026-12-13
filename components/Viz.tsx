@@ -49,8 +49,8 @@ export function Compare({ b }: { b: Of<"compare"> }) {
 /* Each phase holds the ones before it: the bar grows one step at a time. */
 export function Phases({ b }: { b: Of<"phases"> }) {
   const n = b.items.length;
-  return (
-    <ol className="viz phases" style={{ "--n": n } as React.CSSProperties}>
+  const list = (
+    <ol className={b.caption ? "phases" : "viz phases"} style={{ "--n": n } as React.CSSProperties}>
       {b.items.map((x, i) => (
         <li key={x.title}>
           <div className="phases__bar" aria-hidden="true">
@@ -62,6 +62,28 @@ export function Phases({ b }: { b: Of<"phases"> }) {
         </li>
       ))}
     </ol>
+  );
+  return b.caption ? <figure className="viz phases-fig">{list}<figcaption>{b.caption}</figcaption></figure> : list;
+}
+
+/* a time budget on one line from 0 to max seconds; each mark sits at its share */
+export function TimeBudget({ b }: { b: Of<"timebudget"> }) {
+  return (
+    <figure className="viz tbud">
+      <figcaption className="viz__label">{b.label}</figcaption>
+      <div className="tbud__track" aria-hidden="true">
+        {b.marks.map((m) => <i key={m.term} style={{ width: `${(m.value / b.max) * 100}%` }} />)}
+      </div>
+      <dl className="tbud__marks">
+        {b.marks.map((m) => (
+          <div key={m.term} style={{ "--at": `${(m.value / b.max) * 100}%` } as React.CSSProperties}>
+            <dt>{m.term}</dt>
+            <dd>{m.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {b.caption ? <p className="tbud__src">{b.caption}</p> : null}
+    </figure>
   );
 }
 

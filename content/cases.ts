@@ -165,15 +165,21 @@ const SurgicalConsole: CaseStudy = {
       "title": "The one-second check",
       "blocks": [
         {
-          "type": "split",
-          "title": "Protect the surgeon’s focus",
-          "text": "Recordings of past surgeries showed how brief every look away from the feed was. In one simulated microsurgery study, reactions took about a third of a second. So I set one rule: every check has to work in about a second.",
-          "img": {
-            "src": "/images/surgical-console-05-flat.webp",
-            "w": 952,
-            "h": 380,
-            "alt": "Diagram: a surgeon looks at the screen for one second"
-          },
+          "type": "h3",
+          "text": "Protect the surgeon’s focus"
+        },
+        {
+          "type": "p",
+          "text": "Recordings of past surgeries showed how brief every look away from the feed was. In one simulated microsurgery study, reactions took about a third of a second. So I set one rule: every check has to work in about a second."
+        },
+        {
+          "type": "timebudget",
+          "label": "How long a look away can take",
+          "max": 1,
+          "marks": [
+            { "value": 0.33, "term": "About ⅓ s", "text": "Reaction time in a simulated microsurgery study" },
+            { "value": 1, "term": "1 s", "text": "The limit for every check on the console" }
+          ],
           "caption": "Source: Pfister et al., BioMed Research International, 2014."
         }
       ]
@@ -239,14 +245,16 @@ const SurgicalConsole: CaseStudy = {
       "title": "Crawl, walk, run",
       "blocks": [
         {
-          "type": "split",
-          "text": "With limited engineering time, I planned in my mentor’s crawl, walk, run steps: basic tools in the old layout, then annotation as its own mode, then one severity scale on every screen.",
-          "img": {
-            "src": "/images/luna-crawl-walk-run.svg",
-            "w": 952,
-            "h": 364,
-            "alt": "Diagram: three steps rising from Crawl to Walk to Run"
-          },
+          "type": "p",
+          "text": "With limited engineering time, I planned in my mentor’s crawl, walk, run steps: basic tools in the old layout, then annotation as its own mode, then one severity scale on every screen."
+        },
+        {
+          "type": "phases",
+          "items": [
+            { "tag": "Crawl", "title": "Basic tools", "text": "Added inside the old layout." },
+            { "tag": "Walk", "title": "Annotation mode", "text": "Annotation becomes its own mode." },
+            { "tag": "Run", "title": "One severity scale", "text": "The same scale on every screen." }
+          ],
           "caption": "Each step could ship on its own."
         }
       ]

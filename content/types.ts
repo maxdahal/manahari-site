@@ -33,7 +33,9 @@ export type Block =
   /* two columns side by side: before and after, or could and couldn't */
   | { type: "compare"; tone: "beforeafter" | "limits"; cols: { title: string; items: { term?: string; text: string }[] }[] }
   /* phases that build on each other, e.g. crawl, walk, run */
-  | { type: "phases"; items: { tag: string; title: string; text: string }[] }
+  | { type: "phases"; items: { tag: string; title: string; text: string }[]; caption?: string }
+  /* a time budget: marks along one line from 0 to max seconds */
+  | { type: "timebudget"; label: string; max: number; marks: { value: number; term: string; text: string }[]; caption?: string }
   /* survey shares as bars, each with the choice it led to */
   | { type: "bars"; label: string; items: { value: number; term: string; text: string }[] }
   /* a measure cut by at least half: old next to new */

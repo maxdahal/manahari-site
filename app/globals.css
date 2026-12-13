@@ -3875,3 +3875,33 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   :root body .ap-main :is(.ap-hero, .ap-cover, .ap-band, .ap-specs, .ap-body):not(#_):not(#_):not(#_) { max-width: none; margin-inline: 0; padding-inline: 0; }
   .site-head .secind { display: none; }
 }
+
+/* Laptop-sized pictures (Dec 12 2026, owner's ask: images too big on a laptop). Screenshots keep
+   the full-width grey frame but the picture inside stops at about half the screen's height. */
+:root body .ap-case .case-section :is(.split__fig img, .gallery figure img, figure img):not(.armkit *, .kusb *, .console *):not(#_):not(#_) { max-height: min(460px, 56vh); width: auto; max-width: 100%; margin-inline: auto; object-fit: contain; }
+
+/* The one-second budget: one line from 0 to 1 s, a filled run to each mark */
+.tbud { padding: clamp(20px, 2.6vw, 32px); border: 0; border-radius: var(--ap-radius, 28px); }
+.tbud__track { position: relative; height: 10px; border-radius: 999px; background: var(--color-muted); overflow: hidden; }
+.tbud__track i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: color-mix(in srgb, var(--color-primary) 28%, transparent); }
+.tbud__track i:first-child { background: var(--color-primary); z-index: 1; }
+.tbud__marks { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 0; }
+.tbud__marks > div { display: grid; gap: 2px; }
+.tbud__marks > div:last-child { text-align: right; }
+.tbud__marks dt { color: var(--color-foreground); }
+:root body .tbud__marks dt:not(#_):not(#_) { font-size: 1.375rem !important; font-weight: 600 !important; letter-spacing: -0.01em; }
+.tbud__marks dd { margin: 0; color: var(--color-muted-foreground); }
+:root body .tbud__marks dd:not(#_):not(#_) { font-size: 0.9375rem !important; }
+.tbud__src { margin: 18px 0 0; color: var(--color-muted-foreground); }
+:root body .tbud__src:not(#_):not(#_) { font-size: 0.8125rem !important; }
+/* crawl, walk, run as steps on a grey card, not a picture */
+.phases-fig { padding: clamp(20px, 2.6vw, 32px); border: 0; border-radius: var(--ap-radius, 28px); }
+.phases-fig > figcaption { margin-top: 20px; }
+:root body .phases-fig .phases b:not(#_):not(#_) { font-size: 1.125rem !important; }
+:root body .ap-case .case-section :is(.tbud, .phases-fig):not(#_):not(#_) { margin-top: 28px; }
+:root body .ap-case .case-section .block-h3:not(#_):not(#_) { margin-bottom: 6px; }
+:root body .ap-case .case-section :is(.split__fig img, .gallery figure img, figure img):not(.armkit *, .kusb *, .console *):not(#_):not(#_) { max-height: min(400px, 50vh); }
+/* pictures without a grey frame line up with their caption on the left */
+:root body .ap-case .case-section .gallery figure img:not(#_):not(#_) { margin-inline: 0; justify-self: start; }
+:root body .ap-case .case-section .gallery figure:not(#_):not(#_) { justify-content: start; justify-items: start; }
+:root body .ap-case .case-section :is(figure, .split, .gallery, .viz) + :is(p, h4, dl, ul, .pairs):not(#_):not(#_) { margin-top: 28px; }

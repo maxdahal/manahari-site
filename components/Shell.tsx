@@ -35,13 +35,13 @@ export function Header({ current, sections }: { current?: string; sections?: { i
         ) : logo}
         <nav className="nav" id="site-nav" aria-label="Main">
           {NAV.map((n) => (
-            <Link prefetch={false} key={n.href} href={n.href} aria-current={current === n.label ? "page" : undefined}>
-              {n.label}
+            <Link prefetch={false} key={n.href} href={n.href} aria-current={current?.toLowerCase() === n.label.toLowerCase() ? "page" : undefined}>
+              {n.label.toLowerCase()}
             </Link>
           ))}
           <a href="https://maxdahal.github.io/uxlabs/" target="_blank" rel="noopener noreferrer">uxlabs<span className="sr-only"> (opens in a new tab)</span></a>
-          <a href={profile.resume} target="_blank" rel="noopener">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
-          <a href="#contact" aria-haspopup="dialog">Contact</a>
+          <a href={profile.resume} target="_blank" rel="noopener">resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
+          <a href="#contact" aria-haspopup="dialog">contact</a>
           <NavSpy />
           {/* phones: the full-screen menu ends with status and the ways to reach me */}
           <span className="nav__more">

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Header, Footer } from "@/components/Shell";
 import { Blocks } from "@/components/Blocks";
 import { Toc } from "@/components/Toc";
-import { cases, getCase } from "@/content/cases";
+import { cases, getCase, caseMeta } from "@/content/cases";
 import { profile } from "@/content/profile";
 import type { Block } from "@/content/types";
 
@@ -137,6 +137,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                     <img src={o.cover.src} alt="" width={o.cover.w} height={o.cover.h} loading="lazy" />
                     <b>{o.title}</b>
                     <span>{o.short}</span>
+                    <small className="ap-more__meta">{caseMeta(o).join("  ·  ")}</small>
                   </Link>
                 </li>
               ))}

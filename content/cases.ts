@@ -676,6 +676,8 @@ const SurgicalConsole: CaseStudy = {
   ],
   actions: [{ label: "Try the glance test", href: "#arm-sandbox", play: true }, { label: "Try the console prototype", href: "#wireframe-to-prototype", play: true }, { label: "Parallel case setup", href: "#case-setup" }],
   years: "2026",
+  byline: { role: "UX design intern", kind: "Surgical software" },
+  tags: ["Prototyping", "Wireframing", "IEC 62366"],
   accent: "#13B3B9",
   cover: I("luna-cover-arms.png", 1860, 747, "The final arm status design: under the camera feed, four arm panels each carry a thin color bar for which arm and a dot and word for its state: Running, Warning, Error and Inactive"),
   card: I("console-20-5fb9ae48d8.webp", 1280, 720, "The gallery with procedures by date and All, Images and Videos tabs"),
@@ -1226,7 +1228,7 @@ const KuBrand: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "The site now works two ways: a public showcase of the brand, and a workbench communicators use for daily publishing. KU’s websites serve 50,000+ people."
+          "text": "The site now works two ways: a public guide to the brand, and a workbench communicators use for daily publishing. KU’s websites serve 50,000+ people."
         },
         {
           "type": "pairs",
@@ -1278,6 +1280,8 @@ const KuBrand: CaseStudy = {
   "part": "Building an accessible brand hub and design token system for communicators across KU websites that serve 50,000+ people.",
   actions: [{ label: "Play with KU colors", href: "#color-sandbox", play: true }, { label: "Visit brand.ku.edu", href: "https://brand.ku.edu" }],
   years: "2022 to 2025",
+  byline: { role: "UX designer", kind: "Design system" },
+  tags: ["Interviews", "A/B testing", "Accessibility"],
   accent: "#0051BA",
   cover: I("ku-brand-05-flat.webp", 992, 1086, "High-fidelity KU Brand Center home page with navigation, hero, and brand guidelines"),
   card: I("ku-brand-05-flat.webp", 992, 1086, "High-fidelity KU Brand Center home page with navigation, hero, and brand guidelines"),
@@ -2066,6 +2070,8 @@ const Asians: CaseStudy = {
   "part": "I led a volunteer team to design an ordering app.",
   actions: [{ label: "Try the prototype", href: "https://xd.adobe.com/view/b17983ec-566c-45c2-9c0c-a748f80b1719-e42a/?fullscreen" }],
   years: "2021 to 2022",
+  byline: { role: "UX lead, volunteer", kind: "Ordering app" },
+  tags: ["Surveys", "Card sorting", "Prototyping"],
   accent: "#FF5200",
   cover: I("asians-07-c40b497de9.webp", 1600, 675, "Tilted high-fidelity screens of the Asian’s app on an orange background"),
 };
@@ -2477,6 +2483,8 @@ const Esri: CaseStudy = {
   ],
   "part": "Bringing Calcite’s web component docs and StencilJS API reference onto one page per component, so developers stop clicking back and forth.",
   years: "2021",
+  byline: { role: "UI/UX intern", kind: "Developer tools" },
+  tags: ["A/B testing", "Front-end", "Documentation"],
   accent: "#007AC2",
   cover: I("esri-docs-ui.svg", 1080, 694, "One-page Calcite component documentation UI showing sidebar navigation, Design and Code toggle, live button previews, Do and Don’t guidelines, code snippet, and API properties"),
 };
@@ -2717,16 +2725,21 @@ const Luminary: CaseStudy = {
     },
     {
       "title": "Real-time accuracy builds trust",
-      "text": "A navigation app is only as reliable as its live data. Clear warnings for construction barriers built long-term trust."
+      "text": "A navigation app depends on live data. Warning students early about construction barriers mattered as much as the route itself."
     }
   ],
   "part": "Designing accessible, real-time campus navigation for students with mobility needs at UNC Chapel Hill.",
   actions: [{ label: "View wireframes", href: "#wireframes" }],
   years: "2025 to 2026",
+  byline: { role: "UX designer", kind: "iOS app" },
+  tags: ["Accessibility", "Usability testing", "Wireframing"],
   accent: "#4B9CD3",
   cover: I("luminary-cover.svg", 1080, 694, "Three illustrative wireframes of Luminary: route options, a campus map and a turn card"),
   card: I("luminary-cover-dark.svg", 1080, 694, "Three illustrative wireframes of Luminary: route options, a campus map and a turn card"),
 };
 
 export const cases: CaseStudy[] = [SurgicalConsole, Luminary, KuBrand, Asians, Esri];
+/* "UX designer · 2022–25 · Design system": role, short years, kind of work */
+export const caseMeta = (c: CaseStudy) =>
+  [c.byline?.role, c.years.replace(/^(\d{4}) to \d{2}(\d{2})$/, "$1–$2"), c.byline?.kind].filter(Boolean) as string[];
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);

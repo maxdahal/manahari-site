@@ -38,7 +38,7 @@ export function HeroStage({ status, resume }: { status: string; resume: string }
           <span>{status} · M.S. HCI, UNC Chapel Hill (May 2027)</span>
         </p>
         <h1 className="hero__title hero-calm__title" id="hero-title">
-          Product designer with <span className="hero-calm__muted">frontend engineering depth.</span>
+          Product designer with <span className="hero-calm__accent">frontend engineering</span> depth.
         </h1>
         <p className="hero-calm__sub">
           I design systems, clinical interfaces, and web tools. Previously at Karl Storz, the University of Kansas, and Esri.

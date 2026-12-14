@@ -5,6 +5,10 @@ export type WorkTile = {
   title: string;
   org: string;
   summary: string;
+  /** one caption line under the summary: role, years, kind of work */
+  meta: string[];
+  /** methods, shown as outlined pills */
+  tags: string[];
   pic: { src: string; w: number; h: number };
   /** a link straight to the case study's demo, when it has one */
   demo?: { label: string; href: string };
@@ -28,6 +32,12 @@ export function WorkTiles({ items }: { items: WorkTile[] }) {
               <p className="tile__eyebrow">{t.org}</p>
               <h3 className="tile__title">{t.title}</h3>
               <p className="tile__sub">{t.summary}</p>
+              <p className="tile__meta">
+                {t.meta.map((m, j) => (
+                  <span key={m}>{j > 0 ? <span className="tile__dot" aria-hidden="true">·</span> : null}{m}</span>
+                ))}
+              </p>
+              {t.tags.length ? <Tags items={t.tags} /> : null}
               <div className="tile__acts">
                 <Link prefetch={false} href={`/work/${t.slug}`} className="btn btn--primary tile__btn">
                   Read the case study<span className="sr-only">: {t.title}</span>
@@ -48,5 +58,14 @@ export function WorkTiles({ items }: { items: WorkTile[] }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+/* Outlined pills: no fill, a hairline, muted text (Dribbble reference) */
+export function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="tags" aria-label="Methods">
+      {items.map((t) => <li key={t}>{t}</li>)}
+    </ul>
   );
 }

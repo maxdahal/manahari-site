@@ -3,7 +3,7 @@ import { HeroStage } from "@/components/HeroStage";
 import { WorkTiles, type WorkTile } from "@/components/WorkTiles";
 import { Built } from "@/components/Built";
 import { ArtDialog } from "@/components/ArtDialog";
-import { cases } from "@/content/cases";
+import { cases, caseMeta } from "@/content/cases";
 import { artwork, profile } from "@/content/profile";
 
 const HOME_ORDER = ["surgical-console", "ku-brand", "esri", "luminary"];
@@ -46,6 +46,8 @@ export default function Home() {
               pic: { src: pic.src, w: pic.w, h: pic.h },
               demo: demo ? { label: demo.label, href: demo.href } : undefined,
               contain: c.slug === "luminary",
+              meta: caseMeta(c),
+              tags: c.tags ?? [],
               ...TILE[c.slug],
             };
           })}

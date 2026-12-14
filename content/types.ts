@@ -94,6 +94,10 @@ export type CaseStudy = {
   problem: string;
   part?: string;
   years: string;
+  /* the one-line caption under a tile (Dribbble reference, Dec 12 2026): role and kind of work; years come from `years` */
+  byline?: { role: string; kind: string };
+  /* methods shown as outlined pills on tiles and "More projects" cards */
+  tags?: string[];
   /* the case's own accent, used only inside the study */
   accent: string;
   cover: Img;

@@ -41,7 +41,7 @@ export default function About() {
           <div className="about-split">
           <div className="about-intro">
             <p>I’m a product designer with frontend engineering depth, working on my M.S. in Information Science (HCI) at UNC Chapel Hill. Before that I earned a B.S. in Computer Science at BYU-Idaho, then spent three years designing and building websites at the University of Kansas.</p>
-            <p>My work sits where complex workflows meet production code. Along with the screens, I think in states, tokens, accessibility rules and edge cases.</p>
+            <p>I design the screens and write the frontend code, so I think about states, tokens, accessibility rules, and edge cases from the start.</p>
             <p>I like hard problems where mistakes cost a lot: real-time controls for a robotic surgical console, a university-wide brand system, and accessible campus navigation.</p>
             <dl className="about-facts">
               {about.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}

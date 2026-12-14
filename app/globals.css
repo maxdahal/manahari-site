@@ -3793,6 +3793,26 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root body .tile__sub:not(#_):not(#_):not(#_) { font-size: clamp(1rem, 0.94rem + 0.3vw, 1.1875rem) !important; }
 :root body .tile__eyebrow:not(#_):not(#_):not(#_) { font-size: 1rem !important; }
 .tile__acts { margin-top: 18px; }
+/* Caption line and image placeholder (Dec 12 2026, from the Dribbble reference):
+   one muted line of role, years and kind of work under the summary, and a soft
+   tone behind each picture until it loads. */
+:root body .tile__meta:not(#_):not(#_) { display: flex; flex-wrap: wrap; justify-content: center; margin: 10px 0 0; font-size: 0.875rem !important; line-height: 1.4 !important; font-weight: 500 !important; color: var(--color-muted-foreground); font-variant-numeric: tabular-nums; }
+:root body .tile--dark .tile__meta:not(#_):not(#_) { color: #A1A1A6; }
+.tile__dot { padding-inline: 0.5em; }
+.tile__media img { background: var(--color-muted); }
+.tile--dark .tile__media img { background: rgb(255 255 255 / 0.08); }
+.tile__media.is-contain img { background: none; }
+/* More from the Dribbble reference (Dec 12 2026): outlined method pills, blue
+   numbers in the intro cards, one blue phrase in the hero, and the caption line
+   on "More projects" cards. Blue takes the place of Dribbble's pink. */
+.tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; }
+:root body .tags li:not(#_):not(#_) { display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; font-size: 0.875rem !important; line-height: 1 !important; font-weight: 500 !important; color: var(--color-muted-foreground); }
+:root body .tile--dark .tags li:not(#_):not(#_) { border-color: rgb(255 255 255 / 0.18); color: #A1A1A6; }
+.hero-calm__accent { color: var(--color-link); }
+:root body .bento__card b:not(#_):not(#_):not(#_):not(#_) { color: var(--color-link); }
+.ap-more__list img { background: var(--color-muted); }
+:root body .ap-more__list span:not(#_):not(#_):not(#_) { padding-bottom: 0; margin-bottom: 12px; max-height: calc(4.5em + 8px); flex-shrink: 0; }
+:root body .ap-more__list .ap-more__meta:not(#_):not(#_) { margin-top: auto; padding: 0 26px 24px; font-size: 0.875rem !important; line-height: 1.4 !important; font-weight: 500 !important; color: var(--color-muted-foreground); white-space: pre; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .tile__media { padding-top: clamp(24px, 3vw, 40px); width: min(100%, 860px); }
 .tile--half .tile__media { width: min(100%, 520px); }
 .tile__media img { height: clamp(190px, 21vw, 320px); }

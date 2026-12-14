@@ -39,6 +39,7 @@ export function Header({ current, sections }: { current?: string; sections?: { i
               {n.label}
             </Link>
           ))}
+          <a href="https://maxdahal.github.io/uxlabs/" target="_blank" rel="noopener noreferrer">uxlabs<span className="sr-only"> (opens in a new tab)</span></a>
           <a href={profile.resume} target="_blank" rel="noopener">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
           <a href="#contact" aria-haspopup="dialog">Contact</a>
           <NavSpy />
@@ -83,6 +84,7 @@ export function Footer() {
             {NAV.map((n) => (
               <Link prefetch={false} key={n.href} href={n.href}>{n.label}</Link>
             ))}
+            <a href="https://maxdahal.github.io/uxlabs/" target="_blank" rel="noopener noreferrer">uxlabs<span className="sr-only"> (opens in a new tab)</span></a>
             <a href={profile.resume} target="_blank" rel="noopener">Resume (PDF)</a>
             <a href="#contact" aria-haspopup="dialog">Contact</a>
           </nav>

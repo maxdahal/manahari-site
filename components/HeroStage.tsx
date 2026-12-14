@@ -58,6 +58,20 @@ export function HeroStage({ status, resume }: { status: string; resume: string }
           <li key={name}>{name}</li>
         ))}
       </ul>
+
+      <a
+        className="hero-ship"
+        href="https://maxdahal.github.io/uxlabs/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span className="hero-ship__tag">New</span>
+        <span className="hero-ship__text">
+          <b>uxlabs</b> · Free local UX research tools, 16 UX guides, and a React npm package
+        </span>
+        <span className="hero-ship__go" aria-hidden="true">Open ↗</span>
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
     </section>
   );
 }

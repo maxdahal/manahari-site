@@ -2482,6 +2482,69 @@ body::after, .rdlg::after { display: none; }
   letter-spacing: -0.01em !important;
 }
 
+.hero-ship {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: clamp(28px, 3.5vw, 40px);
+  padding: 8px 18px 8px 10px;
+  max-width: min(100%, 44rem);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.04);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+.hero-ship:hover {
+  border-color: var(--color-link);
+  transform: translateY(-1px);
+}
+.hero-ship:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+.hero-ship__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.hero-ship__text {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-muted-foreground);
+}
+.hero-ship__text b {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+.hero-ship__go {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-link);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .hero-ship {
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ship { transition: none; }
+  .hero-ship:hover { transform: none; }
+}
+
 /* Case studies: pure white elevated studio cards on the warm canvas */
 main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 .wx-grid {
@@ -2649,7 +2712,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 
 /* StudyRoom pure white feature card & centered Art banner */
 .built { padding-top: var(--section-gap); }
-.built__list { margin: 0; border-top: 0; border-bottom: 0; }
+.built__list { margin: 0; border-top: 0; border-bottom: 0; display: flex; flex-direction: column; gap: clamp(20px, 2.5vw, 32px); }
 .built__card {
   padding: clamp(24px, 3vw, 36px) !important;
   border-radius: 22px;
@@ -2657,7 +2720,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.04);
   border-bottom: 0 !important;
 }
-.built__fig img, .ba { border: 0 !important; border-radius: 14px !important; box-shadow: none; }
+.built__fig img, .ba { border: 1px solid var(--color-border) !important; border-radius: 14px !important; box-shadow: none; }
 .built__acts .btn { border-radius: 999px; }
 .about-mini:not(#_) {
   display: flex;

@@ -8,6 +8,16 @@ type Pic = { src: string; small?: string; w: number; h: number; alt: string };
 /* before: a plain Canvas shot of the same page, shown in a before/after slider */
 const ITEMS: { title: string; meta: string; text: string; href: string; cta: string; storeHref?: string; storeCta?: string; img: Pic & { small: string }; before?: Pic }[] = [
   {
+    title: "uxlabs",
+    meta: "Web app & npm package · 2026",
+    text: "UX research tools and templates are often locked behind expensive subscriptions or sign-up walls. I designed and built uxlabs, a free web app with 10 interactive tools, 19 templates, 7 study workflows, and 16 UX guides that run locally in your browser with no account and zero tracking. The 9 checkers and calculators are also published on npm as a zero-dependency React package.",
+    storeHref: "https://maxdahal.github.io/uxlabs/",
+    storeCta: "Open uxlabs",
+    href: "https://www.npmjs.com/package/uxlabs",
+    cta: "View on npm",
+    img: { src: "/images/uxlabs-1600.jpg", small: "/images/uxlabs-800.jpg", w: 1600, h: 900, alt: "uxlabs homepage showing the local UX research tools header, privacy guarantees, and interactive WCAG contrast checker" },
+  },
+  {
     title: "StudyRoom for Canvas",
     meta: "Chrome extension · 2026",
     text: "Canvas holds every syllabus, grade and deadline, but its layout feels cramped. I designed and built StudyRoom, a Chrome extension that gives Canvas light and dark themes, a deadline panel and a focus timer without hiding anything Canvas shows. It runs in the browser and collects no data.",

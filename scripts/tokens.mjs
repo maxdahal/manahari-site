@@ -16,16 +16,16 @@ export const scales={primary:P,neutral:N,redline:R,green:G};
 // cards and warm stone neutrals. Dark mode stays true black #000000 page + #1C1C1E cards.
 // Every pair passes WCAG AA in light and dark via check-contrast.mjs.
 export const light={
-  background:'#E7E4DD', foreground:'#1C1B18', card:'#EFECE5', 'card-foreground':'#1C1B18', popover:'#F3F1EA', 'popover-foreground':'#1C1B18',
+  background:'#EAE8E2', foreground:'#1C1B18', card:'#FAF9F6', 'card-foreground':'#1C1B18', popover:'#FCFBF8', 'popover-foreground':'#1C1B18',
   primary:'#0058B8', 'primary-foreground':'#FFFFFF', 'primary-hover':'#004696', secondary:'#C7DFFF', 'secondary-foreground':'#003A80',
-  muted:'#DBD7CE', 'muted-foreground':'#4A4741', accent:'#C7DFFF', 'accent-foreground':'#003A80',
-  destructive:'#BD0013', 'destructive-foreground':'#FFFFFF', border:'#CFCAC0', input:'#706C64', ring:'#0058B8', link:'#0052AD', error:'#BD0013',
+  muted:'#DDD9D0', 'muted-foreground':'#4A4741', accent:'#C7DFFF', 'accent-foreground':'#003A80',
+  destructive:'#BD0013', 'destructive-foreground':'#FFFFFF', border:'#D3CFC5', input:'#726E66', ring:'#0058B8', link:'#0052AD', error:'#BD0013',
   redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#249F47', 'green-text':'#0052AD'};
 export const dark={
-  background:'#101011', foreground:'#F2F1EC', card:'#1B1B1D', 'card-foreground':'#F2F1EC', popover:'#262629', 'popover-foreground':'#F2F1EC',
+  background:'#101011', foreground:'#F2F1EC', card:'#1D1D20', 'card-foreground':'#F2F1EC', popover:'#27272A', 'popover-foreground':'#F2F1EC',
   primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#123354', 'secondary-foreground':'#8CC4FF',
-  muted:'#262629', 'muted-foreground':'#A1A09B', accent:'#123354', 'accent-foreground':'#8CC4FF',
-  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#333336', input:'#7E7D78', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
+  muted:'#27272A', 'muted-foreground':'#A1A09B', accent:'#123354', 'accent-foreground':'#8CC4FF',
+  destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#343438', input:'#7E7D78', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',
   redline:R[400], 'redline-foreground':'#000000', 'redline-text':R[300], green:'#30D158', 'green-text':'#4DA3FF'};
 // pairs from the skill's verification checklist: [fg, bg, min, label]
 export const pairs=()=>[

@@ -22,7 +22,7 @@ export const light={
   destructive:'#BD0013', 'destructive-foreground':'#FFFFFF', border:'#D3CFC5', input:'#726E66', ring:'#0058B8', link:'#0052AD', error:'#BD0013',
   redline:R[500], 'redline-foreground':'#FFFFFF', 'redline-text':R[600], green:'#249F47', 'green-text':'#0052AD'};
 export const dark={
-  background:'#101011', foreground:'#F2F1EC', card:'#1D1D20', 'card-foreground':'#F2F1EC', popover:'#27272A', 'popover-foreground':'#F2F1EC',
+  background:'#101011', foreground:'#F2F1EC', card:'#101011', 'card-foreground':'#F2F1EC', popover:'#222225', 'popover-foreground':'#F2F1EC',
   primary:'#0071E3', 'primary-foreground':'#FFFFFF', 'primary-hover':'#005BB5', secondary:'#123354', 'secondary-foreground':'#8CC4FF',
   muted:'#27272A', 'muted-foreground':'#A1A09B', accent:'#123354', 'accent-foreground':'#8CC4FF',
   destructive:'#D70015', 'destructive-foreground':'#FFFFFF', border:'#343438', input:'#7E7D78', ring:'#0A84FF', link:'#4DA3FF', error:'#FF6961',

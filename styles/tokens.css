@@ -99,9 +99,9 @@
 .dark {
   --color-background: #101011;
   --color-foreground: #F2F1EC;
-  --color-card: #1D1D20;
+  --color-card: #101011;
   --color-card-foreground: #F2F1EC;
-  --color-popover: #27272A;
+  --color-popover: #222225;
   --color-popover-foreground: #F2F1EC;
   --color-primary: #0071E3;
   --color-primary-foreground: #FFFFFF;
@@ -129,9 +129,9 @@
   :root:not(.light) {
     --color-background: #101011;
     --color-foreground: #F2F1EC;
-    --color-card: #1D1D20;
+    --color-card: #101011;
     --color-card-foreground: #F2F1EC;
-    --color-popover: #27272A;
+    --color-popover: #222225;
     --color-popover-foreground: #F2F1EC;
     --color-primary: #0071E3;
     --color-primary-foreground: #FFFFFF;

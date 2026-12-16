@@ -4020,8 +4020,19 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root body .ap-case .case-section .gallery figure:not(#_):not(#_) { justify-content: start; justify-items: start; }
 :root body .ap-case .case-section :is(figure, .split, .gallery, .viz) + :is(p, h4, dl, ul, .pairs):not(#_):not(#_) { margin-top: 28px; }
 
-/* Solid, clearly separated cards over the grainy canvas */
+/* Solid, clearly separated cards over the grainy canvas in light mode;
+   in dark mode, cards match the grainy page background with a subtle border. */
 :root body :is(.tile:not(.tile--dark), .bento__card, .built__card, .about-mini, .ap-more__list a):not(#_):not(#_) {
   background: var(--color-card);
   box-shadow: var(--card-shadow);
+}
+:root.dark body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a):not(#_):not(#_) {
+  background: transparent;
+  box-shadow: var(--card-shadow);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a):not(#_):not(#_) {
+    background: transparent;
+    box-shadow: var(--card-shadow);
+  }
 }

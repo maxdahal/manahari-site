@@ -13,7 +13,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28 0 0 0 0 0.25 0 0 0 0 0.20 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E");
   --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.36 0 0 0 0 0.31 0 0 0 0 0.23 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23m)'/%3E%3C/svg%3E");
-  --card-shadow: 0 1px 2px rgb(28 25 22 / 0.06), 0 8px 22px -8px rgb(28 25 22 / 0.11), inset 0 0 0 1px rgb(28 25 22 / 0.18);
+  --card-shadow: 0 0 0 1px rgb(28 25 22 / 0.18), 0 1px 2px rgb(28 25 22 / 0.06), 0 8px 22px -8px rgb(28 25 22 / 0.11);
   color-scheme: light;
 }
 :root.dark {
@@ -4021,21 +4021,316 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root body .ap-case .case-section :is(figure, .split, .gallery, .viz) + :is(p, h4, dl, ul, .pairs):not(#_):not(#_) { margin-top: 28px; }
 
 /* Atlas-matched border-driven warm-paper cards with soft elevation in light mode;
-   in dark mode, cards match the grainy page background with a subtle border. */
-:root body :is(.tile:not(.tile--dark), .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a, .hero-calm__status, .hero-ship):not(#_):not(#_) {
+   in dark mode, cards match the grainy page background with a subtle border.
+   Applies across homepage, detailed case studies (/work/*), and /about. */
+:root body :is(
+  .tile:not(.tile--dark),
+  .bento__card,
+  .bento__photo,
+  .built__card,
+  .about-mini,
+  .hero-calm__status,
+  .hero-ship,
+  .wx-card__link,
+  .ap-stats li,
+  .ap-takeaways li,
+  .ap-more__list a,
+  .ap-body .case-section > .figure,
+  .ap-body .case-section > div:not([class]),
+  .ap-body :is(.split__fig, .gallery:not(.gallery--c5) figure) > img,
+  .viz,
+  .tbud,
+  .phases-fig,
+  .csb,
+  .lproto,
+  .kusb,
+  .project,
+  .version:not(.version--kept),
+  .ba,
+  .cs__cover,
+  .cs__nums > li,
+  .cs__details,
+  .takeaways li,
+  .about-hero,
+  .about-detail,
+  .about-facts > div,
+  .approach li,
+  .journey,
+  .gt,
+  .skills > div,
+  .recog__research,
+  .award:not(.award--featured),
+  .art-tile
+):not(#_):not(#_):not(#_):not(#_) {
   background: rgb(255 255 255 / 0.22);
   border-color: transparent;
   box-shadow: var(--card-shadow);
 }
-:root.dark body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a, .hero-calm__status, .hero-ship):not(#_):not(#_) {
+:root body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
+  background: rgb(255 255 255 / 0.22);
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--color-redline), 0 1px 2px rgb(28 25 22 / 0.06), 0 8px 22px -8px rgb(28 25 22 / 0.11);
+}
+:root body :is(.ba, .kusb):not(#_):not(#_):not(#_):not(#_) {
+  border: 0 !important;
+  border-radius: var(--ap-radius);
+}
+/* Nested recessed wells inside interactive demos & diagrams stay translucent so paper grain breathes through */
+:root body :is(
+  .csb__stage,
+  .csb__rule,
+  .csb__code,
+  .csb__props > div,
+  .lwf__board,
+  .tree__groups > li,
+  .chain li,
+  .concepts li,
+  .kutok li,
+  .anat__page,
+  .viz__tabs button:not([aria-selected="true"])
+):not(#_):not(#_):not(#_):not(#_) {
+  background: rgb(28 25 22 / 0.04);
+  border: 1px solid rgb(28 25 22 / 0.12) !important;
+  box-shadow: none;
+}
+:root body .concepts li.is-kept:not(#_):not(#_):not(#_):not(#_) {
+  border: 2px solid var(--color-green-text) !important;
+}
+:root body .chain__row:last-child li:last-child:not(#_):not(#_):not(#_):not(#_) {
+  border-color: var(--color-green-text) !important;
+}
+:root body .lwf__zone:not(.is-on):not(#_):not(#_):not(#_):not(#_) {
+  background: rgb(255 255 255 / 0.26);
+}
+:root body .compare--beforeafter .compare__col.is-last:not(#_):not(#_):not(#_):not(#_) {
+  background: color-mix(in srgb, var(--color-green-text) 7%, transparent);
+}
+:root body .ap-more__list a:hover:not(#_):not(#_):not(#_):not(#_) {
+  box-shadow: 0 0 0 1px rgb(28 25 22 / 0.28), 0 2px 6px rgb(28 25 22 / 0.08), 0 14px 28px -12px rgb(28 25 22 / 0.16);
+}
+
+:root.dark body :is(
+  .tile,
+  .bento__card,
+  .bento__photo,
+  .built__card,
+  .about-mini,
+  .hero-calm__status,
+  .hero-ship,
+  .wx-card__link,
+  .ap-stats li,
+  .ap-takeaways li,
+  .ap-more__list a,
+  .ap-body .case-section > .figure,
+  .ap-body .case-section > div:not([class]),
+  .ap-body :is(.split__fig, .gallery:not(.gallery--c5) figure) > img,
+  .viz,
+  .tbud,
+  .phases-fig,
+  .csb,
+  .lproto,
+  .kusb,
+  .project,
+  .version:not(.version--kept),
+  .ba,
+  .cs__cover,
+  .cs__nums > li,
+  .cs__details,
+  .takeaways li,
+  .about-hero,
+  .about-detail,
+  .about-facts > div,
+  .approach li,
+  .journey,
+  .gt,
+  .skills > div,
+  .recog__research,
+  .award:not(.award--featured),
+  .art-tile
+):not(#_):not(#_):not(#_):not(#_) {
   background: transparent;
   border-color: transparent;
   box-shadow: var(--card-shadow);
 }
+:root.dark body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-redline);
+}
+:root.dark body :is(
+  .csb__stage,
+  .csb__rule,
+  .csb__code,
+  .csb__props > div,
+  .lwf__board,
+  .tree__groups > li,
+  .chain li,
+  .concepts li,
+  .kutok li,
+  .anat__page,
+  .viz__tabs button:not([aria-selected="true"])
+):not(#_):not(#_):not(#_):not(#_) {
+  background: rgb(255 252 245 / 0.035);
+  border: 1px solid rgb(255 252 245 / 0.09) !important;
+  box-shadow: none;
+}
+:root.dark body .lwf__zone:not(.is-on):not(#_):not(#_):not(#_):not(#_) {
+  background: rgb(255 252 245 / 0.04);
+}
+:root.dark body .ap-more__list a:hover:not(#_):not(#_):not(#_):not(#_) {
+  box-shadow: 0 0 0 1px rgb(255 252 245 / 0.20);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root:not(.light) body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a, .hero-calm__status, .hero-ship):not(#_):not(#_) {
+  :root:not(.light) body :is(
+    .tile,
+    .bento__card,
+    .bento__photo,
+    .built__card,
+    .about-mini,
+    .hero-calm__status,
+    .hero-ship,
+    .wx-card__link,
+    .ap-stats li,
+    .ap-takeaways li,
+    .ap-more__list a,
+    .ap-body .case-section > .figure,
+    .ap-body .case-section > div:not([class]),
+    .ap-body :is(.split__fig, .gallery:not(.gallery--c5) figure) > img,
+    .viz,
+    .tbud,
+    .phases-fig,
+    .csb,
+    .lproto,
+    .kusb,
+    .project,
+    .version:not(.version--kept),
+    .ba,
+    .cs__cover,
+    .cs__nums > li,
+    .cs__details,
+    .takeaways li,
+    .about-hero,
+    .about-detail,
+    .about-facts > div,
+    .approach li,
+    .journey,
+    .gt,
+    .skills > div,
+    .recog__research,
+    .award:not(.award--featured),
+    .art-tile
+  ):not(#_):not(#_):not(#_):not(#_) {
     background: transparent;
     border-color: transparent;
     box-shadow: var(--card-shadow);
+  }
+  :root:not(.light) body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--color-redline);
+  }
+  :root:not(.light) body :is(
+    .csb__stage,
+    .csb__rule,
+    .csb__code,
+    .csb__props > div,
+    .lwf__board,
+    .tree__groups > li,
+    .chain li,
+    .concepts li,
+    .kutok li,
+    .anat__page,
+    .viz__tabs button:not([aria-selected="true"])
+  ):not(#_):not(#_):not(#_):not(#_) {
+    background: rgb(255 252 245 / 0.035);
+    border: 1px solid rgb(255 252 245 / 0.09) !important;
+    box-shadow: none;
+  }
+  :root:not(.light) body .lwf__zone:not(.is-on):not(#_):not(#_):not(#_):not(#_) {
+    background: rgb(255 252 245 / 0.04);
+  }
+  :root:not(.light) body .ap-more__list a:hover:not(#_):not(#_):not(#_):not(#_) {
+    box-shadow: 0 0 0 1px rgb(255 252 245 / 0.20);
+  }
+}
+
+/* Detailed case study left TOC rail: Notion/Atlas-matched warm neutral active highlight,
+   clean symmetric pill padding (never clips text), and crisp bordered "Try it" badge. */
+:root body .ap-side .toc:not(#_):not(#_):not(#_) {
+  padding-left: 2px;
+}
+:root body .ap-side .toc__acts a:not(.toc__try):not(#_):not(#_) {
+  padding: 6px 12px 6px 34px;
+}
+:root body .ap-side .toc__part a:not(.toc__try):not(#_):not(#_) {
+  padding: 6px 12px 6px 50px;
+}
+:root body .ap-side .toc__hasplay > a[data-level]:not(#_):not(#_) {
+  flex: 1 1 auto;
+}
+:root body .ap-side .toc__hasplay:has(> a.toc__try) > a[data-level]:not(#_):not(#_) {
+  flex: 0 1 auto;
+}
+:root body .ap-side .toc__acts a:not(.toc__try)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 22px;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  transition: background-color 160ms ease;
+}
+:root body .ap-side .toc__part a:not(.toc__try)::before {
+  left: 38px;
+}
+:root body .ap-side .toc__acts a:not(.toc__try):hover::before {
+  background: rgb(28 25 22 / 0.05);
+}
+:root body .ap-side .toc__acts a[aria-current="true"]:not(.toc__try)::before {
+  background: rgb(28 25 22 / 0.10);
+  box-shadow: none;
+  animation: none;
+}
+:root body .toc__try:not(#_):not(#_) {
+  --g-ink: var(--color-link);
+  --g-tint: rgb(0 88 184 / 0.09);
+  --g-edge: rgb(0 88 184 / 0.24);
+  --g-solid: var(--color-primary);
+  --g-solid-ink: var(--color-primary-foreground);
+}
+:root body .toc__try--in:not(#_):not(#_) {
+  margin-left: 0;
+  margin-top: 2px;
+  padding: 1px 8px;
+  vertical-align: middle;
+}
+:root.dark body .ap-side .toc__acts a:not(.toc__try):hover::before {
+  background: rgb(255 252 245 / 0.045);
+}
+:root.dark body .ap-side .toc__acts a[aria-current="true"]:not(.toc__try)::before {
+  background: rgb(255 252 245 / 0.09);
+}
+:root.dark body .toc__try:not(#_):not(#_) {
+  --g-ink: #8CC4FF;
+  --g-tint: rgb(77 163 255 / 0.14);
+  --g-edge: rgb(77 163 255 / 0.28);
+  --g-solid: var(--color-primary);
+  --g-solid-ink: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) body .ap-side .toc__acts a:not(.toc__try):hover::before {
+    background: rgb(255 252 245 / 0.045);
+  }
+  :root:not(.light) body .ap-side .toc__acts a[aria-current="true"]:not(.toc__try)::before {
+    background: rgb(255 252 245 / 0.09);
+  }
+  :root:not(.light) body .toc__try:not(#_):not(#_) {
+    --g-ink: #8CC4FF;
+    --g-tint: rgb(77 163 255 / 0.14);
+    --g-edge: rgb(77 163 255 / 0.28);
+    --g-solid: var(--color-primary);
+    --g-solid-ink: #FFFFFF;
   }
 }

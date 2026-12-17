@@ -171,7 +171,7 @@ export function Toc({ acts }: { acts: Act[] }) {
                 aria-current={(it.level ? active === it.id : openAct === it.id && (active === it.id || singlePartActs.has(it.id))) ? "true" : undefined}
               >
                 {it.title}
-                {it.play ? <span className="toc__try toc__try--in" aria-hidden="true">Try it</span> : null}
+                {it.play ? <>{" "}<span className="toc__try toc__try--in" aria-hidden="true">Try it</span></> : null}
               </a>
               {it.tryId && openAct !== it.id ? (
                 <a className="toc__try" href={`#${it.tryId}`}>

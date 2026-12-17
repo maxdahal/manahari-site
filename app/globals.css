@@ -13,7 +13,7 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28 0 0 0 0 0.25 0 0 0 0 0.20 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E");
   --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.36 0 0 0 0 0.31 0 0 0 0 0.23 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23m)'/%3E%3C/svg%3E");
-  --card-shadow: 0 1px 2px rgb(32 28 22 / 0.04), 0 10px 26px -12px rgb(32 28 22 / 0.09), 0 0 0 1px rgb(32 28 22 / 0.08);
+  --card-shadow: 0 1px 2px rgb(28 25 22 / 0.06), 0 8px 22px -8px rgb(28 25 22 / 0.11), inset 0 0 0 1px rgb(28 25 22 / 0.18);
   color-scheme: light;
 }
 :root.dark {
@@ -4020,19 +4020,22 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root body .ap-case .case-section .gallery figure:not(#_):not(#_) { justify-content: start; justify-items: start; }
 :root body .ap-case .case-section :is(figure, .split, .gallery, .viz) + :is(p, h4, dl, ul, .pairs):not(#_):not(#_) { margin-top: 28px; }
 
-/* Solid, clearly separated cards over the grainy canvas in light mode;
+/* Atlas-matched border-driven warm-paper cards with soft elevation in light mode;
    in dark mode, cards match the grainy page background with a subtle border. */
-:root body :is(.tile:not(.tile--dark), .bento__card, .built__card, .about-mini, .ap-more__list a):not(#_):not(#_) {
-  background: var(--color-card);
+:root body :is(.tile:not(.tile--dark), .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a, .hero-calm__status, .hero-ship):not(#_):not(#_) {
+  background: rgb(255 255 255 / 0.22);
+  border-color: transparent;
   box-shadow: var(--card-shadow);
 }
-:root.dark body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a):not(#_):not(#_) {
+:root.dark body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a, .hero-calm__status, .hero-ship):not(#_):not(#_) {
   background: transparent;
+  border-color: transparent;
   box-shadow: var(--card-shadow);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not(.light) body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a):not(#_):not(#_) {
+  :root:not(.light) body :is(.tile, .bento__card, .bento__photo, .built__card, .about-mini, .ap-more__list a, .hero-calm__status, .hero-ship):not(#_):not(#_) {
     background: transparent;
+    border-color: transparent;
     box-shadow: var(--card-shadow);
   }
 }

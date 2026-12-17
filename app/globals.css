@@ -13,21 +13,24 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.28 0 0 0 0 0.25 0 0 0 0 0.20 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E");
   --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.36 0 0 0 0 0.31 0 0 0 0 0.23 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23m)'/%3E%3C/svg%3E");
-  --card-shadow: 0 0 0 1px rgb(28 25 22 / 0.18), 0 1px 2px rgb(28 25 22 / 0.06), 0 8px 22px -8px rgb(28 25 22 / 0.11);
+  --card-shadow: 0 0 0 1px rgb(28 25 22 / 0.16), 0 2px 4px rgb(28 25 22 / 0.07), 0 12px 28px -8px rgb(28 25 22 / 0.15), 0 24px 44px -18px rgb(28 25 22 / 0.10);
+  --card-shadow-hover: 0 0 0 1px rgb(28 25 22 / 0.24), 0 4px 10px rgb(28 25 22 / 0.09), 0 18px 36px -10px rgb(28 25 22 / 0.20), 0 28px 52px -20px rgb(28 25 22 / 0.12);
   color-scheme: light;
 }
 :root.dark {
   color-scheme: dark;
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='dp'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.94 0 0 0 0 0.92 0 0 0 0 0.87 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23dp)'/%3E%3C/svg%3E");
   --paper-mottle: none;
-  --card-shadow: 0 0 0 1px rgb(255 252 245 / 0.09);
+  --card-shadow: 0 0 0 1px rgb(255 252 245 / 0.10), inset 0 1px 0 rgb(255 252 245 / 0.05), 0 4px 10px rgb(0 0 0 / 0.36), 0 16px 36px -10px rgb(0 0 0 / 0.56);
+  --card-shadow-hover: 0 0 0 1px rgb(255 252 245 / 0.18), inset 0 1px 0 rgb(255 252 245 / 0.08), 0 6px 14px rgb(0 0 0 / 0.44), 0 22px 44px -10px rgb(0 0 0 / 0.68);
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
     --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='dp'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.94 0 0 0 0 0.92 0 0 0 0 0.87 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23dp)'/%3E%3C/svg%3E");
     --paper-mottle: none;
-    --card-shadow: 0 0 0 1px rgb(255 252 245 / 0.09);
+    --card-shadow: 0 0 0 1px rgb(255 252 245 / 0.10), inset 0 1px 0 rgb(255 252 245 / 0.05), 0 4px 10px rgb(0 0 0 / 0.36), 0 16px 36px -10px rgb(0 0 0 / 0.56);
+    --card-shadow-hover: 0 0 0 1px rgb(255 252 245 / 0.18), inset 0 1px 0 rgb(255 252 245 / 0.08), 0 6px 14px rgb(0 0 0 / 0.44), 0 22px 44px -10px rgb(0 0 0 / 0.68);
   }
 }
 
@@ -4066,10 +4069,13 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   border-color: transparent;
   box-shadow: var(--card-shadow);
 }
+:root body .tile.tile--dark:not(#_):not(#_):not(#_):not(#_) {
+  box-shadow: var(--card-shadow);
+}
 :root body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
   background: rgb(255 255 255 / 0.22);
   border-color: transparent;
-  box-shadow: 0 0 0 1.5px var(--color-redline), 0 1px 2px rgb(28 25 22 / 0.06), 0 8px 22px -8px rgb(28 25 22 / 0.11);
+  box-shadow: 0 0 0 1.5px var(--color-redline), 0 2px 4px rgb(28 25 22 / 0.07), 0 12px 28px -8px rgb(28 25 22 / 0.15), 0 24px 44px -18px rgb(28 25 22 / 0.10);
 }
 :root body :is(.ba, .kusb):not(#_):not(#_):not(#_):not(#_) {
   border: 0 !important;
@@ -4105,8 +4111,8 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root body .compare--beforeafter .compare__col.is-last:not(#_):not(#_):not(#_):not(#_) {
   background: color-mix(in srgb, var(--color-green-text) 7%, transparent);
 }
-:root body .ap-more__list a:hover:not(#_):not(#_):not(#_):not(#_) {
-  box-shadow: 0 0 0 1px rgb(28 25 22 / 0.28), 0 2px 6px rgb(28 25 22 / 0.08), 0 14px 28px -12px rgb(28 25 22 / 0.16);
+:root body :is(.built__card, .ap-more__list a, .hero-ship):hover:not(#_):not(#_):not(#_):not(#_) {
+  box-shadow: var(--card-shadow-hover);
 }
 
 :root.dark body :is(
@@ -4155,7 +4161,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root.dark body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
   background: transparent;
   border-color: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--color-redline);
+  box-shadow: 0 0 0 1.5px var(--color-redline), 0 4px 10px rgb(0 0 0 / 0.36), 0 16px 36px -10px rgb(0 0 0 / 0.56);
 }
 :root.dark body :is(
   .csb__stage,
@@ -4177,8 +4183,8 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root.dark body .lwf__zone:not(.is-on):not(#_):not(#_):not(#_):not(#_) {
   background: rgb(255 252 245 / 0.04);
 }
-:root.dark body .ap-more__list a:hover:not(#_):not(#_):not(#_):not(#_) {
-  box-shadow: 0 0 0 1px rgb(255 252 245 / 0.20);
+:root.dark body :is(.built__card, .ap-more__list a, .hero-ship):hover:not(#_):not(#_):not(#_):not(#_) {
+  box-shadow: var(--card-shadow-hover);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -4228,7 +4234,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   :root:not(.light) body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
     background: transparent;
     border-color: transparent;
-    box-shadow: inset 0 0 0 1.5px var(--color-redline);
+    box-shadow: 0 0 0 1.5px var(--color-redline), 0 4px 10px rgb(0 0 0 / 0.36), 0 16px 36px -10px rgb(0 0 0 / 0.56);
   }
   :root:not(.light) body :is(
     .csb__stage,
@@ -4250,8 +4256,8 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   :root:not(.light) body .lwf__zone:not(.is-on):not(#_):not(#_):not(#_):not(#_) {
     background: rgb(255 252 245 / 0.04);
   }
-  :root:not(.light) body .ap-more__list a:hover:not(#_):not(#_):not(#_):not(#_) {
-    box-shadow: 0 0 0 1px rgb(255 252 245 / 0.20);
+  :root:not(.light) body :is(.built__card, .ap-more__list a, .hero-ship):hover:not(#_):not(#_):not(#_):not(#_) {
+    box-shadow: var(--card-shadow-hover);
   }
 }
 

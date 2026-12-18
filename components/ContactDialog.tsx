@@ -37,14 +37,30 @@ export function CopyEmail({ className = "btn btn--line" }: { className?: string 
    it, so the header, the footer and the case studies share one dialog. */
 export function ContactDialog() {
   const dlg = useRef<HTMLDialogElement>(null);
-  const open = () => { if (!dlg.current?.open) dlg.current?.showModal(); };
+  /* the dialog grows out of the link that opened it (origin-aware); with no link, from its centre */
+  const from = useRef<{ x: number; y: number } | null>(null);
+  const open = () => {
+    const d = dlg.current;
+    if (!d || d.open) return;
+    d.showModal();
+    const r = d.getBoundingClientRect();
+    d.style.transformOrigin = from.current ? `${from.current.x - r.left}px ${from.current.y - r.top}px` : "";
+    from.current = null;
+  };
   const close = () => dlg.current?.close();
 
   useEffect(() => {
     const check = () => { if (location.hash === "#contact") open(); };
+    const note = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href="#contact"], a[href$="/#contact"]');
+      if (!a) return;
+      const r = a.getBoundingClientRect();
+      from.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    };
     check();
     addEventListener("hashchange", check);
-    return () => removeEventListener("hashchange", check);
+    document.addEventListener("click", note, true);
+    return () => { removeEventListener("hashchange", check); document.removeEventListener("click", note, true); };
   }, []);
   function onClose() {
     if (location.hash === "#contact") history.replaceState(null, "", location.pathname + location.search);

@@ -21,6 +21,9 @@ export function Toc({ acts }: { acts: Act[] }) {
   const [active, setActive] = useState(ids[0]);
   const listRef = useRef<HTMLOListElement>(null);
   const [geo, setGeo] = useState<{ d: string; h: number; lit: number }>({ d: "", h: 0, lit: 0 });
+  /* the highlight band: one element that glides to the item being read (pill glide) */
+  const [band, setBand] = useState<{ y: number; h: number; x: number; w: number } | null>(null);
+  const [bandLive, setBandLive] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -90,7 +93,7 @@ export function Toc({ acts }: { acts: Act[] }) {
     if (!list) return;
     const links = [...list.querySelectorAll<HTMLAnchorElement>("a[data-level]")];
     // the bar layout (narrow screens) has no track
-    if (!links.length || getComputedStyle(list).display === "flex") return;
+    if (!links.length || getComputedStyle(list).display === "flex") { setBand(null); return; }
     const base = list.getBoundingClientRect().top;
     let d = "";
     let lit = 0;
@@ -110,9 +113,22 @@ export function Toc({ acts }: { acts: Act[] }) {
       if (a.getAttribute("aria-current") === "true" || a.dataset.read === "true") lit = bottom;
     });
     setGeo({ d, h: list.offsetHeight, lit: Math.max(0, lit) });
+    const on = links.find((a) => a.getAttribute("aria-current") === "true");
+    if (on) {
+      const r = on.getBoundingClientRect();
+      const l = list.getBoundingClientRect();
+      const inset = on.dataset.level === "1" ? 38 : 22; // where the band starts, as the per-link band did
+      setBand({ y: r.top - base, h: r.height, x: r.left - l.left + inset, w: r.width - inset });
+    } else setBand(null);
   }, []);
 
   useLayoutEffect(() => { measure(); }, [measure, openAct, active]);
+  // slide only after the band's first placement has painted
+  useEffect(() => {
+    if (!band || bandLive) return;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setBandLive(true)));
+    return () => cancelAnimationFrame(id);
+  }, [band, bandLive]);
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -151,7 +167,14 @@ export function Toc({ acts }: { acts: Act[] }) {
         </svg>
         On this page
       </p>
-      <div className="toc__body">
+      <div className="toc__body" data-band={band ? (bandLive ? "live" : "placed") : undefined}>
+        {band ? (
+          <span
+            className="toc__band"
+            aria-hidden="true"
+            style={{ transform: `translate(${band.x}px, ${band.y}px)`, width: band.w, height: band.h }}
+          />
+        ) : null}
         <svg className="toc__track" width="28" height={geo.h} aria-hidden="true">
           <defs>
             <clipPath id="toc-lit"><rect className="toc__litrect" x="0" y="0" width="28" height={geo.lit} /></clipPath>

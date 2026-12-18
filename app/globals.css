@@ -1559,6 +1559,7 @@ body:has(.cs) { --max: 1440px; }
 .copy-mail { display: inline-flex; align-items: center; gap: 8px; }
 .copy-mail svg { width: 18px; height: 18px; flex: none; }
 .copy-mail.is-done svg { color: var(--color-green-text, #2e9e5b); }
+.btn--primary.copy-mail.is-done svg { color: currentColor; } /* on the blue button the blue tick vanished */
 @media (max-width: 560px) {
   .rfacts > div, .cdlg__list > div { grid-template-columns: 1fr; }
 }
@@ -4339,4 +4340,51 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
     --g-solid: var(--color-primary);
     --g-solid-ink: #FFFFFF;
   }
+}
+
+/* =================================================================
+   Craft motion (Dec 18, 2026), the same four touches as SDIS Atlas.
+   Press squash   buttons shrink a little while pressed and spring back.
+   Rail glide     the case rail's highlight band slides to the part being
+                  read (components/Toc.tsx).
+   Origin menus   the section list grows out of its button; the contact
+                  dialog grows out of the link that opened it.
+   Copied pop     "Email copied" pops its check mark in.
+   All of it is off with reduced motion.
+   ================================================================= */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root :is(.btn, .theme-btn, .menu-btn, .nav__cta, .secind__btn, .rdlg__close) {
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 180ms ease, scale 180ms var(--ease-spring);
+  }
+  :root :is(.btn, .hbtn, .theme-btn, .menu-btn, .nav__cta, .secind__btn, .rdlg__close):active:not(:disabled) { scale: 0.96; transition-duration: 60ms; }
+
+  .secind__list:not([hidden]) { transform-origin: top left; animation: menu-in 220ms var(--ease-glide) both; }
+  @keyframes menu-in { from { opacity: 0; transform: scale(0.94); } }
+
+  .cdlg[open] { animation: cdlg-in 320ms var(--ease-glide) both; }
+  @keyframes cdlg-in { from { opacity: 0; transform: scale(0.88); } }
+
+  .copy-mail.is-done svg { animation: copied-tick 360ms var(--ease-spring) both; }
+  @keyframes copied-tick { from { opacity: 0; transform: scale(0.4) rotate(-20deg); } }
+}
+/* Case rail band glide: one band slides to the item being read (components/Toc.tsx).
+   Only on the wide rail; the per-link band stays where the band element isn't drawn. */
+.toc__band { display: none; }
+:root body .ap-side .toc__body[data-band] .toc__band { display: block; position: absolute; top: 0; left: 0; z-index: 0; border-radius: 8px; background: rgb(28 25 22 / 0.10); pointer-events: none; }
+:root.dark body .ap-side .toc__body[data-band] .toc__band { background: rgb(255 252 245 / 0.09); }
+@media (prefers-color-scheme: dark) { :root:not(.light) body .ap-side .toc__body[data-band] .toc__band { background: rgb(255 252 245 / 0.09); } }
+:root body .ap-side .toc__body[data-band] .toc__acts { position: relative; z-index: 1; }
+:root body .ap-side .toc__body[data-band] .toc__acts a[aria-current="true"]:not(.toc__try)::before,
+:root.dark body .ap-side .toc__body[data-band] .toc__acts a[aria-current="true"]:not(.toc__try)::before { background: transparent; }
+@media (prefers-color-scheme: dark) { :root:not(.light) body .ap-side .toc__body[data-band] .toc__acts a[aria-current="true"]:not(.toc__try)::before { background: transparent; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root body .ap-side .toc__body[data-band="live"] .toc__band { transition: transform 320ms var(--ease-glide), width 320ms var(--ease-glide), height 320ms var(--ease-glide); }
+}
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  /* phones: the dialog is a bottom sheet, so it rises instead */
+  .cdlg[open] { animation-name: rdlg-in; transform-origin: center bottom !important; }
 }

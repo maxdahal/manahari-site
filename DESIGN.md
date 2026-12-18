@@ -73,6 +73,11 @@ The portfolio is a handoff document: daylight spec paper, ink type, Himalayan bl
 - Engine: GSAP 3.15 ScrollTrigger (pinned version). No ScrollSmoother: native scroll stays, so jump links and focus work. Every effect sits inside `gsap.matchMedia()` under `prefers-reduced-motion: no-preference`; with reduced motion or no JS, all content is visible and static.
 - Scroll reveals (`components/ScrollFx.tsx`, one list of selectors): section heads and case-study blocks rise 36px and fade in once, `expo.out`, 0.9s, staggered in batches. Experience bars grow from their start date, staggered, and the Now line drops in. Reveals use opacity, never visibility, so content stays in the accessibility tree.
 - Arm panel: pins drop in (420ms, `cubic-bezier(0.16,1,0.3,1)`) when the visitor switches designs.
+- Small touches, shared with SDIS Atlas and all off with reduced motion:
+  - **Press squash.** Buttons shrink to 96% while pressed and spring back (`--ease-spring`).
+  - **Rail glide.** On a case study's wide rail, one band slides to the part being read instead of fading in on each row (`components/Toc.tsx`, `--ease-glide`).
+  - **Origin-aware.** The section list grows from its button, and the contact dialog grows out of the link that opened it. On phones the dialog still rises as a sheet.
+  - **Copied pop.** "Email copied" pops its tick in.
 - In-page jumps are scrolled by `components/HashScroll.tsx` (header offset, focus moves to the target), not CSS smooth scrolling. `prefers-reduced-motion` makes jumps instant and removes the pin drop and every GSAP effect.
 
 ## Signature interactions

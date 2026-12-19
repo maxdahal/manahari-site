@@ -29,7 +29,7 @@ const SurgicalConsole: CaseStudy = {
     },
     {
       "value": "100+",
-      "label": "Figma components created and refined across 30+ screens"
+      "label": "Figma components built and updated across 30+ screens"
     }
   ],
   "caveat": "Internal simulation runs of an interactive Figma prototype with systems engineers and fellow interns. No clinical staff took part, so the numbers are an early signal only. To follow NDA and privacy rules, I redrew the screens, changed the arm colors and hid clinical data.",
@@ -131,7 +131,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "The brief asked for video annotation tools. I reframed it: how might we give the whole room a shared picture of what the surgeon sees, without making staff decode machine states?"
+          "text": "The brief asked for video annotation tools. I widened the goal to give the whole room a shared picture of what the surgeon sees, without making staff decode machine states."
         },
         {
           "type": "figure",
@@ -445,7 +445,7 @@ const SurgicalConsole: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "Setup ran one person at a time. I split it into parallel tasks tagged Bedside or Console, and gave the silent Start Case button three states: tasks outstanding, blocked with the reason, and ready."
+          "text": "Setup ran one person at a time. I split it into parallel tasks tagged Bedside or Console, and gave the disabled Start Case button three states: tasks outstanding, blocked with the reason, and ready."
         },
         {
           "type": "figure",
@@ -616,7 +616,7 @@ const SurgicalConsole: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "The runs also caught a tap-through bug, where tapping a tool could mark the live video. The mode now blocks it. This is an early signal from controlled runs: it says nothing about clinical staff under real pressure, voice recognition in a noisy room, or patient safety."
+          "text": "The runs also caught a tap-through bug, where tapping a tool could mark the live video. The mode now blocks it. This is an early signal from controlled runs. It says nothing about clinical staff under real pressure, voice recognition in a noisy room, or patient safety."
         }
       ]
     },
@@ -662,8 +662,8 @@ const SurgicalConsole: CaseStudy = {
   ],
   "takeaways": [
     {
-      "title": "Awareness lives between screens",
-      "text": "Each old screen worked alone. The failure sat between them: which arm, who could see what, and who waited on whom."
+      "title": "Connect what each screen shows",
+      "text": "Each old screen worked on its own, so staff had to piece together which arm had a fault, who could see what, and who waited on whom."
     },
     {
       "title": "In high-stakes UI, design the state before the control",
@@ -671,7 +671,7 @@ const SurgicalConsole: CaseStudy = {
     },
     {
       "title": "Show the one action that matters now",
-      "text": "Stripping every passive control is what made the prototype faster."
+      "text": "Removing passive controls made the prototype faster."
     }
   ],
   actions: [{ label: "Try the glance test", href: "#arm-sandbox", play: true }, { label: "Try the console prototype", href: "#wireframe-to-prototype", play: true }, { label: "Parallel case setup", href: "#case-setup" }],
@@ -1228,7 +1228,7 @@ const KuBrand: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "The site now works two ways: a public guide to the brand, and a workbench communicators use for daily publishing. KU’s websites serve 50,000+ people."
+          "text": "The site now works both as a public guide to the brand and as a daily reference for campus communicators. KU’s websites serve 50,000+ people."
         },
         {
           "type": "pairs",
@@ -1238,7 +1238,7 @@ const KuBrand: CaseStudy = {
               "text": "After launch, central marketing saw fewer requests for logos, hex codes and small site fixes, as staff found them on the brand site."
             },
             {
-              "term": "One source of truth",
+              "term": "One place for brand assets",
               "text": "Communicators across 20+ departments and units now go to one place for guidelines, type rules and downloads."
             },
             {
@@ -1261,8 +1261,8 @@ const KuBrand: CaseStudy = {
   ],
   "takeaways": [
     {
-      "title": "Give non-designers a tool, not a PDF",
-      "text": "A list of hex codes is easy to ignore. Rules people can test while they work are easier to follow."
+      "title": "Give non-designers an interactive tool",
+      "text": "A static PDF of hex codes is easy to ignore. Rules people can test while they work are easier to follow."
     },
     {
       "title": "Settle structure before color",
@@ -1432,22 +1432,22 @@ const Asians: CaseStudy = {
             {
               "value": 90,
               "term": "Want an app",
-              "text": "So: a simple, clear ordering flow."
+              "text": "Built a simple ordering flow."
             },
             {
               "value": 77,
               "term": "Are fine with English only",
-              "text": "So: a language selector, for the rest."
+              "text": "Added a language selector for non-English speakers."
             },
             {
               "value": 100,
               "term": "Want popular dishes",
-              "text": "So: a Popular Items section."
+              "text": "Added a Popular Items section."
             },
             {
               "value": 70,
               "term": "Like loyalty rewards",
-              "text": "So: a loyalty badge and credits."
+              "text": "Added a loyalty badge and credits."
             }
           ]
         }
@@ -2064,7 +2064,7 @@ const Asians: CaseStudy = {
     },
     {
       "title": "Design from what people say",
-      "text": "Language, recommendations and rewards came from guests, not my guesses."
+      "text": "Language, popular dishes, and rewards all came straight from guest survey answers."
     }
   ],
   "part": "I led a volunteer team to design an ordering app.",
@@ -2131,8 +2131,8 @@ const Esri: CaseStudy = {
   "sections": [
     {
       "id": "the-challenge",
-      "stage": "Problem & context",
-      "title": "The challenge",
+      "stage": "Problem",
+      "title": "The problem",
       "blocks": [
         {
           "type": "p",
@@ -2169,8 +2169,8 @@ const Esri: CaseStudy = {
     },
     {
       "id": "audience",
-      "stage": "Problem & context",
-      "title": "Target audience & team dynamics",
+      "stage": "Problem",
+      "title": "Two audiences",
       "blocks": [
         {
           "type": "p",
@@ -2207,7 +2207,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "core-constraint",
-      "stage": "Problem & context",
+      "stage": "Problem",
       "title": "The core constraint",
       "blocks": [
         {
@@ -2237,7 +2237,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "crawl-walk-run",
-      "stage": "Goals & phased execution strategy",
+      "stage": "Phased plan",
       "title": "Crawl, walk, run",
       "blocks": [
         {
@@ -2268,7 +2268,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "four-regions",
-      "stage": "System architecture & information layout",
+      "stage": "Page structure",
       "title": "Four clear regions",
       "blocks": [
         {
@@ -2301,7 +2301,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "calcite-sandbox",
-      "stage": "System architecture & information layout",
+      "stage": "Page structure",
       "title": "Try the one-page docs",
       "blocks": [
         {
@@ -2315,7 +2315,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "decision-1",
-      "stage": "Key design decisions & technical execution",
+      "stage": "Design decisions",
       "title": "Decision 1: Separating design guidance from code specs",
       "blocks": [
         {
@@ -2345,8 +2345,8 @@ const Esri: CaseStudy = {
     },
     {
       "id": "decision-2",
-      "stage": "Key design decisions & technical execution",
-      "title": "Decision 2: Show the rules, don’t describe them",
+      "stage": "Design decisions",
+      "title": "Decision 2: Show visual Do and Don’t cards",
       "blocks": [
         {
           "type": "pairs",
@@ -2375,7 +2375,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "decision-api",
-      "stage": "Key design decisions & technical execution",
+      "stage": "Design decisions",
       "title": "Decision 3: Matching Figma names to code",
       "blocks": [
         {
@@ -2391,7 +2391,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "decision-4",
-      "stage": "Key design decisions & technical execution",
+      "stage": "Design decisions",
       "title": "Decision 4: Live previews and copyable code",
       "blocks": [
         {
@@ -2425,12 +2425,12 @@ const Esri: CaseStudy = {
     },
     {
       "id": "usability-testing",
-      "stage": "Testing, discoverability & results",
-      "title": "Usability testing & iterative feedback",
+      "stage": "Testing and results",
+      "title": "Usability testing",
       "blocks": [
         {
           "type": "p",
-          "text": "I reviewed mockups and ran A/B tests with designers and developers, then refined the navigation and page layouts."
+          "text": "I reviewed mockups and ran A/B tests with designers and developers, then updated the navigation and page layouts."
         },
         {
           "type": "figure",
@@ -2446,7 +2446,7 @@ const Esri: CaseStudy = {
     },
     {
       "id": "measured-impact",
-      "stage": "Testing, discoverability & results",
+      "stage": "Testing and results",
       "title": "Measured impact",
       "blocks": [
         {
@@ -2469,15 +2469,15 @@ const Esri: CaseStudy = {
   ],
   "takeaways": [
     {
-      "title": "Internal documentation is a product",
+      "title": "Treat internal docs like a product",
       "text": "When I gave an internal tool the same care as a public product, designers and engineers saved real time."
     },
     {
-      "title": "Design for dual audiences",
+      "title": "Separate views for designers and developers",
       "text": "Designers and developers read documentation differently. Pages that serve both, without clutter, are the ones that get used."
     },
     {
-      "title": "Build for evolution",
+      "title": "Design templates that grow with the system",
       "text": "A flexible page template made it easy to add new components as the system grew."
     }
   ],
@@ -2500,7 +2500,7 @@ const Luminary: CaseStudy = {
     "role": "UX Designer, AppTeamCarolina",
     "domain": "Accessible campus navigation, iOS",
     "problem": "Map apps miss what students with mobility needs care about: working elevators, slopes and accessible entrances.",
-    "impact": "Accessible routing tested in 50+ student sessions, including students with mobility impairments"
+    "impact": "Accessible routing tested in 50+ student sessions, including 30+ students with mobility impairments"
   },
   "problem": "Commercial map apps miss what students with mobility needs care about on campus: working elevators, steep slopes, accessible entrances and construction detours.",
   "metrics": [
@@ -2544,7 +2544,7 @@ const Luminary: CaseStudy = {
     {
       "id": "problem",
       "stage": "Problem",
-      "title": "Problem and accessibility scope",
+      "title": "The problem",
       "blocks": [
         {
           "type": "p",
@@ -2575,7 +2575,7 @@ const Luminary: CaseStudy = {
       "blocks": [
         {
           "type": "p",
-          "text": "I ran contextual inquiries, semi-structured interviews and 50+ student usability sessions at locations across campus. Participants included students with mobility impairments, and I also talked with campus accessibility liaisons."
+          "text": "I ran contextual inquiries, semi-structured interviews and 50+ student usability sessions at locations across campus. Participants included 30+ students with mobility impairments, and I also talked with campus accessibility liaisons."
         },
         {
           "type": "pairs",
@@ -2604,7 +2604,7 @@ const Luminary: CaseStudy = {
     {
       "id": "phases",
       "stage": "Design",
-      "title": "Phased strategy and route architecture",
+      "title": "Three phases",
       "blocks": [
         {
           "type": "phases",
@@ -2713,7 +2713,7 @@ const Luminary: CaseStudy = {
         },
         {
           "type": "p",
-          "text": "I then refined the user flows and prototypes, and built reusable design-system components and variants that cut interaction steps."
+          "text": "Based on those sessions, I updated the flows and prototypes and built reusable components that cut down the number of steps."
         }
       ]
     }

@@ -9,7 +9,7 @@ type Tab = "design" | "code";
 
 const PROPS = [
   { name: "appearance", type: '"solid" | "outline" | "transparent"', note: "Controls fill vs. border treatment; matches Figma Appearance." },
-  { name: "kind", type: '"brand" | "neutral" | "danger"', note: "Sets semantic intent (primary, secondary, destructive)." },
+  { name: "kind", type: '"brand" | "neutral" | "danger"', note: "Sets button intent (primary, secondary, or danger)." },
   { name: "scale", type: '"s" | "m" | "l"', note: "Adjusts height, padding, and label size together." },
 ];
 

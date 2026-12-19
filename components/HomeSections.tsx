@@ -9,12 +9,12 @@ import { ENTRIES } from "./Timeline";
 const APPROACH = [
   {
     title: "I question the brief",
-    text: "At Karl Storz the brief asked for video annotation tools. I reframed it: help everyone in the operating room see what the surgeon sees, without the surgeon looking away.",
+    text: "At Karl Storz the brief asked for video annotation tools. I widened the goal to help everyone in the operating room see what the surgeon sees, without making the surgeon look away.",
     link: { href: "/work/surgical-console", text: "Luna Surgical Console" },
   },
   {
     title: "I design the system, then the screens",
-    text: "On Luna I wrote the component rules and one alert scale before drawing full screens, then refined 100+ Figma components. At Esri I designed the documentation site for the Calcite design system.",
+    text: "On Luna I wrote the component rules and one alert scale before drawing full screens, then built and updated 100+ Figma components. At Esri I designed the documentation site for the Calcite design system.",
     link: { href: "/work/esri", text: "Esri Calcite" },
   },
   {

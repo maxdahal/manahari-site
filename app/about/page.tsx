@@ -85,7 +85,7 @@ export default function About() {
         </section>
 
         <section className="wrap section" aria-labelledby="skills-h">
-          <h2 className="h2" id="skills-h">Skills and expertise</h2>
+          <h2 className="h2" id="skills-h">Skills</h2>
           <div className="skills" style={{ marginTop: "clamp(28px, 3vw, 40px)" }}>
             {Object.entries(about.skills).map(([group, list]) => (
               <div key={group}>
@@ -97,7 +97,7 @@ export default function About() {
         </section>
 
         <section className="wrap section" aria-labelledby="rec-h">
-          <h2 className="h2" id="rec-h">Research and recognition</h2>
+          <h2 className="h2" id="rec-h">Research and awards</h2>
           <div className="recog">
             <div>
               <h3 className="recog__h">Research</h3>

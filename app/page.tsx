@@ -23,7 +23,7 @@ const TILE: Record<string, Pick<WorkTile, "summary" | "size" | "tone">> = {
 
 const HIGHLIGHTS = [
   { value: "10 → 5 min", label: "Faster case setup", detail: "Cut from 5–10 clicks per person to under 4 taps in Luna simulations at Karl Storz." },
-  { value: "~100K", label: "Daily KU visitors", detail: "Designed and built sites across hundreds of domains; ~1 min longer visits." },
+  { value: "100,000+", label: "KU visitors", detail: "Designed and built sites across hundreds of domains serving 50,000+ people; ~1 min longer visits." },
   { value: "5 sec", label: "Component lookup", detail: "Down from nearly a minute in moderated A/B tests at Esri." },
   { value: "50+", label: "Usability sessions", detail: "Tested Luminary routing with students, including 30+ with mobility needs." },
 ];

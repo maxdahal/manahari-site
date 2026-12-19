@@ -4024,7 +4024,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
 :root body .ap-case .case-section .gallery figure:not(#_):not(#_) { justify-content: start; justify-items: start; }
 :root body .ap-case .case-section :is(figure, .split, .gallery, .viz) + :is(p, h4, dl, ul, .pairs):not(#_):not(#_) { margin-top: 28px; }
 
-/* Atlas-matched border-driven warm-paper cards with soft elevation in light mode;
+/* Atlas sidebar-matched warm-paper cards blended into the grainy canvas in light mode;
    in dark mode, cards match the grainy page background with a subtle border.
    Applies across homepage, detailed case studies (/work/*), and /about. */
 :root body :is(
@@ -4066,7 +4066,9 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   .award:not(.award--featured),
   .art-tile
 ):not(#_):not(#_):not(#_):not(#_) {
-  background: rgb(255 255 255 / 0.22);
+  background-color: rgb(243 241 235 / 0.62);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
   border-color: transparent;
   box-shadow: var(--card-shadow);
 }
@@ -4074,7 +4076,9 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   box-shadow: var(--card-shadow);
 }
 :root body .version.version--kept:not(#_):not(#_):not(#_):not(#_) {
-  background: rgb(255 255 255 / 0.22);
+  background-color: rgb(243 241 235 / 0.62);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
   border-color: transparent;
   box-shadow: 0 0 0 1.5px var(--color-redline), 0 2px 4px rgb(28 25 22 / 0.07), 0 12px 28px -8px rgb(28 25 22 / 0.15), 0 24px 44px -18px rgb(28 25 22 / 0.10);
 }
@@ -4107,7 +4111,7 @@ main .hero-calm + .ws:not(#_) { padding-top: clamp(76px, 8.5vw, 116px); }
   border-color: var(--color-green-text) !important;
 }
 :root body .lwf__zone:not(.is-on):not(#_):not(#_):not(#_):not(#_) {
-  background: rgb(255 255 255 / 0.26);
+  background: rgb(243 241 235 / 0.62);
 }
 :root body .compare--beforeafter .compare__col.is-last:not(#_):not(#_):not(#_):not(#_) {
   background: color-mix(in srgb, var(--color-green-text) 7%, transparent);
